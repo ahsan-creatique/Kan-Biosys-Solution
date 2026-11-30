@@ -243,7 +243,7 @@ footer{background:var(--p1);color:#cfc3ee;text-align:center;padding:30px 20px;fo
    ===================================================================== */
 window.KB_DOC = {
   company: { name: "Creatique", rest: "Technologies", tagline: "YOU DREAM. WE DELIVER." },
-  project: { client: "Kan Biosys", version: "Draft 0.4", date: "27 Nov 2026" },
+  project: { client: "Kan Biosys", version: "Draft 0.5", date: "30 Nov 2026" },
 
   hero: {
     pill: "Digital Transformation Proposal",
@@ -1121,7 +1121,7 @@ window.KB_DOC = {
             { n: "3.1 Tag Farmer to Dealers", w: "Links a farmer to nearby dealers.",
               u: "A rep adding a farmer at a dealer visit links the farmer to that dealer. A farmer who contacts the call centre is linked to nearby dealers.",
               s: "Picks 3 to 4 dealers within 15 to 20 km, using GPS. Stores the dealer on the farmer record.",
-              r: "The radius is 15 km in Session 1 and 20 km in Sessions 2 and 4. The count is 3 to 4 in sessions and up to 4 in the SOP (F-04). Dealer location and territory data must be prepared first." },
+              r: "The radius is 15 km in Session 1 and 20 km in Sessions 2 and 4. The count is 3 to 4 in sessions and up to 4 in the SOW (F-04). Dealer location and territory data must be prepared first." },
             { n: "3.2 Dealer Informed", w: "The dealer learns about the farmer.",
               s: "Sends the farmer's lead to the dealer, who gives product information and a local contact." },
             { n: "3.3 Sell-out", w: "How much of what the dealer bought reached farmers.",
@@ -1754,9 +1754,279 @@ window.KB_DOC = {
       ]
     },
 
-    { id: "opp", no: "05", icon: "📈", status: "coming", name: "Opportunity",
+    /* =================================================================
+       MODULE 05: DEALER PORTAL
+       Sources: SOW (Dealer Management > Dealer Portal), Sessions 2, 4 and 7 (AI-generated
+       summaries), Dealer 360 sub-module 12, Product Management sub-module 5.
+       "(to confirm)" = found only in an AI-generated session summary.
+       "(needs verification)" = a Salesforce feature, limit or price we have not confirmed.
+       Structure: Module > 3 sub-modules > sub-sub-modules (the "parts").
+       ================================================================= */
+    {
+      id: "portal", no: "05", icon: "🔐", status: "active",
+      name: "Dealer Portal",
+      tagline: "A secure login for dealers: see quotes and orders, place orders, raise cases, and see only their own data",
+      summary:
+        "The Dealer Portal is a secure website where an active dealer logs in to see quotes and orders, place a new order, raise a service case and download documents. " +
+        "A dealer sees only its own records, and everything the dealer does is saved on the same Dealer Account the sales team works from. " +
+        "The SOW gives this section a short list of tasks, and the sessions never described it in detail. So the access rules, the roles inside a dealer and any money information " +
+        "are our proposal, marked (to confirm), until we receive the access matrix from Session 4.",
+
+      ui: {
+        typesTab: "Who uses it",
+        typesTag: "Who uses it",
+        typesTitle: "Five groups, <em>one portal</em>",
+        typesSub: "Each group meets the portal in a different way. The dealer works in it. The others set it up, serve it or watch it.",
+        typeLabels: ["Who", "What they do", "What they see", "Result"],
+        pathsTitle: "Three journeys, <em>side by side</em>",
+        pathsSub: "Every dealer user starts with a login and a landing page, then follows the journey it needs: an order, a quote or a service case. Steps run top to bottom. Click any step for details.",
+        split: "what the dealer needs decides the journey"
+      },
+
+      types: [
+        { id: "dlr", name: "Dealer user", color: "#0e7490", icon: "🤝",
+          who: "The owner, accountant or staff of an active dealer who has a portal login (roles to confirm)",
+          source: "Place orders, check quotes, orders and SAP status, raise service cases, download documents",
+          owner: "Only the records of their own dealer",
+          end: "Fewer calls to the sales team and back office" },
+        { id: "adm", name: "Portal admin", color: "#475569", icon: "🛠",
+          who: "Sales Coordination or a Salesforce admin",
+          source: "Create dealer users, switch them off, reset access, and read the portal activity log",
+          owner: "Portal users, permission sets and sharing settings",
+          end: "A controlled list of who can log in" },
+        { id: "svc", name: "Service team", color: "#15803d", icon: "🎧",
+          who: "Customer service or sales support",
+          source: "Receive cases raised by dealers, reply, and close them",
+          owner: "Cases that come from the portal, linked to the dealer",
+          end: "The dealer sees progress without phoning" },
+        { id: "rep", name: "Field rep and managers", color: "#2563eb", icon: "📱",
+          who: "MDO, TM, DM and area or regional managers",
+          source: "Read what the dealer did on the portal before a visit",
+          owner: "Portal orders, cases and activity on the Dealer 360 screen",
+          end: "The rep knows what the dealer already did" },
+        { id: "sap", name: "SAP and Finance team", color: "#b45309", icon: "🔗",
+          who: "Kan Biosys SAP team and Finance",
+          source: "Receive portal orders, return order status and credit answers, and own the money data",
+          owner: "Credit, order status and invoice data in SAP",
+          end: "Salesforce and SAP agree on every order" }
+      ],
+
+      connects: [
+        { n: "SAP", d: "Dealer status and credit check, order submit, order status, and invoices or ledger if they are in scope" },
+        { n: "Dealer 360 (Module 02)", d: "Sub-module 12 gave the short version (D-34, D-35). This module is the full one. Portal activity shows on the dealer screen" },
+        { n: "Lead Management (Module 01)", d: "Onboarding ends with a SAP dealer code. The dealer gets a portal login after that" },
+        { n: "Product Management (Module 04)", d: "Product list, price and lifting discount on the order. Price requests (P-11) are decided once, there" },
+        { n: "Quotation and Order Management", d: "Quotes the dealer views and orders the dealer creates. Both are later modules" },
+        { n: "Case Management", d: "Cases the dealer raises. This is a later module" },
+        { n: "WhatsApp", d: "The second order channel. It must follow the same rules as the portal" }
+      ],
+
+      /* ---------- sub-modules: 3 only, with the detail in the parts ---------- */
+      subModules: [
+        {
+          id: "ac", no: 1, name: "Access and Security",
+          short: "Who can log in, how they log in, and what each person may see.",
+          purpose: "Decide who can log in, how they prove who they are, and what each person is allowed to see. Everything else in the portal depends on this.",
+          points: [
+            "The SOW sets the model: Partner Community, external dealer users linked to the Dealer Account, and own records only (SOW, Dealer Management, Dealer Portal).",
+            "Session 4 says a portal modules and access authority matrix was shared. It is not in the project, so the access rules below are our proposal, not the agreed list (DP-01).",
+            "Licence cost is the biggest risk. The goal is 3,000 to 10,000 dealers (to confirm), and Partner Community is a paid licence per user (needs verification). Other external licence types may be cheaper but give less access (needs verification).",
+            "Declarative first: Experience Cloud site, profiles, permission sets, sharing and field-level security. No Apex is needed for access."
+          ],
+          parts: [
+            { n: "1.1 Dealer Portal User", w: "A login for one person at the dealer, linked to the Dealer Account.",
+              u: "The portal admin creates the user from a Contact on the Dealer Account.",
+              s: "Links the user to one Dealer Account, gives the Partner Community profile and the right permission set, and sends the welcome message.",
+              r: "Who creates the user, and at which onboarding step, is open (DP-03). The SAP dealer code should exist first." },
+            { n: "1.2 Login Method", w: "How the dealer proves who they are.",
+              u: "Logs in with a username and password, or with a one-time code on the mobile (to confirm).",
+              s: "Applies the agreed method. Session notes say dealers prefer a one-time code and mostly use WhatsApp (to confirm).",
+              r: "Passwordless login, SMS delivery and its cost need verification (DP-04)." },
+            { n: "1.3 Roles Inside a Dealer", w: "Whether the owner, accountant and staff see the same things.",
+              u: "The dealer owner may add or remove users (to confirm).",
+              s: "Uses roles so one user sees all records of its own dealer, and another sees only what they created.",
+              r: "Not in any document. We propose: the owner sees all dealer records, staff see their own entries (DP-05)." },
+            { n: "1.4 Own Records Only", w: "A dealer can never see another dealer's data.",
+              s: "Keeps Account and related records private for external users, shares them through the dealer's own account, and uses field-level security to hide internal fields such as internal notes, level rules and discounts not meant for dealers. No guest access.",
+              r: "Sharing for external users has limits and must be tested with real data volume (needs verification). Sub-dealers: own login or under the parent? (DP-06)" },
+            { n: "1.5 What the Dealer May Do on Each Record", w: "The access rules, record by record.",
+              s: "Account: read own. Contact: read the dealer's contacts, edit own details (to confirm). Quote: read. Order: read, create and submit. Case: create, read and comment. Documents: read, and upload own.",
+              r: "The SOW also lists Opportunity. We recommend leaving it out: dealer onboarding is not an Opportunity (Lead module, Q-15), and a dealer should not see the internal sales pipeline (DP-07)." },
+            { n: "1.6 Blocked Dealers and Switching Off", w: "What happens when a dealer is Blocked, or a user leaves.",
+              u: "The portal admin switches a user off.",
+              s: "Uses the dealer status from SAP. Proposal: a Blocked dealer can still log in and view, but cannot submit a new order (to confirm).",
+              r: "Dealer 360 asks the same for the rep (D-28). Decide once for both (DP-08)." }
+          ],
+          outcome: "Only the right people log in, and each one sees only their own dealer's records.",
+          q: ["DP-01", "DP-02", "DP-03", "DP-04", "DP-05", "DP-06", "DP-07", "DP-08"]
+        },
+        {
+          id: "ss", no: 2, name: "Dealer Self-Service",
+          short: "What the dealer does after login: the tasks the SOW lists.",
+          purpose: "Everything the dealer does after login. This is the scope the SOW agrees: landing dashboard, quotes, orders and SAP status, order creation, service cases, documents, activity on the Dealer Account, and dealer-wise reports.",
+          points: [
+            "Each part below comes from the SOW list. Our own additions are marked (to confirm).",
+            "Declarative first: Experience Cloud pages, list views, reports and Screen Flow. A custom screen (LWC) is needed only if the order form is too complex for Flow (to decide).",
+            "Dealers mostly use WhatsApp today (to confirm). A portal order and a WhatsApp order must create the same order and follow the same checks (DP-17).",
+            "Order submit needs a live link to SAP for status and credit. If SAP is down, the dealer cannot submit. This is a risk to accept or design around."
+          ],
+          parts: [
+            { n: "2.1 Landing Dashboard", w: "The first page after login.",
+              u: "Sees open orders, recent quotes, open cases and shortcuts to place an order or raise a case.",
+              s: "Counts come from the dealer's own records only.",
+              r: "Which tiles to show is open (DP-09). Money tiles only if sub-module 3 is in scope." },
+            { n: "2.2 Quotes", w: "Quotes shared with the dealer.",
+              u: "Opens a quote and sees details, products, quantities, prices and status.",
+              s: "Shows only quotes for this dealer, with their status. Hides internal fields.",
+              r: "The SOW says view only. Who creates dealer quotes, and whether a dealer can accept one online, is not stated (DP-10). Quotation is a later module." },
+            { n: "2.3 Orders and SAP Status", w: "Every order of the dealer, and where it is.",
+              u: "Filters by date and status and opens an order.",
+              s: "Shows the order lines, the SAP order number, the status (Draft to Closed), dispatch and delivery. If sending to SAP failed, shows the reason in plain words.",
+              r: "The status is only as fresh as the last SAP update: live, hourly or daily? (DP-11)" },
+            { n: "2.4 Place an Order", w: "The dealer creates and submits an order.",
+              u: "Picks products and quantities, sees price and lifting discount, reviews, and submits.",
+              s: "Checks active products and minimum quantity, checks dealer status and credit with SAP before submit, saves the order with the portal user and time, and sends it to SAP. A blocked dealer or a credit shortfall stops the submit with a reason.",
+              r: "Pricing rules come from Product Management (P-09). Screen Flow can do a simple form. A long product list or mixed pack sizes may need a custom screen." },
+            { n: "2.5 Service Cases", w: "Complaints and support requests from the dealer.",
+              u: "Raises a case, picks a type, adds a description and photos, follows the status and adds comments.",
+              s: "Creates the Case on the Dealer Account, routes it to the service team, shows status and replies to the dealer, and shows the result when closed.",
+              r: "Case types, owners and response times are not defined (DP-12). A session note (Session 3) says portal user management needs clear grievance handling, with a team hierarchy from user up to manager (to confirm). Case Management is a later module." },
+            { n: "2.6 Documents", w: "Files the dealer can see or upload.",
+              u: "Downloads shared documents and uploads own files.",
+              s: "Shows only documents shared with this dealer. Keeps uploads on the Dealer Account with who uploaded and when.",
+              r: "Which documents, and who uploads them, is open. PAN, Aadhaar and bank papers should never show in the portal (DP-13)." },
+            { n: "2.7 Activity and Dealer-wise Reports", w: "Everything the dealer does, kept on the Dealer Account.",
+              s: "Saves logins, orders, cases and uploads as activity on the Dealer Account, visible in Dealer 360. Gives dealer-wise reports on portal use, orders and cases.",
+              r: "How long login history is kept needs verification. Decide what to keep." }
+          ],
+          outcome: "Dealers see, order and ask for help on their own, and every action is on the Dealer Account.",
+          q: ["DP-09", "DP-10", "DP-11", "DP-12", "DP-13", "DP-17", "DP-18"]
+        },
+        {
+          id: "st", no: 3, name: "Money and Returns (to confirm)",
+          short: "Credit, ledger, invoices, returns and price requests: outside the agreed list.",
+          purpose: "Dealers ask for credit, ledger, invoices and credit notes, and for returns. None of these is in the SOW portal list. This sub-module is kept apart so it can be added or dropped without touching the agreed scope in sub-modules 1 and 2.",
+          points: [
+            "SAP holds these figures. Salesforce can only show what SAP sends, so each item adds an SAP integration.",
+            "Dealer 360 already shows credit, outstanding and invoices to the rep (D-22 to D-24). Showing them to the dealer is a separate business decision for Kan Biosys.",
+            "Online payment is not mentioned in any document, so it is not included."
+          ],
+          parts: [
+            { n: "3.1 Credit and Outstanding", w: "The dealer's own money position.",
+              u: "Sees credit status, available credit, outstanding and ageing.",
+              s: "Shows SAP figures with the time of the last refresh.",
+              r: "May the dealer see its credit limit at all? (DP-14) Freshness is open (D-22)." },
+            { n: "3.2 Ledger and Statements", w: "The dealer's account statement.",
+              u: "Picks a date range and opens the statement.",
+              s: "Shows the statement from SAP on request, or links to a PDF from SAP.",
+              r: "Storing a full ledger in Salesforce for thousands of dealers is heavy. Showing it on request is safer (needs verification) (DP-15)." },
+            { n: "3.3 Invoices and Credit Notes", w: "Copies of invoices and credit notes.",
+              u: "Opens or downloads an invoice or a credit note.",
+              s: "Shows only the agreed number of months (D-24). Credit notes follow the 90-day rule from Product Management (to confirm).",
+              r: "Each extra document type adds SAP work (DP-15). A session note (Session 2) says a countdown of 27 days must show in the dealer portal as an action item. What it counts is not clear, probably the credit note window (to confirm, DP-15)." },
+            { n: "3.4 Returns", w: "A request to return goods.",
+              u: "Raises a return with product, batch, quantity and reason.",
+              s: "Creates the request, routes it for approval and shows its status. The return rate feeds the dealer levels (Dealer 360, 3.6).",
+              r: "Returns are not in the SOW portal list and no return process is documented. It could be a Case type instead of a new object (DP-16)." },
+            { n: "3.5 Price Requests", w: "A dealer asks for a special rate.",
+              u: "Raises a request for a product and quantity above the top slab.",
+              s: "Follows the approval and voucher steps in Product Management, 5.1 to 5.3.",
+              r: "Not in the SOW. Decide it once in Product Management (P-11), not twice." }
+          ],
+          outcome: "A clear decision on which money items dealers may see, before any SAP work starts.",
+          q: ["DP-14", "DP-15", "DP-16"]
+        }
+      ],
+
+      /* ---------- journey paths ---------- */
+      flow: {
+        start: {
+          name: "Every dealer user starts here", color: "#475569",
+          steps: [
+            { id: "dp1", t: "Dealer is active with a SAP code", sub: "ac", d: "Dealer onboarding in Dealer 360 is finished. The dealer has a Dealer Account and a SAP customer code." },
+            { id: "dp2", t: "Portal user created and linked", sub: "ac", q: ["DP-03"], d: "The portal admin creates the user from a Contact on the Dealer Account. The user gets the Partner Community profile and a permission set." },
+            { id: "dp3", t: "Dealer logs in", sub: "ac", q: ["DP-04"], d: "Username and password, or a one-time code on the mobile (to confirm). Guest access is not used." },
+            { id: "dp4", t: "Landing dashboard", sub: "ss", q: ["DP-09"], d: "Open orders, recent quotes, open cases and shortcuts. All counts come from the dealer's own records only." }
+          ]
+        },
+        lanes: [
+          {
+            id: "order", name: "Order journey", color: "#2563eb", icon: "🛒",
+            outcome: "An order in SAP, with its status shown back to the dealer",
+            steps: [
+              { id: "po1", t: "Dealer starts an order", sub: "ss", q: ["DP-17"], d: "From the landing page. A WhatsApp order follows the same rules (DP-17)." },
+              { id: "po2", t: "Picks products and quantity", sub: "ss", d: "Only active products. The minimum quantity is checked (12 packets, to confirm)." },
+              { id: "po3", t: "Price and lifting discount shown", sub: "ss", d: "Calculated from the dealer price and the quantity slab, using the rules in Product Management." },
+              { id: "po4", t: "Live check with SAP", sub: "ac", q: ["DP-08"], d: "Dealer status and credit are checked with SAP. A blocked dealer or a credit shortfall stops the order and says why." },
+              [
+                { id: "po5", t: "Order saved on the Dealer Account", sub: "ss", d: "Saved with the portal user and time, and visible in Dealer 360." },
+                { id: "po6", t: "Order sent to SAP", sub: "ss", d: "If sending fails, the dealer sees the reason and can retry." }
+              ],
+              { id: "po7", t: "SAP order number and status returned", sub: "ss", q: ["DP-11"], d: "The number and status come back from SAP. How often they refresh is still open." },
+              { id: "po8", t: "Dispatch and delivery shown", sub: "ss", d: "The dealer follows the order to delivery without calling the sales team." }
+            ]
+          },
+          {
+            id: "quote", name: "Quote journey (to confirm)", color: "#15803d", icon: "📄",
+            outcome: "A quote the dealer has seen, and an order if it is accepted",
+            steps: [
+              { id: "pq1", t: "Sales prepares the quote", sub: "ss", q: ["DP-10"], d: "Done by the internal team in the Quotation module, not in the portal." },
+              { id: "pq2", t: "Quote shared with the dealer", sub: "ss", d: "Only quotes for this dealer appear on its portal." },
+              { id: "pq3", t: "Dealer views the quote", sub: "ss", d: "Details, products, quantities, pricing and status. Internal fields are hidden." },
+              { id: "pq4", t: "Dealer accepts, or not?", sub: "ss", q: ["DP-10"], d: "The SOW says view only. Online acceptance is not agreed." },
+              { id: "pq5", t: "Order created from the quote", sub: "ss", d: "If acceptance is agreed, the order follows the same checks as the order journey." }
+            ]
+          },
+          {
+            id: "service", name: "Service journey", color: "#7c3aed", icon: "🎧",
+            outcome: "A case handled and closed, with the result visible to the dealer",
+            steps: [
+              { id: "ps1", t: "Dealer raises a case", sub: "ss", d: "Picks a type, adds a description and photos." },
+              { id: "ps2", t: "Case saved on the Dealer Account", sub: "ss", d: "The case is linked to the dealer and shows in Dealer 360." },
+              { id: "ps3", t: "Routed to the service team", sub: "ss", q: ["DP-12"], d: "Routing by case type. Types, owners and response times are not defined yet." },
+              { id: "ps4", t: "Team works and comments", sub: "ss", d: "Replies and comments are visible to the dealer." },
+              { id: "ps5", t: "Dealer sees status and replies", sub: "ss", d: "The dealer follows progress in the portal." },
+              { id: "ps6", t: "Case closed", sub: "ss", d: "The result is visible to the dealer and saved in the dealer's history." }
+            ]
+          }
+        ],
+        engine: {
+          name: "Access and activity: run behind every step", color: "#b45309",
+          steps: [
+            { id: "pe1", t: "Dealer user asks for a page or record", sub: "ac", d: "Every click is a request to Salesforce, made as the dealer user." },
+            { id: "pe2", t: "Sharing and field access check", sub: "ac", q: ["DP-05"], d: "Sharing settings and field-level security decide what the user may see." },
+            { id: "pe3", t: "Only the dealer's own records shown", sub: "ac", q: ["DP-06"], d: "Other dealers' data is never returned. Internal fields stay hidden." },
+            { id: "pe4", t: "Activity saved on the Dealer Account", sub: "ss", d: "Logins, orders, cases and uploads are recorded and feed the dealer-wise reports." }
+          ]
+        }
+      },
+
+      /* ---------- questions ---------- */
+      questions: [
+        { id: "DP-01", sub: "ac", q: "Please share the portal modules and access authority matrix from Session 4. Who is allowed to see and do what?", why: "It is not in the project. Until we have it, our access rules are only a proposal." },
+        { id: "DP-02", sub: "ac", q: "How many dealers will log in at the start, and in 2 to 3 years? How many users per dealer?", why: "Licence cost depends on it. Partner Community is priced per user (needs verification), and the 3,000 to 10,000 dealer goal is large." },
+        { id: "DP-03", sub: "ac", q: "Who creates a dealer's portal user, and at which onboarding step: right after the SAP code, or later on request?", why: "Decides the process and who needs admin rights." },
+        { id: "DP-04", sub: "ac", q: "How should dealers log in: password, or a one-time code on the mobile? Is the SMS cost accepted?", why: "Dealers mostly use WhatsApp and mobile (to confirm). Passwordless login and SMS options need verification." },
+        { id: "DP-05", sub: "ac", q: "Should the dealer's owner, accountant and staff see different things? Can the owner add and remove users?", why: "Not in any document. Decides the roles and the sharing set-up." },
+        { id: "DP-06", sub: "ac", q: "Do sub-dealers and retailers under a dealer log in, or only the main dealer?", why: "Sub-dealers are not linked anywhere today (Dealer 360, D-04). Each extra login adds cost." },
+        { id: "DP-07", sub: "ac", q: "The SOW lists Opportunity for portal access. We recommend leaving it out. Do you agree?", why: "Dealer onboarding is not an Opportunity (Lead module, Q-15), and a dealer should not see the sales pipeline." },
+        { id: "DP-08", sub: "ac", q: "When a dealer is Blocked, can they still log in? Can they view, save a draft, or nothing?", why: "Order submit depends on the SAP status. Dealer 360 (D-28) asks the same for the rep." },
+        { id: "DP-09", sub: "ss", q: "Which tiles should the landing page show: open orders, quotes, cases, and any money figures?", why: "Decides the dashboard and whether SAP data is needed on every login." },
+        { id: "DP-10", sub: "ss", q: "Who creates dealer quotes, and can the dealer accept a quote online, or only view it?", why: "The SOW says view only. Quotes are an internal process in a later module." },
+        { id: "DP-11", sub: "ss", q: "How fresh must the order status from SAP be: live, hourly or daily? Does SAP push it, or does Salesforce ask for it?", why: "Decides the integration pattern and the API load." },
+        { id: "DP-12", sub: "ss", q: "Which case types do dealers raise, who owns each, and what response time is promised?", why: "Needed for case routing and for the status the dealer sees." },
+        { id: "DP-13", sub: "ss", q: "Which documents should dealers see or upload, and who uploads them? Which must never show (PAN, Aadhaar, bank papers)?", why: "Files shared with external users need careful sharing." },
+        { id: "DP-14", sub: "st", q: "Should dealers see their credit limit, outstanding and ageing, ledger, invoices and credit notes? Which of these?", why: "Dealers asked for them, but they are not in the SOW portal list. Each one adds SAP work." },
+        { id: "DP-15", sub: "st", q: "If invoices and ledger are shown: how many months, and is a PDF from SAP enough?", why: "Storing all invoices for thousands of dealers is heavy." },
+        { id: "DP-16", sub: "st", q: "Are returns in scope for the portal? What is today's return process, and who approves?", why: "No return process is documented. The return rate feeds the dealer levels." },
+        { id: "DP-17", sub: "ss", q: "Should a portal order and a WhatsApp order follow the same minimum quantity, credit check and approval?", why: "Two order channels must not give two sets of rules." },
+        { id: "DP-18", sub: "ss", q: "Which languages and devices: Hindi and regional languages, mobile browser only, or a mobile app?", why: "An Experience Cloud site opens in a mobile browser. A native app is extra work (needs verification). Each language adds translation effort." }
+      ]
+    },
+
+    { id: "opp", no: "06", icon: "📈", status: "coming", name: "Opportunity",
       tagline: "Coming next", summary: "" },
-    { id: "exp", no: "06", icon: "🚢", status: "coming", name: "Export",
+    { id: "exp", no: "07", icon: "🚢", status: "coming", name: "Export",
       tagline: "Coming after Opportunity", summary: "" }
   ]
 };
