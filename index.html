@@ -231,7 +231,7 @@ footer{background:var(--p1);color:#cfc3ee;text-align:center;padding:30px 20px;fo
 <script>
 /* =====================================================================
    KAN BIOSYS - SOLUTION PROPOSAL DATA
-   All content lives here. app.js only renders it.
+   All content lives here. The renderer at the bottom only displays it.
 
    TO ADD A MODULE: add an object to `modules` (copy the Lead one).
    - status "active"  : card is clickable and opens the module journey
@@ -243,7 +243,7 @@ footer{background:var(--p1);color:#cfc3ee;text-align:center;padding:30px 20px;fo
    ===================================================================== */
 window.KB_DOC = {
   company: { name: "Creatique", rest: "Technologies", tagline: "YOU DREAM. WE DELIVER." },
-  project: { client: "Kan Biosys", version: "Draft 0.5", date: "30 Nov 2026" },
+  project: { client: "Kan Biosys", version: "Draft 0.6", date: "30 Nov 2026" },
 
   hero: {
     pill: "Digital Transformation Proposal",
@@ -741,7 +741,7 @@ window.KB_DOC = {
           purpose: "You offer three ways to pay: advance payment, cash discount and lifting calculation. This sub-module shows the discounts and records scheme talks.",
           points: [
             "Lifting and cash discounts are not shown publicly, so only the right roles see them.",
-            "This area needs a working session to fix the rules."
+            "This area needs a working meeting to fix the rules."
           ],
           parts: [
             { n: "7.1 Lifting Discount", w: "A discount for the quantity the dealer picks up. It rises as the quantity grows.",
@@ -982,9 +982,7 @@ window.KB_DOC = {
 
     /* =================================================================
        MODULE 03: FARMER 360 MANAGEMENT
-       Sources: SOW, Session 1 questionnaire, Farmer Visit SOP, Existing Dealer SOP,
-       New Lead Dealer Visit SOP, Journey Cycle Plan SOP, Sessions 1-5 and 7.
-       "(to confirm)" = found only in an AI-generated session summary.
+       "(to confirm)" = raised in discussions, not yet agreed.
        ================================================================= */
     {
       id: "farmer360", no: "03", icon: "🌾", status: "active",
@@ -999,7 +997,7 @@ window.KB_DOC = {
         typesTab: "Who uses it",
         typesTag: "Who uses it",
         typesTitle: "Six groups, <em>one farmer record</em>",
-        typesSub: "Each group does different things on the same farmer. Groups marked (to confirm) come only from session notes.",
+        typesSub: "Each group does different things on the same farmer. Groups marked (to confirm) were raised in discussions and are not yet agreed.",
         typeLabels: ["Who", "What they do", "What they see", "Result"],
         pathsTitle: "Four journeys, <em>side by side</em>",
         pathsSub: "A farmer enters in one of two ways: the farmer contacts us, or a rep finds the farmer. After a visit the farmer follows the User or Non-User path. Steps run top to bottom. Click any step for details.",
@@ -1030,7 +1028,7 @@ window.KB_DOC = {
         { id: "agr", name: "Agronomy and demand generation (to confirm)", color: "#0f766e", icon: "🧪",
           who: "Agronomists and the demand generation team",
           source: "Run demonstrations and demo plots, give samples to farmers, visit farmers to push purchases at dealer counters",
-          owner: "Not stated. No document says they use Salesforce",
+          owner: "Not stated. It is not yet confirmed that they use Salesforce",
           end: "Proof of results that persuades more farmers" },
         { id: "dlr", name: "The dealer", color: "#0e7490", icon: "🤝",
           who: "Active dealers",
@@ -1042,10 +1040,10 @@ window.KB_DOC = {
       connects: [
         { n: "Dealer 360 (Module 02)", d: "Farmers are linked to up to 4 dealers. The dealer screen shows the farmer list and count" },
         { n: "Lead Management (Module 01)", d: "Farmer leads from the call centre, WhatsApp and the web, before they become farmers" },
-        { n: "Visit planning and Journey Cycle Plan", d: "Farmer Visit, Field Day and Demo are visit purposes in the plan" },
-        { n: "Marketing Cloud and WhatsApp", d: "Farmer communication, campaigns and enquiries (Session 4)" },
+        { n: "Visit planning and monthly beat plan", d: "Farmer Visit, Field Day and Demo are visit purposes in the plan" },
+        { n: "Marketing Cloud and WhatsApp", d: "Farmer communication, campaigns and enquiries" },
         { n: "Territory and beat plan", d: "Which rep covers which villages and talukas" },
-        { n: "Samples and cases", d: "Farmer samples and complaints (to confirm how they relate to the SOW sections)" }
+        { n: "Samples and cases", d: "Farmer samples and complaints (to confirm how they relate to Sample Management and Case Management)" }
       ],
 
       /* ---------- sub-modules ---------- */
@@ -1060,9 +1058,9 @@ window.KB_DOC = {
           ],
           parts: [
             { n: "1.1 Farmer Record", w: "The basic details of one farmer.",
-              u: "Fills name, mobile, address or village, crops grown, acreage, products used (Kan Biosys and others), cropping pattern, how the farmer heard of Kan Biosys, a satisfaction rating, visit purpose, photo and remarks. The visit SOP lists 16 fields.",
+              u: "Fills name, mobile, address or village, crops grown, acreage, products used (Kan Biosys and others), cropping pattern, how the farmer heard of Kan Biosys, a satisfaction rating, visit purpose, photo and remarks. The field visit process lists 16 fields.",
               s: "Saves GPS automatically, and sets the farmer type. Also keeps product interest, recommended products, order history and a timeline of every visit.",
-              r: "The Session 1 questionnaire lists different fields (gender, cluster, acres). One agreed field list is needed (F-15)." },
+              r: "An earlier requirement list has different fields (gender, cluster, acres). One agreed field list is needed (F-15)." },
             { n: "1.2 Farmer 360 Screen", w: "The one screen with everything about the farmer.",
               u: "Opens a farmer and reads it.",
               s: "Shows profile, type, linked dealers, crops, products used, samples, visit timeline, consent and open tasks. Works on a phone." },
@@ -1072,7 +1070,7 @@ window.KB_DOC = {
               r: "Farmers often share a phone. Mobile alone may wrongly block real farmers (F-05)." },
             { n: "1.4 User or Non-User Tag", w: "Whether the farmer uses Kan Biosys products.",
               s: "Tags the farmer at save time and routes the next step. This drives the Advisory queue and the Field Day list.",
-              r: "The SOP wants the tag worked out from purchase data, but farmers buy on the dealer's own system, not in Salesforce. In practice the tag can only come from what the rep enters, a coupon, a QR scan or an uploaded receipt (F-03)." },
+              r: "The current process wants the tag worked out from purchase data, but farmers buy on the dealer's own system, not in Salesforce. In practice the tag can only come from what the rep enters, a coupon, a QR scan or an uploaded receipt (F-03)." },
             { n: "1.5 Consent", w: "Permission to use the farmer's photo and story.",
               u: "Records the farmer's consent for testimonial or social media use.",
               s: "Marks who can be used in marketing. Without consent the farmer stays out of content.",
@@ -1093,18 +1091,18 @@ window.KB_DOC = {
             { n: "2.1 Inbound Enquiry", w: "The farmer contacts Kan Biosys.",
               u: "The call centre takes the contact, and the farmer is directed to nearby dealers.",
               s: "Creates the farmer or farmer lead and links it to dealers. This path is shared with the Lead module.",
-              r: "Session 4 says WhatsApp leads are routed to the call centre. The product for WhatsApp is not chosen (see Lead module Q-07)." },
+              r: "WhatsApp leads are routed to the call centre. The product for WhatsApp is not chosen (see Lead module Q-07)." },
             { n: "2.2 Field Capture at a Visit", w: "The rep meets a farmer on the road, in a village or at a demo.",
               u: "Adds the farmer in the app at that moment, even with no network.",
               s: "Saves offline and syncs within 24 hours of getting a network. Offline capture is allowed.",
-              r: "The SOP creates the farmer record directly, not as a lead first. Not yet confirmed." },
+              r: "The current process creates the farmer record directly, not as a lead first. Not yet confirmed." },
             { n: "2.3 Farmer List from the Dealer", w: "The rep collects the dealer's farmers during a dealer visit.",
               u: "Opens the Farmer List screen. Adds a new farmer (name, mobile, crop, acreage) or links an existing one. Marks farmers interested in a Field Day or ready for a testimonial. Can use a voice note.",
-              s: "Keeps the dealer reference on every addition and tells the Advisory team when new farmers are added. This is the Existing Dealer SOP, Section G." },
+              s: "Keeps the dealer reference on every addition and tells the Advisory team when new farmers are added. This is part of the existing dealer visit." },
             { n: "2.4 Capture at Large Events", w: "Fast capture when about 200 farmers attend.",
               u: "Uses the short format: name, mobile and village only.",
               s: "Lets the list and a photo be uploaded the same day, and within 24 hours at the latest.",
-              r: "Session 1 describes about 15 minutes per farmer and meeting photos typed into Excel by hand today." }
+              r: "Today it takes about 15 minutes per farmer, and meeting photos are typed into Excel by hand." }
           ],
           outcome: "Every farmer is saved once, in the same visit.",
           q: ["F-01", "F-02", "F-06", "F-13"]
@@ -1115,13 +1113,13 @@ window.KB_DOC = {
           purpose: "The dealer is the bridge between Kan Biosys and the farmer. Every farmer is linked to dealers so demand can be passed on and sell-out followed.",
           points: [
             "One farmer can be linked to up to 4 dealers.",
-            "Today there is no tagging between farmers and dealers or between dealers and territories (Session 4)."
+            "Today there is no tagging between farmers and dealers or between dealers and territories."
           ],
           parts: [
             { n: "3.1 Tag Farmer to Dealers", w: "Links a farmer to nearby dealers.",
               u: "A rep adding a farmer at a dealer visit links the farmer to that dealer. A farmer who contacts the call centre is linked to nearby dealers.",
               s: "Picks 3 to 4 dealers within 15 to 20 km, using GPS. Stores the dealer on the farmer record.",
-              r: "The radius is 15 km in Session 1 and 20 km in Sessions 2 and 4. The count is 3 to 4 in sessions and up to 4 in the SOW (F-04). Dealer location and territory data must be prepared first." },
+              r: "The radius has been given as both 15 km and 20 km. The count has been given as 3 to 4 and as up to 4 (F-04). Dealer location and territory data must be prepared first." },
             { n: "3.2 Dealer Informed", w: "The dealer learns about the farmer.",
               s: "Sends the farmer's lead to the dealer, who gives product information and a local contact." },
             { n: "3.3 Sell-out", w: "How much of what the dealer bought reached farmers.",
@@ -1136,15 +1134,15 @@ window.KB_DOC = {
         {
           id: "fv", no: 4, name: "Farmer Visits",
           short: "Plan, register and close a farmer visit.",
-          purpose: "Make every farmer visit planned, recorded and visible to managers. Farmer visits are a mandatory part of a rep's KPI (Session 3).",
+          purpose: "Make every farmer visit planned, recorded and visible to managers. Farmer visits are a mandatory part of a rep's KPI.",
           points: [
             "A routine farmer visit needs no approval. The reporting manager can only see it.",
             "Visit purpose can be Individual Visit, Field Day or Demo."
           ],
           parts: [
-            { n: "4.1 Plan the Visit", w: "The visit is planned from the beat plan and the Journey Cycle Plan.",
+            { n: "4.1 Plan the Visit", w: "The visit is planned from the monthly beat plan.",
               u: "Sees farmers to visit today. A follow-up visit also shows up when it is due.",
-              s: "Lists planned farmer visits. The Journey Cycle Plan lets the rep choose Farmer Visit, Field Day or Demo as the purpose of each day." },
+              s: "Lists planned farmer visits. The monthly beat plan lets the rep choose Farmer Visit, Field Day or Demo as the purpose of each day." },
             { n: "4.2 Register the Visit", w: "The steps of one farmer visit.",
               u: "Finds or adds the farmer, picks the purpose, fills the details, adds an optional photo and a remark, records consent, and saves. All mandatory fields are filled in the same visit, before check-out.",
               s: "Checks the mobile for a duplicate, captures GPS, tags User or Non-User at save, and records time and place at close." },
@@ -1169,11 +1167,11 @@ window.KB_DOC = {
             { n: "5.1 Calling Queue", w: "The list of Non-User farmers to call.",
               u: "The Advisory team opens the queue, calls the farmer and records the result.",
               s: "Adds every new Non-User farmer to the queue straight after the visit is saved.",
-              r: "No document says whether the Advisory team uses Salesforce, or with which licence (F-10)." },
+              r: "It is not yet confirmed whether the Advisory team uses Salesforce, or with which licence (F-10)." },
             { n: "5.2 Alerts and Escalation", w: "Prompts when nobody acts.",
               s: "After 24 hours with no action the Advisory team is alerted. After 48 hours the Advisory Team Lead is told." },
             { n: "5.3 New Farmer List Alert", w: "A dealer visit adds farmers.",
-              s: "The Existing Dealer SOP sends an alert to the Advisory team when new farmers are added at a dealer visit, for testimonial and Field Day planning.",
+              s: "A dealer visit that adds farmers sends an alert to the Advisory team, for testimonial and Field Day planning.",
               r: "What the Advisory team must do with this alert, and by when, is not stated (F-17)." }
           ],
           outcome: "No Non-User farmer is left without a follow-up.",
@@ -1185,20 +1183,20 @@ window.KB_DOC = {
           purpose: "Farmers believe what they see. Samples and demo plots let a farmer test a product, and the result persuades other farmers.",
           points: [
             "Samples go directly to farmers, not to dealers, as part of demand generation.",
-            "Demo plots, satellite monitoring and the satellite dashboard are not in the SOW contents."
+            "Demo plots, satellite monitoring and the satellite dashboard are not in the agreed scope list."
           ],
           parts: [
             { n: "6.1 Farmer Samples", w: "A free sample given to a farmer.",
               u: "Gives a sample and records it on the farmer.",
               s: "Tracks each sample on the Farmer 360 record, so results can be followed.",
-              r: "The SOW has a separate Sample Management section for customers. It is not clear if farmer samples use it or a lighter record (F-09)." },
+              r: "There is a separate Sample Management area for customers. It is not clear if farmer samples use it or a lighter record (F-09)." },
             { n: "6.2 Demo Plots", w: "A planned plot used instead of a sample.",
               u: "A farmer tests on 1 acre, sees the result, then scales to 10 acres.",
               s: "Links the plot to visit management. Results are recorded for the next season.",
-              r: "No document says who records the result or whether the agronomist uses Salesforce (F-14)." },
+              r: "It is not stated who records the result or whether the agronomist uses Salesforce (F-14)." },
             { n: "6.3 Satellite Monitoring", w: "Images of the demo plots.",
               s: "Shows soil moisture, plant height, crop stress and heat maps. The client showed a partial dashboard. An external agency may take over the monitoring. The satellite service is still under review.",
-              r: "Not in the SOW contents. Likely extra scope (F-08)." }
+              r: "Not in the agreed scope. Likely extra scope (F-08)." }
           ],
           outcome: "Farmers see proof, and results are kept for the next season.",
           q: ["F-08", "F-09", "F-10", "F-14"]
@@ -1209,7 +1207,7 @@ window.KB_DOC = {
           purpose: "Today the list of farmers who attended a Field Day is written on paper and emailed later, so data is lost. The new way captures everyone on the day.",
           points: [
             "A DM, ASM or RSM plans the Field Day, Farmer Meeting or demo.",
-            "The SOP says who plans it, but not how it is planned in the app."
+            "The current process says who plans it, but not how it is planned in the app."
           ],
           parts: [
             { n: "7.1 Field Day Capture", w: "Adding every attending farmer.",
@@ -1228,7 +1226,7 @@ window.KB_DOC = {
         {
           id: "in", no: 8, name: "Cashback, Coupons and QR Codes (to confirm)",
           short: "Reward farmers for buying, and learn who bought.",
-          purpose: "Farmers buy on the dealer's own system, so Salesforce cannot see purchases. These ideas were raised to bring purchase data back. All of them come only from Sessions 2 and 5.",
+          purpose: "Farmers buy on the dealer's own system, so Salesforce cannot see purchases. These ideas were raised to bring purchase data back. All of them were raised in discussions and are not yet agreed.",
           points: [
             "This is a loyalty programme, not a farmer profile.",
             "Either price it as separate work, or agree that Farmer 360 only stores the results."
@@ -1251,7 +1249,7 @@ window.KB_DOC = {
         {
           id: "cn", no: 9, name: "Consultants (to confirm)",
           short: "Third parties who influence large farmers.",
-          purpose: "A consultant advises large, high-value farmers, recommends products, and earns commission. This appears in Session 2 only. It is not in the SOW, the questionnaire or any SOP.",
+          purpose: "A consultant advises large, high-value farmers, recommends products, and earns commission. This was raised in one discussion only and is not in the agreed scope.",
           points: [
             "A consultant may influence about 200 to 300 farmers and work with several companies.",
             "This needs a new record, a link to dealers and a commission rule."
@@ -1270,7 +1268,7 @@ window.KB_DOC = {
         {
           id: "al", no: 10, name: "Alerts and Escalations",
           short: "Nudge people and push problems up.",
-          purpose: "An alert tells a person something needs attention. An escalation moves it up the chain when nothing is done. The SOP calls the escalation matrix a suggestion, because none exists today.",
+          purpose: "An alert tells a person something needs attention. An escalation moves it up the chain when nothing is done. The escalation matrix is a suggestion, because none exists today.",
           points: [
             "Missed farmer visit: reporting manager and Sales Coordination, next day.",
             "Three days in a row missed: ASM or RSM."
@@ -1280,7 +1278,7 @@ window.KB_DOC = {
               s: "To the rep: a farmer saved with a mandatory field missing, or a possible duplicate. To the Advisory team: a new Non-User farmer not actioned in 24 hours, and new farmers added at a dealer visit. Weekly: ASM, RSM and Sales Coordination get a visit compliance percentage by team." },
             { n: "10.2 Escalations", w: "Alerts that move up when nothing is done.",
               s: "Non-User not actioned in 48 hours goes to the Advisory Team Lead. A monthly visit target missed is discussed in the monthly review with the RSM or Sales Head.",
-              r: "The Existing Dealer SOP leaves the Marketing alert blank (F-18)." }
+              r: "The Marketing alert is left blank in the current process (F-18)." }
           ],
           outcome: "Problems reach the right person quickly.",
           q: ["F-17", "F-18"]
@@ -1290,14 +1288,14 @@ window.KB_DOC = {
           short: "Give managers a clear farmer view without Excel.",
           purpose: "Replace paper lists and manual Excel with live reports. Today there is no farmer purchase analysis for liquidation.",
           points: [
-            "Reports come from the Farmer Visit SOP and the SOW.",
-            "Farmer additions by dealer is a monthly report in the Existing Dealer SOP."
+            "Reports come from the agreed visit process and scope.",
+            "Farmer additions by dealer is a monthly report."
           ],
           parts: [
             { n: "11.1 Farmer Reports", w: "Reports for daily work.",
               s: "Farmer visits done against planned by employee (in Excel). New farmers added by territory and dealer. User and Non-User split. Coverage by village and dealer. Satisfaction trend by product and region. Field Day attendance against testimonials captured. Farmer coverage against plan, by crop acreage." },
-            { n: "11.2 SOW Reports", w: "Reports named in the SOW.",
-              s: "Dealer and farmer reports on sales, visits, orders, service cases and engagement. The SOW has eight fixed dashboards across the project; none is farmer-only." }
+            { n: "11.2 Agreed Scope Reports", w: "Reports named in the agreed scope.",
+              s: "Dealer and farmer reports on sales, visits, orders, service cases and engagement. The agreed scope has eight fixed dashboards across the project; none is farmer-only." }
           ],
           outcome: "Managers see farmers, visits and results at a glance.",
           q: ["F-02"]
@@ -1382,30 +1380,28 @@ window.KB_DOC = {
       questions: [
         { id: "F-01", sub: "fp", q: "Is a farmer created directly at the visit, or as a lead first?", why: "Affects the data model, data volume and licensing." },
         { id: "F-02", sub: "fp", q: "How many farmers are there today, and how many in 2 to 3 years?", why: "Volume decides the object choice and licence cost." },
-        { id: "F-03", sub: "fp", q: "How should User and Non-User be decided, if Salesforce has no purchase data?", why: "Dealers sell on their own systems, so the SOP rule has no data source." },
+        { id: "F-03", sub: "fp", q: "How should User and Non-User be decided, if Salesforce has no purchase data?", why: "Dealers sell on their own systems, so the current rule has no data source." },
         { id: "F-04", sub: "dl", q: "Is the radius 15 or 20 km, and 3 to 4 dealers or up to 4? Who chooses the dealers?", why: "The rule must be exact to automate it." },
         { id: "F-05", sub: "fp", q: "Is the mobile number the only duplicate check? What if farmers share a phone?", why: "Shared phones can wrongly block real farmers." },
         { id: "F-06", sub: "en", q: "How many farmers are in the current field app, and is the data clean?", why: "Moving old farmers needs a clean-up we have not sized." },
-        { id: "F-07", sub: "in", q: "Are cashback, coupons, QR codes and the lucky draw in scope, or only their results?", why: "Found in session notes only. Looks like a separate loyalty project." },
-        { id: "F-08", sub: "sd", q: "Is the satellite dashboard in scope, inside Salesforce or as a link?", why: "Not in the SOW contents. Likely extra scope." },
-        { id: "F-09", sub: "sd", q: "Do farmer samples use the Sample Management process or a lighter record?", why: "The SOW covers customer samples, not clearly farmer samples." },
-        { id: "F-10", sub: "ad", q: "Do the demand generation, Advisory and agronomy teams use Salesforce, and with which licences?", why: "No document says they log in. Licence cost depends on it." },
+        { id: "F-07", sub: "in", q: "Are cashback, coupons, QR codes and the lucky draw in scope, or only their results?", why: "Raised in discussion only. Looks like a separate loyalty project." },
+        { id: "F-08", sub: "sd", q: "Is the satellite dashboard in scope, inside Salesforce or as a link?", why: "Not in the agreed scope. Likely extra scope." },
+        { id: "F-09", sub: "sd", q: "Do farmer samples use the Sample Management process or a lighter record?", why: "Sample Management covers customer samples, not clearly farmer samples." },
+        { id: "F-10", sub: "ad", q: "Do the demand generation, Advisory and agronomy teams use Salesforce, and with which licences?", why: "It is not confirmed that they log in. Licence cost depends on it." },
         { id: "F-11", sub: "fp", q: "Will farmers log in anywhere (portal or WhatsApp)?", why: "Decides whether a farmer portal licence is needed." },
         { id: "F-12", sub: "fp", q: "What consent wording do you need for using a farmer's photo and data?", why: "Photos and stories are used in marketing." },
         { id: "F-13", sub: "en", q: "Which languages are needed for voice notes and farmer messages?", why: "Decides the voice note set-up and cost." },
-        { id: "F-14", sub: "sd", q: "Where does the agronomist sit in the company? Does the agronomist use Salesforce, and who records demo plot results?", why: "Agronomists appear only in session notes, never as users." },
-        { id: "F-15", sub: "fp", q: "Which farmer field list is final: the questionnaire's (gender, cluster, acres) or the SOP's 16 fields?", why: "The two lists differ." },
-        { id: "F-16", sub: "cn", q: "Are consultants in scope? If yes, who calculates the commission and do consultants log in?", why: "Found in Session 2 only. Could be heavy to build." },
+        { id: "F-14", sub: "sd", q: "Where does the agronomist sit in the company? Does the agronomist use Salesforce, and who records demo plot results?", why: "Agronomists were mentioned in discussion only, never as users." },
+        { id: "F-15", sub: "fp", q: "Which farmer field list is final: the earlier list (gender, cluster, acres) or the 16 fields in the visit process?", why: "The two lists differ." },
+        { id: "F-16", sub: "cn", q: "Are consultants in scope? If yes, who calculates the commission and do consultants log in?", why: "Raised in one discussion only. Could be heavy to build." },
         { id: "F-17", sub: "ad", q: "When a dealer visit adds farmers, what must the Advisory team do with the alert, and by when?", why: "The alert is defined, the action is not." },
-        { id: "F-18", sub: "al", q: "The Existing Dealer SOP leaves the Marketing alert blank. What should Marketing be told?", why: "Needed to build the alert." }
+        { id: "F-18", sub: "al", q: "The Marketing alert is left blank today. What should Marketing be told?", why: "Needed to build the alert." }
       ]
     },
 
     /* =================================================================
        MODULE 04: PRODUCT MANAGEMENT
-       Sources: SOW (Product Management, SAP Integration Matrix, Quotation, Reports),
-       Sessions 1, 2, 3, 4 and 7, Existing Dealer SOP, Farmer Visit SOP.
-       "(to confirm)" = found only in an AI-generated session summary.
+       "(to confirm)" = raised in discussions, not yet agreed.
        ================================================================= */
     {
       id: "product", no: "04", icon: "📦", status: "active",
@@ -1413,14 +1409,14 @@ window.KB_DOC = {
       tagline: "One product list and one price, from SAP, used in every order, quote, sample and report",
       summary:
         "SAP owns the product, the price and the material code. Salesforce receives them, shows them to the field team, and uses them in orders, quotes, samples, agreements and reports. " +
-        "On top of that sit the discount rules the sessions describe: lifting discount, cash discount, credit notes, schemes and a special rate above 96 packets. " +
-        "The SOW gives Product Management only a short section, so most pricing rules here come from session notes and need the client to confirm them.",
+        "On top of that sit the discount rules raised so far: lifting discount, cash discount, credit notes, schemes and a special rate above 96 packets. " +
+        "The agreed scope gives Product Management only a short section, so most pricing rules here were raised in discussions and need the client to confirm them.",
 
       ui: {
         typesTab: "Who uses it",
         typesTag: "Who uses it",
         typesTitle: "Five groups, <em>one product list</em>",
-        typesSub: "Each group touches products differently. Groups marked (to confirm) come only from session notes.",
+        typesSub: "Each group touches products differently. Groups marked (to confirm) were raised in discussions and are not yet agreed.",
         typeLabels: ["Who", "What they do", "What they own", "Result"],
         pathsTitle: "Three journeys, <em>side by side</em>",
         pathsSub: "A product starts in SAP, reaches the rep, and is priced on an order. A special rate takes a longer approval path. Steps run top to bottom. Click any step for details.",
@@ -1461,30 +1457,30 @@ window.KB_DOC = {
         { n: "Quotation and Order", d: "Quote lines and order lines use the same product and price" },
         { n: "Farmer 360 (Module 03)", d: "Products used by the farmer, product leaflets, samples" },
         { n: "Lead Management (Module 01)", d: "Product interest on a lead, and samples for B2B leads" },
-        { n: "Dealer Portal", d: "Price requests from dealers (to confirm, not in the SOW portal scope)" }
+        { n: "Dealer Portal", d: "Price requests from dealers (to confirm, not in the agreed portal scope)" }
       ],
 
       /* ---------- sub-modules ---------- */
       subModules: [
         {
           id: "pm", no: 1, name: "Product Master",
-          short: "One record per product, with the fields the SOW lists.",
+          short: "One record per product, with the agreed fields.",
           purpose: "Keep the list of Kan Biosys products in Salesforce with name, code, family, category, subgroup, description, unit and active status. Sales uses this list everywhere.",
           points: [
             "SAP is the system of record, so the SAP material code is the key.",
-            "The SOW also says users can create products. Who owns the master is still open (P-01)."
+            "The agreed scope also says users can create products. Who owns the master is still open (P-01)."
           ],
           parts: [
             { n: "1.1 Product Record", w: "The basic details of one product.",
               u: "An admin views or edits the allowed fields.",
               s: "Holds name, product code, family, category, subgroup, description, unit of measure and active status.",
-              r: "The SOW says other required attributes, but never names them (P-16)." },
+              r: "The agreed scope says \"other required attributes\" but never names them (P-16)." },
             { n: "1.2 Product Hierarchy", w: "Family, category and subgroup.",
               u: "Picks the right group when needed.",
-              s: "Keeps three levels so reports and pickers can filter by group. Session 3 says to group by product category, not by clubs (to confirm).",
-              r: "No document lists the actual families or categories (P-02)." },
+              s: "Keeps three levels so reports and pickers can filter by group. Group by product category, not by clubs (to confirm).",
+              r: "No list of the actual families or categories has been shared (P-02)." },
             { n: "1.3 Material Code and Naming", w: "The unique code that ties Salesforce to SAP.",
-              s: "Uses the material code as the key, so a sync never creates a duplicate. Session 3 says dealer systems name products differently and cause mismatches (to confirm).",
+              s: "Uses the material code as the key, so a sync never creates a duplicate. Dealer systems name products differently and cause mismatches (to confirm).",
               r: "A mapping from dealer names to material codes may be needed (P-03)." },
             { n: "1.4 Packs and Units", w: "Pack size and unit.",
               s: "Keeps pack size and unit. Discounts are counted on total litres, for example a 5 kg pack counted as 25 litres (to confirm).",
@@ -1503,7 +1499,7 @@ window.KB_DOC = {
           purpose: "SAP is the system of record for product and price. Salesforce receives it on an agreed schedule or API call. Creatique builds the Salesforce side. The SAP team owns the API and the SAP side.",
           points: [
             "Direction is SAP to Salesforce only.",
-            "Session 2 says price updates sync once a year. The SOW says scheduled or API. These differ (P-08)."
+            "Price updates were said to sync once a year, while the agreed scope says scheduled or API. These differ (P-08)."
           ],
           parts: [
             { n: "2.1 Product Sync", w: "SAP sends the product list.",
@@ -1521,7 +1517,7 @@ window.KB_DOC = {
         {
           id: "pb", no: 3, name: "Price Books and Price Lists",
           short: "Where the price lives in Salesforce.",
-          purpose: "Hold product-wise price list details. The SOW says price books and entries are configured if required, so the need is not yet confirmed.",
+          purpose: "Hold product-wise price list details. The agreed scope says price books and entries are configured if required, so the need is not yet confirmed.",
           points: [
             "Salesforce either stores SAP prices in price books or only displays them (P-05).",
             "The number of price lists decides the number of price books (P-06)."
@@ -1544,14 +1540,14 @@ window.KB_DOC = {
         {
           id: "ds", no: 4, name: "Discounts and Schemes",
           short: "The discount rules on an order.",
-          purpose: "Work out what the dealer pays. All figures here are from session notes and need the client to confirm them.",
+          purpose: "Work out what the dealer pays. All figures here were raised in discussions and need the client to confirm them.",
           points: [
             "Dealer 360 already shows these discounts (D-25 to D-27). Build the rules once.",
-            "No document says how the discounts combine (P-09)."
+            "No rule has been given for how the discounts combine (P-09)."
           ],
           parts: [
             { n: "4.1 Lifting Discount", w: "A discount for the quantity picked up.",
-              s: "Calculated when the order is booked, from the dealer price. Session 2 gives Rs 27 per packet for bulk (to confirm)." },
+              s: "Calculated when the order is booked, from the dealer price. Rs 27 per packet for bulk was mentioned (to confirm)." },
             { n: "4.2 Cash Discount", w: "A discount for early payment.",
               s: "After the order is saved, shows options for advance payment or payment in 15, 30 or 45 days, so the rep can tell the dealer. It is independent of the volume discount." },
             { n: "4.3 Credit Notes", w: "How volume and prompt-payment discounts are paid back.",
@@ -1568,7 +1564,7 @@ window.KB_DOC = {
         {
           id: "pr", no: 5, name: "Price Requests and Vouchers (to confirm)",
           short: "A special rate above the top slab, approved and tied to one dealer.",
-          purpose: "Session 2 describes a special rate for orders above 96 packets, handled through a request and a voucher. It is not in the SOW, so scope must be confirmed first.",
+          purpose: "A special rate for orders above 96 packets, handled through a request and a voucher, was described. It is not in the agreed scope, so scope must be confirmed first.",
           points: [
             "Only about 3 to 5% of requests go above 96 packets (to confirm).",
             "A simple quotation approval may be enough for phase one (P-11)."
@@ -1577,7 +1573,7 @@ window.KB_DOC = {
             { n: "5.1 Price Request", w: "The dealer asks for a better rate.",
               u: "The dealer raises it in the dealer portal.",
               s: "Creates a request for the product and quantity, and routes it for approval.",
-              r: "The SOW portal scope does not list price requests." },
+              r: "The agreed portal scope does not list price requests." },
             { n: "5.2 Approval", w: "A manager decides.",
               u: "The approver approves, rejects or revises the rate.",
               s: "Uses dealer payment history and commercial feasibility. Records the decision.",
@@ -1592,10 +1588,10 @@ window.KB_DOC = {
         {
           id: "pu", no: 6, name: "Products in Orders, Quotes, Stock and Samples",
           short: "The same product list in every place a product is used.",
-          purpose: "The SOW says users manage products used in opportunities, quotations, samples, agreements and orders.",
+          purpose: "Users manage products used in opportunities, quotations, samples, agreements and orders.",
           points: [
             "Quote lines and order lines hold multiple products, price and discount.",
-            "The SOW says no order blocking by dealer certification unless Kan Biosys approves it (P-15)."
+            "The agreed scope says no order blocking by dealer certification unless Kan Biosys approves it (P-15)."
           ],
           parts: [
             { n: "6.1 Quote and Order Lines", w: "Products on a quote or order.",
@@ -1618,7 +1614,7 @@ window.KB_DOC = {
           short: "Which products to push to which dealer.",
           purpose: "The crop plan (POP) sets the focus crops and products for each dealer. Reps also push new launches.",
           points: [
-            "A dealer has 3 to 5 focus crops (Session 4), or 5 within 15 km (Session 3). The figures differ (to confirm)."
+            "A dealer has 3 to 5 focus crops, or 5 within 15 km. The figures differ (to confirm)."
           ],
           parts: [
             { n: "7.1 Focus Crops and Products", w: "The dealer's priority list.",
@@ -1635,9 +1631,9 @@ window.KB_DOC = {
         {
           id: "rp", no: 8, name: "Product Reports",
           short: "Product-wise numbers for management.",
-          purpose: "The SOW lists product-wise reports.",
+          purpose: "The agreed scope lists product-wise reports.",
           points: [
-            "Product focus analysis is named in the SOW but not defined."
+            "Product focus analysis is named in the agreed scope but not defined."
           ],
           parts: [
             { n: "8.1 Product-wise Reports", w: "Numbers by product.",
@@ -1652,7 +1648,7 @@ window.KB_DOC = {
         {
           id: "ex", no: 9, name: "Export Products (to confirm)",
           short: "Brand variants, custom formulations and registration.",
-          purpose: "Session 7 says export clients may register the same formulation under their own brand, and may get a custom formulation. About 70% of export products are existing and 30% are new.",
+          purpose: "Export clients may register the same formulation under their own brand, and may get a custom formulation. About 70% of export products are existing and 30% are new.",
           points: [
             "Registration in a new country takes 6 months to 2.5 years (to confirm).",
             "Export is its own module later. This part only sets the product side."
@@ -1735,30 +1731,28 @@ window.KB_DOC = {
 
       /* ---------- questions ---------- */
       questions: [
-        { id: "P-01", sub: "pm", q: "Who owns the product master: SAP only, or can Salesforce users create products?", why: "The SOW says both. This decides permissions and sync direction." },
-        { id: "P-02", sub: "pm", q: "Can we get the current product list with codes, families, categories, subgroups, pack sizes and units?", why: "Needed to design the hierarchy and picklists. No list was uploaded." },
+        { id: "P-01", sub: "pm", q: "Who owns the product master: SAP only, or can Salesforce users create products?", why: "The agreed scope says both. This decides permissions and sync direction." },
+        { id: "P-02", sub: "pm", q: "Can we get the current product list with codes, families, categories, subgroups, pack sizes and units?", why: "Needed to design the hierarchy and picklists. No list has been shared yet." },
         { id: "P-03", sub: "pm", q: "Is the SAP material code the unique key on both sides? How are dealer-system names mapped to it?", why: "Prevents duplicates and mismatches." },
         { id: "P-04", sub: "pm", q: "What is the base unit: packet, kg or litre? What are the pack-to-litre rules?", why: "Discounts are counted on total litres." },
-        { id: "P-05", sub: "pb", q: "Does Salesforce hold prices in price books, or only display SAP prices?", why: "The SOW says price books are 'if required'." },
+        { id: "P-05", sub: "pb", q: "Does Salesforce hold prices in price books, or only display SAP prices?", why: "The agreed scope says price books are \"if required\"." },
         { id: "P-06", sub: "pb", q: "How many price lists exist: domestic, export, by state, by dealer level?", why: "Decides the number of price books." },
         { id: "P-07", sub: "pb", q: "Do price lists or product access change with the Dealer Operating Funnel level?", why: "Links to the Dealer 360 level rules." },
-        { id: "P-08", sub: "sy", q: "How often do prices change, and does SAP push them yearly, on change, or daily?", why: "Session 2 says yearly. The SOW says scheduled or API." },
-        { id: "P-09", sub: "ds", q: "Please share the lifting slab table and the cash discount table, and say how they combine.", why: "Needed to build the discount rules. No document explains it." },
+        { id: "P-08", sub: "sy", q: "How often do prices change, and does SAP push them yearly, on change, or daily?", why: "Yearly was mentioned. The agreed scope says scheduled or API." },
+        { id: "P-09", sub: "ds", q: "Please share the lifting slab table and the cash discount table, and say how they combine.", why: "Needed to build the discount rules. No rule has been given." },
         { id: "P-10", sub: "pr", q: "Is the 96-packet special-rate threshold fixed, or set per product?", why: "Decides the approval rule." },
-        { id: "P-11", sub: "pr", q: "Are price requests and vouchers in scope, and in the dealer portal?", why: "Not in the SOW. Affects scope, licences and effort." },
+        { id: "P-11", sub: "pr", q: "Are price requests and vouchers in scope, and in the dealer portal?", why: "Not in the agreed scope. Affects scope, licences and effort." },
         { id: "P-12", sub: "pr", q: "Who approves a price request: Territory Manager, RSM or Sales Head, and by what value?", why: "Decides the approval chain." },
         { id: "P-13", sub: "ds", q: "What are the scheme rules: validity, eligibility and stacking?", why: "Schemes run about three months. Rules are not given." },
         { id: "P-14", sub: "ex", q: "Do export clients get the same formulation under different brand names? How is it stored in SAP?", why: "Decides the export product model." },
-        { id: "P-15", sub: "pu", q: "Does certification or capability by product family restrict who can order?", why: "The SOW says no blocking unless Kan Biosys approves it." },
-        { id: "P-16", sub: "pm", q: "Which attributes are in 'other required product attributes': registration number, batch, shelf life, hazard class?", why: "Decides the extra product fields." }
+        { id: "P-15", sub: "pu", q: "Does certification or capability by product family restrict who can order?", why: "The agreed scope says no blocking unless Kan Biosys approves it." },
+        { id: "P-16", sub: "pm", q: "Which attributes are in \"other required product attributes\": registration number, batch, shelf life, hazard class?", why: "Decides the extra product fields." }
       ]
     },
 
     /* =================================================================
        MODULE 05: DEALER PORTAL
-       Sources: SOW (Dealer Management > Dealer Portal), Sessions 2, 4 and 7 (AI-generated
-       summaries), Dealer 360 sub-module 12, Product Management sub-module 5.
-       "(to confirm)" = found only in an AI-generated session summary.
+       "(to confirm)" = raised in discussions, not yet agreed.
        "(needs verification)" = a Salesforce feature, limit or price we have not confirmed.
        Structure: Module > 3 sub-modules > sub-sub-modules (the "parts").
        ================================================================= */
@@ -1769,8 +1763,8 @@ window.KB_DOC = {
       summary:
         "The Dealer Portal is a secure website where an active dealer logs in to see quotes and orders, place a new order, raise a service case and download documents. " +
         "A dealer sees only its own records, and everything the dealer does is saved on the same Dealer Account the sales team works from. " +
-        "The SOW gives this section a short list of tasks, and the sessions never described it in detail. So the access rules, the roles inside a dealer and any money information " +
-        "are our proposal, marked (to confirm), until we receive the access matrix from Session 4.",
+        "The agreed scope gives this section a short list of tasks, and it was never described in detail. So the access rules, the roles inside a dealer and any money information " +
+        "are our proposal, marked (to confirm), until we receive the access matrix.",
 
       ui: {
         typesTab: "Who uses it",
@@ -1828,8 +1822,8 @@ window.KB_DOC = {
           short: "Who can log in, how they log in, and what each person may see.",
           purpose: "Decide who can log in, how they prove who they are, and what each person is allowed to see. Everything else in the portal depends on this.",
           points: [
-            "The SOW sets the model: Partner Community, external dealer users linked to the Dealer Account, and own records only (SOW, Dealer Management, Dealer Portal).",
-            "Session 4 says a portal modules and access authority matrix was shared. It is not in the project, so the access rules below are our proposal, not the agreed list (DP-01).",
+            "The agreed scope sets the model: Partner Community, external dealer users linked to the Dealer Account, and own records only.",
+            "A portal modules and access authority matrix was mentioned, but we have not received it. So the access rules below are our proposal, not the agreed list (DP-01).",
             "Licence cost is the biggest risk. The goal is 3,000 to 10,000 dealers (to confirm), and Partner Community is a paid licence per user (needs verification). Other external licence types may be cheaper but give less access (needs verification).",
             "Declarative first: Experience Cloud site, profiles, permission sets, sharing and field-level security. No Apex is needed for access."
           ],
@@ -1840,18 +1834,18 @@ window.KB_DOC = {
               r: "Who creates the user, and at which onboarding step, is open (DP-03). The SAP dealer code should exist first." },
             { n: "1.2 Login Method", w: "How the dealer proves who they are.",
               u: "Logs in with a username and password, or with a one-time code on the mobile (to confirm).",
-              s: "Applies the agreed method. Session notes say dealers prefer a one-time code and mostly use WhatsApp (to confirm).",
+              s: "Applies the agreed method. Dealers are said to prefer a one-time code and mostly use WhatsApp (to confirm).",
               r: "Passwordless login, SMS delivery and its cost need verification (DP-04)." },
             { n: "1.3 Roles Inside a Dealer", w: "Whether the owner, accountant and staff see the same things.",
               u: "The dealer owner may add or remove users (to confirm).",
               s: "Uses roles so one user sees all records of its own dealer, and another sees only what they created.",
-              r: "Not in any document. We propose: the owner sees all dealer records, staff see their own entries (DP-05)." },
+              r: "Not agreed anywhere yet. We propose: the owner sees all dealer records, staff see their own entries (DP-05)." },
             { n: "1.4 Own Records Only", w: "A dealer can never see another dealer's data.",
               s: "Keeps Account and related records private for external users, shares them through the dealer's own account, and uses field-level security to hide internal fields such as internal notes, level rules and discounts not meant for dealers. No guest access.",
               r: "Sharing for external users has limits and must be tested with real data volume (needs verification). Sub-dealers: own login or under the parent? (DP-06)" },
             { n: "1.5 What the Dealer May Do on Each Record", w: "The access rules, record by record.",
               s: "Account: read own. Contact: read the dealer's contacts, edit own details (to confirm). Quote: read. Order: read, create and submit. Case: create, read and comment. Documents: read, and upload own.",
-              r: "The SOW also lists Opportunity. We recommend leaving it out: dealer onboarding is not an Opportunity (Lead module, Q-15), and a dealer should not see the internal sales pipeline (DP-07)." },
+              r: "The agreed scope also lists Opportunity. We recommend leaving it out: dealer onboarding is not an Opportunity (Lead module, Q-15), and a dealer should not see the internal sales pipeline (DP-07)." },
             { n: "1.6 Blocked Dealers and Switching Off", w: "What happens when a dealer is Blocked, or a user leaves.",
               u: "The portal admin switches a user off.",
               s: "Uses the dealer status from SAP. Proposal: a Blocked dealer can still log in and view, but cannot submit a new order (to confirm).",
@@ -1862,10 +1856,10 @@ window.KB_DOC = {
         },
         {
           id: "ss", no: 2, name: "Dealer Self-Service",
-          short: "What the dealer does after login: the tasks the SOW lists.",
-          purpose: "Everything the dealer does after login. This is the scope the SOW agrees: landing dashboard, quotes, orders and SAP status, order creation, service cases, documents, activity on the Dealer Account, and dealer-wise reports.",
+          short: "What the dealer does after login: the tasks in the agreed scope.",
+          purpose: "Everything the dealer does after login. This is the agreed scope: landing dashboard, quotes, orders and SAP status, order creation, service cases, documents, activity on the Dealer Account, and dealer-wise reports.",
           points: [
-            "Each part below comes from the SOW list. Our own additions are marked (to confirm).",
+            "Each part below comes from the agreed list. Our own additions are marked (to confirm).",
             "Declarative first: Experience Cloud pages, list views, reports and Screen Flow. A custom screen (LWC) is needed only if the order form is too complex for Flow (to decide).",
             "Dealers mostly use WhatsApp today (to confirm). A portal order and a WhatsApp order must create the same order and follow the same checks (DP-17).",
             "Order submit needs a live link to SAP for status and credit. If SAP is down, the dealer cannot submit. This is a risk to accept or design around."
@@ -1878,7 +1872,7 @@ window.KB_DOC = {
             { n: "2.2 Quotes", w: "Quotes shared with the dealer.",
               u: "Opens a quote and sees details, products, quantities, prices and status.",
               s: "Shows only quotes for this dealer, with their status. Hides internal fields.",
-              r: "The SOW says view only. Who creates dealer quotes, and whether a dealer can accept one online, is not stated (DP-10). Quotation is a later module." },
+              r: "The agreed scope says view only. Who creates dealer quotes, and whether a dealer can accept one online, is not stated (DP-10). Quotation is a later module." },
             { n: "2.3 Orders and SAP Status", w: "Every order of the dealer, and where it is.",
               u: "Filters by date and status and opens an order.",
               s: "Shows the order lines, the SAP order number, the status (Draft to Closed), dispatch and delivery. If sending to SAP failed, shows the reason in plain words.",
@@ -1890,7 +1884,7 @@ window.KB_DOC = {
             { n: "2.5 Service Cases", w: "Complaints and support requests from the dealer.",
               u: "Raises a case, picks a type, adds a description and photos, follows the status and adds comments.",
               s: "Creates the Case on the Dealer Account, routes it to the service team, shows status and replies to the dealer, and shows the result when closed.",
-              r: "Case types, owners and response times are not defined (DP-12). A session note (Session 3) says portal user management needs clear grievance handling, with a team hierarchy from user up to manager (to confirm). Case Management is a later module." },
+              r: "Case types, owners and response times are not defined (DP-12). Portal user management also needs clear grievance handling, with a team hierarchy from user up to manager (to confirm). Case Management is a later module." },
             { n: "2.6 Documents", w: "Files the dealer can see or upload.",
               u: "Downloads shared documents and uploads own files.",
               s: "Shows only documents shared with this dealer. Keeps uploads on the Dealer Account with who uploaded and when.",
@@ -1905,11 +1899,11 @@ window.KB_DOC = {
         {
           id: "st", no: 3, name: "Money and Returns (to confirm)",
           short: "Credit, ledger, invoices, returns and price requests: outside the agreed list.",
-          purpose: "Dealers ask for credit, ledger, invoices and credit notes, and for returns. None of these is in the SOW portal list. This sub-module is kept apart so it can be added or dropped without touching the agreed scope in sub-modules 1 and 2.",
+          purpose: "Dealers ask for credit, ledger, invoices and credit notes, and for returns. None of these is in the agreed portal list. This sub-module is kept apart so it can be added or dropped without touching the agreed scope in sub-modules 1 and 2.",
           points: [
             "SAP holds these figures. Salesforce can only show what SAP sends, so each item adds an SAP integration.",
             "Dealer 360 already shows credit, outstanding and invoices to the rep (D-22 to D-24). Showing them to the dealer is a separate business decision for Kan Biosys.",
-            "Online payment is not mentioned in any document, so it is not included."
+            "Online payment has not been mentioned by the client, so it is not included."
           ],
           parts: [
             { n: "3.1 Credit and Outstanding", w: "The dealer's own money position.",
@@ -1923,15 +1917,15 @@ window.KB_DOC = {
             { n: "3.3 Invoices and Credit Notes", w: "Copies of invoices and credit notes.",
               u: "Opens or downloads an invoice or a credit note.",
               s: "Shows only the agreed number of months (D-24). Credit notes follow the 90-day rule from Product Management (to confirm).",
-              r: "Each extra document type adds SAP work (DP-15). A session note (Session 2) says a countdown of 27 days must show in the dealer portal as an action item. What it counts is not clear, probably the credit note window (to confirm, DP-15)." },
+              r: "Each extra document type adds SAP work (DP-15). A countdown of 27 days was said to show in the dealer portal as an action item. What it counts is not clear, probably the credit note window (to confirm, DP-15)." },
             { n: "3.4 Returns", w: "A request to return goods.",
               u: "Raises a return with product, batch, quantity and reason.",
               s: "Creates the request, routes it for approval and shows its status. The return rate feeds the dealer levels (Dealer 360, 3.6).",
-              r: "Returns are not in the SOW portal list and no return process is documented. It could be a Case type instead of a new object (DP-16)." },
+              r: "Returns are not in the agreed portal list and no return process has been shared. It could be a Case type instead of a new object (DP-16)." },
             { n: "3.5 Price Requests", w: "A dealer asks for a special rate.",
               u: "Raises a request for a product and quantity above the top slab.",
               s: "Follows the approval and voucher steps in Product Management, 5.1 to 5.3.",
-              r: "Not in the SOW. Decide it once in Product Management (P-11), not twice." }
+              r: "Not in the agreed scope. Decide it once in Product Management (P-11), not twice." }
           ],
           outcome: "A clear decision on which money items dealers may see, before any SAP work starts.",
           q: ["DP-14", "DP-15", "DP-16"]
@@ -1973,7 +1967,7 @@ window.KB_DOC = {
               { id: "pq1", t: "Sales prepares the quote", sub: "ss", q: ["DP-10"], d: "Done by the internal team in the Quotation module, not in the portal." },
               { id: "pq2", t: "Quote shared with the dealer", sub: "ss", d: "Only quotes for this dealer appear on its portal." },
               { id: "pq3", t: "Dealer views the quote", sub: "ss", d: "Details, products, quantities, pricing and status. Internal fields are hidden." },
-              { id: "pq4", t: "Dealer accepts, or not?", sub: "ss", q: ["DP-10"], d: "The SOW says view only. Online acceptance is not agreed." },
+              { id: "pq4", t: "Dealer accepts, or not?", sub: "ss", q: ["DP-10"], d: "The agreed scope says view only. Online acceptance is not agreed." },
               { id: "pq5", t: "Order created from the quote", sub: "ss", d: "If acceptance is agreed, the order follows the same checks as the order journey." }
             ]
           },
@@ -2003,29 +1997,569 @@ window.KB_DOC = {
 
       /* ---------- questions ---------- */
       questions: [
-        { id: "DP-01", sub: "ac", q: "Please share the portal modules and access authority matrix from Session 4. Who is allowed to see and do what?", why: "It is not in the project. Until we have it, our access rules are only a proposal." },
+        { id: "DP-01", sub: "ac", q: "Please share the portal modules and access authority matrix. Who is allowed to see and do what?", why: "We have not received it. Until we do, our access rules are only a proposal." },
         { id: "DP-02", sub: "ac", q: "How many dealers will log in at the start, and in 2 to 3 years? How many users per dealer?", why: "Licence cost depends on it. Partner Community is priced per user (needs verification), and the 3,000 to 10,000 dealer goal is large." },
         { id: "DP-03", sub: "ac", q: "Who creates a dealer's portal user, and at which onboarding step: right after the SAP code, or later on request?", why: "Decides the process and who needs admin rights." },
         { id: "DP-04", sub: "ac", q: "How should dealers log in: password, or a one-time code on the mobile? Is the SMS cost accepted?", why: "Dealers mostly use WhatsApp and mobile (to confirm). Passwordless login and SMS options need verification." },
-        { id: "DP-05", sub: "ac", q: "Should the dealer's owner, accountant and staff see different things? Can the owner add and remove users?", why: "Not in any document. Decides the roles and the sharing set-up." },
+        { id: "DP-05", sub: "ac", q: "Should the dealer's owner, accountant and staff see different things? Can the owner add and remove users?", why: "Not agreed yet. Decides the roles and the sharing set-up." },
         { id: "DP-06", sub: "ac", q: "Do sub-dealers and retailers under a dealer log in, or only the main dealer?", why: "Sub-dealers are not linked anywhere today (Dealer 360, D-04). Each extra login adds cost." },
-        { id: "DP-07", sub: "ac", q: "The SOW lists Opportunity for portal access. We recommend leaving it out. Do you agree?", why: "Dealer onboarding is not an Opportunity (Lead module, Q-15), and a dealer should not see the sales pipeline." },
+        { id: "DP-07", sub: "ac", q: "The agreed scope lists Opportunity for portal access. We recommend leaving it out. Do you agree?", why: "Dealer onboarding is not an Opportunity (Lead module, Q-15), and a dealer should not see the sales pipeline." },
         { id: "DP-08", sub: "ac", q: "When a dealer is Blocked, can they still log in? Can they view, save a draft, or nothing?", why: "Order submit depends on the SAP status. Dealer 360 (D-28) asks the same for the rep." },
         { id: "DP-09", sub: "ss", q: "Which tiles should the landing page show: open orders, quotes, cases, and any money figures?", why: "Decides the dashboard and whether SAP data is needed on every login." },
-        { id: "DP-10", sub: "ss", q: "Who creates dealer quotes, and can the dealer accept a quote online, or only view it?", why: "The SOW says view only. Quotes are an internal process in a later module." },
+        { id: "DP-10", sub: "ss", q: "Who creates dealer quotes, and can the dealer accept a quote online, or only view it?", why: "The agreed scope says view only. Quotes are an internal process in a later module." },
         { id: "DP-11", sub: "ss", q: "How fresh must the order status from SAP be: live, hourly or daily? Does SAP push it, or does Salesforce ask for it?", why: "Decides the integration pattern and the API load." },
         { id: "DP-12", sub: "ss", q: "Which case types do dealers raise, who owns each, and what response time is promised?", why: "Needed for case routing and for the status the dealer sees." },
         { id: "DP-13", sub: "ss", q: "Which documents should dealers see or upload, and who uploads them? Which must never show (PAN, Aadhaar, bank papers)?", why: "Files shared with external users need careful sharing." },
-        { id: "DP-14", sub: "st", q: "Should dealers see their credit limit, outstanding and ageing, ledger, invoices and credit notes? Which of these?", why: "Dealers asked for them, but they are not in the SOW portal list. Each one adds SAP work." },
+        { id: "DP-14", sub: "st", q: "Should dealers see their credit limit, outstanding and ageing, ledger, invoices and credit notes? Which of these?", why: "Dealers asked for them, but they are not in the agreed portal list. Each one adds SAP work." },
         { id: "DP-15", sub: "st", q: "If invoices and ledger are shown: how many months, and is a PDF from SAP enough?", why: "Storing all invoices for thousands of dealers is heavy." },
-        { id: "DP-16", sub: "st", q: "Are returns in scope for the portal? What is today's return process, and who approves?", why: "No return process is documented. The return rate feeds the dealer levels." },
+        { id: "DP-16", sub: "st", q: "Are returns in scope for the portal? What is today's return process, and who approves?", why: "No return process has been shared. The return rate feeds the dealer levels." },
         { id: "DP-17", sub: "ss", q: "Should a portal order and a WhatsApp order follow the same minimum quantity, credit check and approval?", why: "Two order channels must not give two sets of rules." },
         { id: "DP-18", sub: "ss", q: "Which languages and devices: Hindi and regional languages, mobile browser only, or a mobile app?", why: "An Experience Cloud site opens in a mobile browser. A native app is extra work (needs verification). Each language adds translation effort." }
       ]
     },
 
-    { id: "opp", no: "06", icon: "📈", status: "coming", name: "Opportunity",
-      tagline: "Coming next", summary: "" },
+    /* =================================================================
+       MODULE 06: OPPORTUNITY MANAGEMENT
+       "(to confirm)" = raised in discussions, not yet agreed.
+       "(needs verification)" = a Salesforce feature, limit or price we have not confirmed.
+       Opportunity is for B2B and export customers. Dealers and farmers use Modules 01 to 05.
+       ================================================================= */
+    {
+      id: "opp", no: "06", icon: "📈", status: "active",
+      name: "Opportunity Management",
+      tagline: "B2B and export deals: from a qualified lead to a won order, with samples, quotes, approvals and forecast",
+      summary:
+        "An Opportunity is one sales deal with one B2B or export customer. It starts when a qualified lead is ready to talk business, and it follows the deal through the NDA, needs discussion, samples and testing, " +
+        "quote, approval and purchase order, until the order goes to SAP. Everything is saved on the one record, so a deal does not depend on one person's email or memory. " +
+        "Dealers and farmers do not need an Opportunity: dealer onboarding is an approval process and farmers are tracked in Farmer 360. " +
+        "Stage names, approval limits and the NDA, credit and BOM steps have not been agreed, so they are our proposal and marked (to confirm).",
+
+      ui: {
+        typesTab: "Who uses it",
+        typesTag: "Who uses it",
+        typesTitle: "Seven groups, <em>one deal record</em>",
+        typesSub: "Each group works on the same Opportunity. Groups marked (to confirm) were raised in discussions and are not yet agreed.",
+        typeLabels: ["Who", "What they do", "What they own", "Result"],
+        pathsTitle: "Four journeys, <em>side by side</em>",
+        pathsSub: "Every deal starts the same way, then follows the journey it needs: a standard domestic deal, a new product with samples, an export deal, or a deal that is lost and later re-opened. Steps run top to bottom. Click any step for details.",
+        split: "the kind of deal decides the journey"
+      },
+
+      types: [
+        { id: "bd", name: "Business development team", color: "#2563eb", icon: "🤝",
+          who: "Business development executives who handle B2B and export customers",
+          source: "Convert leads, run meetings, record needs, raise sample requests, prepare quotes, follow up, close the deal",
+          owner: "Their own opportunities, quotes and samples",
+          end: "Every deal is on record, with a clear next step" },
+        { id: "mgr", name: "BD head and approvers", color: "#7c3aed", icon: "📊",
+          who: "Business development head, Sales Head and regional managers",
+          source: "Approve discounts, special terms and samples; review the pipeline and the forecast",
+          owner: "Approvals and the pipeline of their team",
+          end: "Control without chasing people on email" },
+        { id: "tech", name: "Technical and testing team (to confirm)", color: "#15803d", icon: "🧪",
+          who: "Technical, R&D or quality staff who prepare samples and read test results",
+          source: "Check custom formulation requests, prepare samples, note test feedback",
+          owner: "Sample requests and test results",
+          end: "Samples are not lost, and results are kept" },
+        { id: "fin", name: "Finance and credit", color: "#b45309", icon: "💰",
+          who: "Finance and credit control",
+          source: "Assess the customer's credit, approve payment terms, check the deposit or advance",
+          owner: "Credit assessment and payment term approvals",
+          end: "No order goes out without a credit decision" },
+        { id: "leg", name: "Legal (to confirm)", color: "#475569", icon: "📜",
+          who: "Legal team",
+          source: "Prepare and check NDAs and supply or volume agreements",
+          owner: "NDA and agreement status",
+          end: "No pricing or technical data shared before the NDA" },
+        { id: "ord", name: "Sales Coordination and SAP team", color: "#0e7490", icon: "🔗",
+          who: "Sales Coordination, order desk and the SAP team",
+          source: "Create the SAP customer code, check the order, receive it in SAP, send back the order status",
+          owner: "Customer master and order processing in SAP",
+          end: "Salesforce and SAP agree on every order" },
+        { id: "exp", name: "Export and regulatory team (to confirm)", color: "#0f766e", icon: "🌍",
+          who: "International business development and product registration staff",
+          source: "Check country rules, registration status, currency and shipping terms",
+          owner: "Export checks on an opportunity",
+          end: "Export deals are kept apart from domestic ones" }
+      ],
+
+      connects: [
+        { n: "Lead Management (Module 01)", d: "Qualified B2B and export leads become Opportunities. The conversion point is still open (Q-03, O-02)" },
+        { n: "Product Management (Module 04)", d: "Product list, price books and discount rules used on opportunity products and quotes" },
+        { n: "SAP", d: "Customer code, order submit and order status. BOM stays in SAP" },
+        { n: "Dealer 360 and Dealer Portal", d: "Dealers do not use Opportunity. Dealer orders use the Order process, not a deal" },
+        { n: "Quotation, Sample and Agreement", d: "Child records of the Opportunity. They are built inside this module's journey" },
+        { n: "Email and calendar", d: "Outlook or Gmail logging, so emails and meetings reach the deal" },
+        { n: "Export module (Module 07)", d: "Country registration, import permits and shipping come later. This module only holds the deal" }
+      ],
+
+      /* ---------- sub-modules ---------- */
+      subModules: [
+        {
+          id: "oc", no: 1, name: "Opportunity Creation and Record",
+          short: "One record per sales deal, opened from a qualified lead or by hand.",
+          purpose: "An Opportunity is one deal with one B2B or export customer: what they want, how much, and where the deal stands. It is opened when a lead is ready to talk business.",
+          points: [
+            "Opportunity is for B2B and export customers. Dealers and farmers do not need one (O-01).",
+            "Declarative first: the standard Opportunity object, with Record Types for Domestic B2B and Export, and a page layout for each.",
+            "The point where a lead converts into an Opportunity is still open (O-02, and Lead module Q-03).",
+            "Licences are not yet procured. Opportunity needs a Sales Cloud licence for every user who works on deals (needs verification) (O-26)."
+          ],
+          parts: [
+            { n: "1.1 Create from a Lead", w: "A qualified lead is converted into an Account, a Contact and an Opportunity.",
+              u: "The business development executive converts a qualified B2B or export lead.",
+              s: "Uses standard lead conversion. Copies the lead details, creates the Account, Contact and Opportunity, and keeps the link to the lead and its source.",
+              r: "Converting too early fills the pipeline with weak deals. The point is open (O-02)." },
+            { n: "1.2 Create by Hand", w: "A known customer asks for a new product or a new deal.",
+              u: "Opens the Account and adds a new Opportunity.",
+              s: "Fills Account, owner and type, and sets a default stage." },
+            { n: "1.3 Opportunity Fields", w: "The details of the deal.",
+              u: "Fills name, Account, contact, type, owner, stage, expected close date, product interest, next step, and country and currency for export.",
+              s: "Copies the lead source and channel from the lead, so reports show where deals came from.",
+              r: "The final field list is to be agreed (O-04, O-08)." },
+            { n: "1.4 Duplicate and Account Check", w: "Stops the same deal or customer being opened twice.",
+              u: "Gets a warning when an open Opportunity already exists for the same Account and product.",
+              s: "Uses duplicate rules on Account and a check on open Opportunities.",
+              r: "An existing dealer can also be a B2B buyer. One company must not become two Accounts (O-03)." },
+            { n: "1.5 Owner and Team", w: "Who owns the deal and who helps.",
+              u: "The owner adds team members: technical, finance and order desk.",
+              s: "Uses the standard Opportunity Team and sharing rules, so the team sees the deal and others do not.",
+              r: "Rules for picking the owner (by country or product) are open (Lead module Q-02)." }
+          ],
+          outcome: "One clear record per deal, with an owner, linked to its source lead.",
+          q: ["O-01", "O-02", "O-03", "O-26"]
+        },
+        {
+          id: "st", no: 2, name: "Stages and Path",
+          short: "Seven stages from first talk to closed.",
+          purpose: "The stage tells everyone where a deal is. A stage change needs the right information, so the pipeline can be trusted.",
+          points: [
+            "No stage list has been agreed. We propose seven stages (O-04).",
+            "Declarative first: a Sales Process per record type, Path with guidance for each stage, and validation rules for required fields.",
+            "Stage rules must not slow down a simple domestic email order. Some stages can be skipped (O-05)."
+          ],
+          parts: [
+            { n: "2.1 Proposed Stages", w: "Seven stages: 1 Qualified, 2 Needs and NDA, 3 Samples and Testing, 4 Quote and Terms, 5 Negotiation and Approval, 6 Closed Won, 7 Closed Lost.",
+              u: "Moves the deal forward as work is done.",
+              s: "Each stage has a probability and a short list of what must be done before moving on.",
+              r: "Names and probabilities are our proposal (O-04, O-06)." },
+            { n: "2.2 Path and Guidance", w: "The stage bar at the top of the record.",
+              u: "Sees the current stage, key fields and tips for the next step.",
+              s: "Uses Salesforce Path. It shows the steps and moves on only when the required fields are filled." },
+            { n: "2.3 Stage Rules", w: "What must be true before a stage change.",
+              s: "Validation rules per stage. For example: NDA signed date before samples or quote, quote approved before it is sent, PO number before Closed Won. A simple domestic email order may skip stages 3 and 4.",
+              r: "Which stages can be skipped, and for which type, is open (O-05)." },
+            { n: "2.4 Closed Won", w: "The customer has confirmed the order.",
+              u: "Sets Closed Won with the PO or email reference.",
+              s: "Needs the amount, the close date and the PO reference. Allows the Create Order step (sub-module 9)." },
+            { n: "2.5 Closed Lost", w: "The deal did not go ahead.",
+              u: "Picks a lost reason and adds a note.",
+              s: "Locks the deal, keeps the history and adds it to the re-engage list.",
+              r: "The list of lost reasons is open (O-27)." },
+            { n: "2.6 Stage History", w: "How long each deal stayed at each stage.",
+              s: "Keeps each stage change with its date, and shows days in stage and total cycle time.",
+              r: "Tracking extra fields has a limit per object (needs verification)." }
+          ],
+          outcome: "Every deal shows an honest stage, and the pipeline can be trusted.",
+          q: ["O-04", "O-05", "O-06", "O-27"]
+        },
+        {
+          id: "qn", no: 3, name: "Qualification and NDA",
+          short: "Check the customer is real and sign the NDA before technical talks.",
+          purpose: "Before pricing or technical information is shared, a B2B customer is qualified and an NDA is signed. This is the gate between a lead and a live deal.",
+          points: [
+            "No pricing is shared with a B2B customer until the NDA is signed.",
+            "NDA tracking and credit assessment were raised in discussions, but they are not in the agreed scope list. Tracking them is small work. A full NDA or credit workflow is extra (O-09, O-10).",
+            "Declarative first: checklist fields on the Opportunity, a file in Salesforce Files, and a validation rule. No e-signature tool is assumed."
+          ],
+          parts: [
+            { n: "3.1 Meeting and Evaluation", w: "The first meeting with the customer.",
+              u: "Records who attended, the date, notes and a fit rating.",
+              s: "Saves it as an Event on the Opportunity and the Account." },
+            { n: "3.2 NDA Tracking", w: "The status of the NDA.",
+              u: "Uploads the signed NDA and sets Signed Date and Expiry Date.",
+              s: "Shows the NDA status on the record. Blocks the move to Samples and Quote until the NDA is signed (to confirm).",
+              r: "Who prepares and signs it, and whether e-signature is needed, is open (O-09)." },
+            { n: "3.3 Customer Profile", w: "Who the customer is.",
+              u: "Fills company type (distributor, importer, formulator), country, registration number, products handled and usual volumes.",
+              s: "Keeps it on the Account, so the next deal starts with the facts.",
+              r: "Keep contact personal data to what is needed." },
+            { n: "3.4 Credit Assessment", w: "Whether the customer is safe to sell to on credit.",
+              u: "Finance records the credit result.",
+              s: "Saves the result and the date, and flags a deal if credit is not cleared before a quote or order.",
+              r: "The process, and the point in the journey where it happens, are not defined (O-10)." }
+          ],
+          outcome: "Only qualified customers with a signed NDA move into technical and price talks.",
+          q: ["O-02", "O-09", "O-10"]
+        },
+        {
+          id: "ne", no: 4, name: "Needs and Products",
+          short: "Record what the customer wants: product, quantity and price.",
+          purpose: "Capture the customer's need: an existing product or a custom formulation, the quantity and the price. About 70% of export products are existing and 30% are new (to confirm).",
+          points: [
+            "Products come from Product Management (Module 04), using price books (O-08).",
+            "Declarative first: Opportunity Products (line items) from the price book, with quantity, price and discount.",
+            "Export pricing in another currency needs multiple currencies switched on. It cannot be undone (needs verification) (O-08).",
+            "A custom formulation may not exist as a product yet (O-25)."
+          ],
+          parts: [
+            { n: "4.1 Needs Discussion", w: "What the customer needs.",
+              u: "Records the product, crop or use, target market, expected volume and timing.",
+              s: "Saves it on the Opportunity so the technical team can read it." },
+            { n: "4.2 Product Lines", w: "The products and quantities on the deal.",
+              u: "Adds products and quantities from the product list.",
+              s: "Takes the price from the price book, works out the line total and the Opportunity amount.",
+              r: "Amount in kg, litres or packets needs one agreed unit (Product module, P-04)." },
+            { n: "4.3 Custom Formulation Request", w: "The customer wants a new or custom product.",
+              u: "Marks the request and describes it.",
+              s: "Raises a task for the technical team and shows the request on the record.",
+              r: "Not in the agreed scope. It is not confirmed that the technical team uses Salesforce (O-12)." },
+            { n: "4.4 Currency and Price", w: "The price in the customer's currency.",
+              s: "Shows the price in the customer's currency with the exchange rate used (to confirm).",
+              r: "Needs verification. See Product module, 3.3." },
+            { n: "4.5 Competitors and Notes", w: "Who else the customer is talking to.",
+              u: "Records competing suppliers and the price the customer compares with.",
+              s: "Feeds the lost reason and win rate reports (our proposal)." }
+          ],
+          outcome: "A clear need, with products, quantity and price on the record.",
+          q: ["O-08", "O-12", "O-25"]
+        },
+        {
+          id: "sm", no: 5, name: "Samples and Testing",
+          short: "Send samples, follow the testing and record the result.",
+          purpose: "Samples are sent to B2B customers for testing, and approval follows a good test. Sample tracking links each sample to the deal, so nobody has to ask what happened to it.",
+          points: [
+            "Sample Management is a separate area of the agreed scope. This module only links a sample to the deal (O-11).",
+            "Declarative first: a custom Sample Request object under the Opportunity, with a status path, an approval and a Flow. Standard objects do not cover samples (needs verification).",
+            "Farmer samples (Farmer 360, F-09) and customer samples should use one design."
+          ],
+          parts: [
+            { n: "5.1 Sample Request", w: "A request to send a sample.",
+              u: "Raises it from the Opportunity: product, quantity, batch, ship-to address and purpose.",
+              s: "Creates a Sample record linked to the Opportunity, Account and Product." },
+            { n: "5.2 Sample Approval", w: "A manager decides whether to send it.",
+              u: "Approves or rejects the sample.",
+              s: "Uses an approval process, with limits on quantity or value (to confirm).",
+              r: "Approver and limits are open (O-11)." },
+            { n: "5.3 Dispatch and Tracking", w: "The sample leaves and arrives.",
+              u: "Enters courier, docket and dispatch date.",
+              s: "Shows status Requested, Approved, Dispatched, Received and Tested. Reminds the owner when no feedback arrives." },
+            { n: "5.4 Test Result", w: "What the customer found.",
+              u: "Records Approved, Rejected or Retest, with remarks and files.",
+              s: "Keeps the result for next time. Can suggest moving the deal on when the test is approved (to confirm).",
+              r: "Who tests and records the result, and whether they log in, is open (O-12)." },
+            { n: "5.5 Customer Product History", w: "Which products a customer has had.",
+              s: "Shows sampled, ordered, accepted, or not yet pitched, per customer.",
+              r: "This is the same new data point as in Product module, 6.4." }
+          ],
+          outcome: "Every sample is tracked from request to test result.",
+          q: ["O-11", "O-12"]
+        },
+        {
+          id: "qt", no: 6, name: "Quotation and Commercial Proposal",
+          short: "Prepare, approve and send a quote with product, price and terms.",
+          purpose: "A quote turns the customer's need into a priced offer. Quote lines copy the Opportunity products, and the quote goes to the customer as a PDF.",
+          points: [
+            "Declarative first: the standard Quote object, synced with the Opportunity (needs verification), and a quote PDF template.",
+            "A domestic customer who orders by email or PO may not need a formal quote. We should not force a quote on every deal (O-13).",
+            "An export quote may need another currency, language and shipping terms (O-14)."
+          ],
+          parts: [
+            { n: "6.1 Create Quote", w: "A priced offer from the deal.",
+              u: "Creates a quote from the Opportunity.",
+              s: "Copies the products and quantities, and the prices from the price book." },
+            { n: "6.2 Terms", w: "Payment and delivery terms.",
+              u: "Adds payment terms, delivery terms, validity and remarks.",
+              s: "Fills standard terms. An export deal can add shipping terms (to confirm)." },
+            { n: "6.3 Quote Document", w: "The PDF the customer receives.",
+              u: "Generates the PDF and emails it.",
+              s: "Uses one template per record type with the company logo and terms, and saves a copy on the Opportunity.",
+              r: "Template look, language and currency are open (O-14)." },
+            { n: "6.4 Quote Status", w: "Where the quote stands.",
+              s: "Draft, In Approval, Approved, Sent, Accepted, Rejected and Expired. Reminds the owner before the validity ends." },
+            { n: "6.5 Quote Versions", w: "A revised offer after negotiation.",
+              u: "Revises the quote and sends the new version.",
+              s: "Keeps old versions. Only one quote syncs with the Opportunity at a time (needs verification)." }
+          ],
+          outcome: "Every offer is priced, approved and on record.",
+          q: ["O-13", "O-14", "O-25"]
+        },
+        {
+          id: "ap", no: 7, name: "Approvals",
+          short: "Approve discounts, special terms and credit before the offer goes out.",
+          purpose: "An offer beyond the standard rules needs a manager's approval. The approval is recorded, so nobody chases it on email.",
+          points: [
+            "Declarative first: approval processes or Flow approvals, with approvers chosen by amount, discount or type.",
+            "Lifting, cash and extra discount rules are shared with Dealer 360 and Product Management (D-27, P-09). Decide the approval chain once.",
+            "Approver names and limits have not been given (O-15)."
+          ],
+          parts: [
+            { n: "7.1 Discount and Price Approval", w: "A price below the standard one.",
+              u: "Submits the deal or quote with a reason.",
+              s: "Routes it to the approver by discount size or value." },
+            { n: "7.2 Credit Approval", w: "A credit term for the customer.",
+              u: "Finance approves or rejects the credit term.",
+              s: "Saves who approved and when.",
+              r: "The process is open (O-10)." },
+            { n: "7.3 Special Terms", w: "Unusual delivery or payment terms.",
+              u: "Asks for the terms with a reason.",
+              s: "Routes the request to the right approver." },
+            { n: "7.4 Delegation and Reminders", w: "When the approver is away or slow.",
+              s: "Lets an approver delegate. A request that waits too long reminds and then escalates.",
+              r: "Days and delegates need to be configured (O-15)." },
+            { n: "7.5 Approval History", w: "A record of every approval.",
+              s: "Shows each request, approver, answer and time taken, on the Opportunity." }
+          ],
+          outcome: "Every special price and term is approved and on record.",
+          q: ["O-10", "O-15"]
+        },
+        {
+          id: "ag", no: 8, name: "Agreements, Terms and BOM (to confirm)",
+          short: "Volume agreements and formulation details for repeat business.",
+          purpose: "Some B2B customers sign a volume or supply agreement. A custom formulation may also need a bill of materials (BOM). Agreements are a separate area of the agreed scope. The BOM is not in the agreed scope.",
+          points: [
+            "Salesforce should hold the agreement status and key terms, not the full contract text. The signed file is attached.",
+            "The BOM belongs in SAP. Salesforce can show a reference, not own it (O-17).",
+            "Declarative first: a custom Agreement object linked to the Account and Opportunity, with a status path and key dates. The standard Contract object is another option (O-16)."
+          ],
+          parts: [
+            { n: "8.1 Agreement Record", w: "The agreement with the customer.",
+              u: "Records customer, products, volume, rate, start and end dates.",
+              s: "Links it to the Opportunity and the Account, and shows it on both." },
+            { n: "8.2 Agreement Status and File", w: "The signed paper.",
+              u: "Uploads the signed file.",
+              s: "Status Draft, In Review, Signed and Expired. Reminds before it expires." },
+            { n: "8.3 Volume Commitment", w: "Whether the customer buys what it promised.",
+              s: "Compares committed volume with ordered volume and flags a customer who falls behind.",
+              r: "Needs order data from SAP (O-16)." },
+            { n: "8.4 BOM Reference", w: "The formulation behind a custom product.",
+              u: "Enters the BOM or the SAP reference.",
+              s: "Stores only the reference and its approval status.",
+              r: "The BOM is not in the agreed scope, and its owner is open (O-17)." }
+          ],
+          outcome: "Agreements and formulation details are linked to the deal, without Salesforce taking over SAP's job.",
+          q: ["O-16", "O-17"]
+        },
+        {
+          id: "od", no: 9, name: "Order and SAP Handover",
+          short: "Turn a won deal into an order and send it to SAP.",
+          purpose: "When the customer confirms by PO or email, the Opportunity is Closed Won and an Order is created for SAP. The customer needs a SAP code first.",
+          points: [
+            "Declarative first: a Flow creates the standard Order and Order Products from the Opportunity or the accepted quote (needs verification: Orders must be enabled).",
+            "SAP gets the order through the same integration as dealer orders (Dealer 360, sub-module 8). The integration is a separate build and cost.",
+            "A new B2B or export customer needs a SAP customer code before the first order can go (O-19)."
+          ],
+          parts: [
+            { n: "9.1 PO and Confirmation", w: "Proof that the customer wants the goods.",
+              u: "Uploads the PO or email and enters the PO number.",
+              s: "Required before Closed Won." },
+            { n: "9.2 Create Order", w: "The order from the won deal.",
+              u: "Clicks Create Order on the Closed Won Opportunity.",
+              s: "A Flow creates the Order and its lines from the quote or the Opportunity products, and checks that products are active and credit is cleared." },
+            { n: "9.3 SAP Customer Code", w: "The customer must exist in SAP.",
+              s: "If the customer has no SAP code, raises a request to Sales Coordination or the SAP team and waits for the code.",
+              r: "Who creates the code, and how long it takes, is open (O-19)." },
+            { n: "9.4 Send to SAP and Status", w: "The order reaches SAP.",
+              s: "Sends the order, saves the SAP order number, and shows the status and any error with a retry.",
+              r: "Needs a live link, as for dealer orders." },
+            { n: "9.5 Repeat Business", w: "The customer orders again.",
+              s: "Shows repeat orders on the Account.",
+              r: "Whether every repeat order needs a new Opportunity is open (O-18)." }
+          ],
+          outcome: "A won deal becomes one order in SAP, with no re-typing.",
+          q: ["O-05", "O-18", "O-19"]
+        },
+        {
+          id: "af", no: 10, name: "Activities, Email and Follow-up",
+          short: "Record every interaction and nudge people when a deal goes quiet.",
+          purpose: "B2B deals are long, and they go quiet. Every call, meeting and email is saved on the Opportunity, and reminders push the owner to follow up.",
+          points: [
+            "Client knowledge stays in the system, not with one employee.",
+            "Declarative first: Tasks, Events, email logging with Outlook or Gmail (needs verification), and Flow reminders.",
+            "Cold deals are re-engaged with emails, campaigns and exhibitions, as in Lead Management."
+          ],
+          parts: [
+            { n: "10.1 Activities", w: "Every call, meeting and visit.",
+              u: "Logs the activity, sets the next step and its date.",
+              s: "Shows everything on one timeline on the Opportunity and Account." },
+            { n: "10.2 Email Logging", w: "Emails to and from the customer.",
+              u: "Sends and receives mail in Outlook or Gmail.",
+              s: "Saves chosen emails on the Opportunity (needs verification of the product and licence).",
+              r: "The email tool and the privacy rules are open (O-20)." },
+            { n: "10.3 Next Step and Close Date", w: "What happens next, and by when.",
+              s: "Next Step is required while the deal is open. A close date in the past asks the owner to update it." },
+            { n: "10.4 Inactive Deal Alerts", w: "A deal with no activity.",
+              s: "After the agreed days, reminds the owner. After more days, tells the manager.",
+              r: "The days and the chain are open (O-21)." },
+            { n: "10.5 Re-engage List", w: "Lost or stalled deals worth a second try.",
+              s: "Forms a list with a review date, so the customer is contacted again later.",
+              r: "How long to wait is open (O-27)." }
+          ],
+          outcome: "No deal is forgotten, and every interaction is on record.",
+          q: ["O-20", "O-21", "O-27"]
+        },
+        {
+          id: "fc", no: 11, name: "Pipeline and Forecast",
+          short: "See expected sales by stage, owner, product and month.",
+          purpose: "Managers need to know what will close and when. The forecast is built from the open pipeline.",
+          points: [
+            "Declarative first: pipeline reports with the standard Opportunity amount and probability. Collaborative Forecasts is the standard feature (needs verification of fit, edition and licence).",
+            "A forecast needs one agreed measure: amount, quantity or both (O-22).",
+            "It is not clear if Expected Revenue means the standard calculated field (amount times probability) or a figure the sales team enters (O-07)."
+          ],
+          parts: [
+            { n: "11.1 Amount and Expected Revenue", w: "The value of the deal.",
+              s: "Amount is the total of the product lines. Probability comes from the stage. Expected Revenue is amount times probability, unless you want another meaning.",
+              r: "Needs your decision (O-07)." },
+            { n: "11.2 Forecast Categories", w: "How each stage counts in the forecast.",
+              s: "Each stage maps to a category: Pipeline, Best Case, Commit or Closed.",
+              r: "The mapping is to be agreed (O-06)." },
+            { n: "11.3 Targets", w: "Forecast against target.",
+              s: "Compares the forecast with targets per owner and period (to confirm).",
+              r: "Targets and the forecast tool need verification (O-23)." },
+            { n: "11.4 Pipeline by Product and Country", w: "Where the pipeline sits.",
+              s: "Splits the pipeline by product, family, country and customer type, using the Opportunity products." }
+          ],
+          outcome: "Managers see what will close, and when, without Excel.",
+          q: ["O-06", "O-07", "O-22", "O-23"]
+        },
+        {
+          id: "rp", no: 12, name: "Reports and Dashboards",
+          short: "Funnel, win rate, cycle time and lost reasons.",
+          purpose: "Replace manual Excel with live dashboards. The agreed scope already names dashboards for B2B and for samples, quotes and cases.",
+          points: [
+            "Opportunity value, sample requests, quotations, orders and sales performance by product are named in the agreed scope.",
+            "Declarative first: standard reports and dashboards. Tableau only if you have the licence (O-24)."
+          ],
+          parts: [
+            { n: "12.1 Pipeline Dashboard", w: "Where the deals are.",
+              s: "Pipeline by stage, owner, type, product and country. Deals closing this month. Stale deals." },
+            { n: "12.2 Funnel and Conversion", w: "From lead to won deal.",
+              s: "Lead to Opportunity to Won, with rates and time at each stage." },
+            { n: "12.3 Win and Loss", w: "Why deals are won or lost.",
+              s: "Win rate, lost reasons and competitors, by product and country." },
+            { n: "12.4 Sample to Order", w: "Whether samples turn into sales.",
+              s: "Samples sent, tested, approved and converted into orders." },
+            { n: "12.5 Quote and Order", w: "The back end of the deal.",
+              s: "Quotes sent, accepted and expired. Orders created and sent to SAP. Errors." }
+          ],
+          outcome: "Managers see the whole sales cycle at a glance.",
+          q: ["O-24"]
+        }
+      ],
+
+      /* ---------- journey paths ---------- */
+      flow: {
+        start: {
+          name: "Every opportunity starts here", color: "#475569",
+          steps: [
+            { id: "os1", t: "Lead is qualified", sub: "oc", q: ["O-02"], d: "A B2B or export lead passes its checks in Lead Management (Module 01). The exact point of conversion is still to be agreed." },
+            { id: "os2", t: "Opportunity created", sub: "oc", q: ["O-01"], d: "Created by lead conversion, or by hand for a known customer. The Account, contact, owner, type, expected close date and source are saved. Dealers and farmers do not get an Opportunity." },
+            { id: "os3", t: "Duplicate and Account check", sub: "oc", q: ["O-03"], d: "The deal is checked against existing Accounts and open Opportunities, so the same customer or deal is not opened twice." },
+            { id: "os4", t: "Owner and team set", sub: "oc", d: "The business development executive owns the deal. Technical, finance and order desk staff can be added to the team." }
+          ]
+        },
+        lanes: [
+          {
+            id: "dom", name: "Standard domestic deal", color: "#2563eb", icon: "🏢",
+            outcome: "A won deal and an order in SAP",
+            steps: [
+              { id: "dd1", t: "Needs discussion", sub: "ne", d: "The customer's need is recorded: product, crop or use, volume and timing." },
+              { id: "dd2", t: "NDA signed", sub: "qn", q: ["O-09"], d: "An NDA is signed before technical information is shared. No pricing is shared before this." },
+              { id: "dd3", t: "Products and quantities added", sub: "ne", q: ["O-08"], d: "Products are picked from the price book. The amount is worked out from the lines." },
+              [
+                { id: "dd4", t: "Credit assessment", sub: "ap", q: ["O-10"], d: "Finance records the credit result. When and how this happens is still to be agreed." },
+                { id: "dd5", t: "Commercial terms", sub: "qt", d: "Payment and delivery terms are discussed with the customer." }
+              ],
+              { id: "dd6", t: "Approval of price and terms", sub: "ap", q: ["O-15"], d: "A price or term outside the standard rules is sent to the approver. The decision is recorded." },
+              { id: "dd7", t: "Quote sent, or order by email", sub: "qt", q: ["O-13"], d: "A quote is sent as a PDF. A simple domestic order may go straight to a PO by email, with no quote (to confirm)." },
+              { id: "dd8", t: "PO received: Closed Won", sub: "od", q: ["O-05"], d: "The PO number is saved and the stage is set to Closed Won." },
+              { id: "dd9", t: "Order created and sent to SAP", sub: "od", q: ["O-18", "O-19"], d: "A Flow creates the Order. The SAP customer code is checked first. The SAP order number and status come back to the deal." }
+            ]
+          },
+          {
+            id: "new", name: "New product with samples", color: "#15803d", icon: "🧪",
+            outcome: "A tested product, an agreed price and a won deal",
+            steps: [
+              { id: "ns1", t: "New or custom product needed", sub: "ne", q: ["O-25"], d: "The customer wants an existing product in a new market, or a custom formulation." },
+              { id: "ns2", t: "NDA signed", sub: "qn", q: ["O-09"], d: "The NDA is signed before any technical data or sample goes out." },
+              { id: "ns3", t: "Sample request raised", sub: "sm", q: ["O-11"], d: "Product, quantity, batch and ship-to address are recorded on a Sample record under the deal." },
+              { id: "ns4", t: "Sample approved", sub: "sm", d: "A manager approves the sample, within the limits agreed." },
+              { id: "ns5", t: "Sample dispatched and tracked", sub: "sm", d: "Courier, docket and date are saved. The owner is reminded if no feedback arrives." },
+              { id: "ns6", t: "Customer tests the sample", sub: "sm", q: ["O-12"], d: "The customer tests the product. Who records the result is still open." },
+              { id: "ns7", t: "Test result recorded", sub: "sm", d: "Approved, Rejected or Retest, with remarks and files." },
+              { id: "ns8", t: "Commercial terms and BOM", sub: "ag", q: ["O-17"], d: "After testing approval, commercial terms are agreed and the internal BOM is set up in SAP. Salesforce keeps only the reference." },
+              { id: "ns9", t: "Quote and approval", sub: "qt", q: ["O-15"], d: "The quote is prepared, approved where needed and sent." },
+              { id: "ns10", t: "Agreement or PO, then order", sub: "ag", q: ["O-16"], d: "A volume agreement or a PO confirms the deal. The order follows the same steps as a standard deal." }
+            ]
+          },
+          {
+            id: "exp", name: "Export deal (to confirm)", color: "#7c3aed", icon: "🌍",
+            outcome: "An export deal with the right country, currency and terms",
+            steps: [
+              { id: "ex1", t: "Export lead converted", sub: "oc", q: ["O-25"], d: "An export lead becomes an Opportunity of the Export type. The country is saved." },
+              { id: "ex2", t: "Country and registration check", sub: "ne", q: ["O-25"], d: "Registration in a new country can take 6 months to 2.5 years (to confirm). The full tracking belongs to the Export module." },
+              { id: "ex3", t: "Price in the customer's currency", sub: "ne", q: ["O-08"], d: "The price shows in the customer's currency. Multiple currencies must be switched on in the org (needs verification)." },
+              { id: "ex4", t: "Sample and testing", sub: "sm", q: ["O-11"], d: "Samples go through the same request, approval and test result steps." },
+              { id: "ex5", t: "Quote with export terms", sub: "qt", q: ["O-14"], d: "The quote carries the currency, language and shipping terms the customer needs." },
+              { id: "ex6", t: "Approval", sub: "ap", d: "Price and terms are approved, with the credit decision." },
+              { id: "ex7", t: "PO and order", sub: "od", q: ["O-19"], d: "The PO is saved, the SAP customer code is checked, and the order is sent to SAP." }
+            ]
+          },
+          {
+            id: "lost", name: "Lost and re-opened", color: "#be123c", icon: "🔁",
+            outcome: "A closed deal with a reason, and a date to try again",
+            steps: [
+              { id: "ls1", t: "Deal stalls or customer declines", sub: "st", d: "The customer says no, or stops answering." },
+              { id: "ls2", t: "Lost reason recorded", sub: "st", q: ["O-27"], d: "The owner picks a reason from the list and adds a note." },
+              { id: "ls3", t: "Closed Lost", sub: "st", d: "The deal is locked and the history stays on the Account." },
+              { id: "ls4", t: "Added to the re-engage list", sub: "af", q: ["O-21"], d: "A review date is set. The owner is reminded to contact the customer again." },
+              { id: "ls5", t: "New Opportunity from the same Account", sub: "oc", d: "If interest returns, a new Opportunity is opened. The old one stays as history." }
+            ]
+          }
+        ],
+        engine: {
+          name: "Follow-up engine: runs alongside every journey", color: "#b45309",
+          steps: [
+            { id: "ef1", t: "Deal has no activity", sub: "af", q: ["O-21"], d: "No call, meeting or email for the agreed number of days." },
+            { id: "ef2", t: "Reminder to owner", sub: "af", d: "An automatic email or task reminds the owner to follow up." },
+            { id: "ef3", t: "Escalate to manager", sub: "af", q: ["O-21"], d: "If nothing happens, the manager is told." },
+            { id: "ef4", t: "Close date reviewed", sub: "fc", q: ["O-22"], d: "A close date in the past asks the owner to move it or close the deal, so the forecast stays honest." }
+          ]
+        }
+      },
+
+      /* ---------- questions ---------- */
+      questions: [
+        { id: "O-01", sub: "oc", q: "Is Opportunity only for B2B and export customers? We recommend yes: dealers use onboarding and Dealer 360, and farmers use Farmer 360.", why: "Dealer onboarding is an approval process, not a long sales cycle. An Opportunity for every dealer would add licences and clutter the pipeline." },
+        { id: "O-02", sub: "oc", q: "At which point does a lead become an Opportunity: after the first meeting, after the NDA, or when a sample is requested?", why: "Converting too early fills the pipeline with weak deals. Converting too late hides real ones. It is the same question as Lead module Q-03." },
+        { id: "O-03", sub: "oc", q: "Can an existing dealer or distributor also be a B2B customer with an Opportunity? How do we avoid two Accounts for the same company?", why: "One company must be one Account, or reports and sharing break." },
+        { id: "O-04", sub: "st", q: "We propose seven stages: Qualified, Needs and NDA, Samples and Testing, Quote and Terms, Negotiation and Approval, Closed Won, Closed Lost. Please confirm or change them.", why: "No stage list has been agreed. Stages decide the pipeline, the Path and the forecast." },
+        { id: "O-05", sub: "st", q: "Which stages are mandatory, and which can be skipped? For example, may a simple domestic email order skip samples and quote?", why: "Too many mandatory steps make reps avoid the system." },
+        { id: "O-06", sub: "st", q: "What probability and forecast category should each stage have?", why: "These drive the forecast numbers." },
+        { id: "O-07", sub: "fc", q: "What does Expected Revenue mean for you: amount times probability, or a figure the sales person enters?", why: "Salesforce already has a calculated Expected Revenue. A second meaning would give two different numbers." },
+        { id: "O-08", sub: "ne", q: "In which unit and currency is the deal amount: packets, kg, litres, rupees, dollars? Do prices come from a price book or from SAP?", why: "Decides the Opportunity amount, the price books and whether multiple currencies are switched on. That cannot be undone." },
+        { id: "O-09", sub: "qn", q: "Do you want the NDA tracked in Salesforce (signed date, expiry, file)? Who prepares and signs it, and should pricing be blocked until it is signed?", why: "NDA is raised in discussions but not in the agreed scope list. Tracking is small work. A full workflow is extra." },
+        { id: "O-10", sub: "qn", q: "How is a B2B customer's credit assessed today: who does it, with what documents, and at which stage?", why: "Credit assessment is not in the agreed scope list. Where it sits decides the stage rules and approvals." },
+        { id: "O-11", sub: "sm", q: "Are samples part of this module or a separate Sample Management module? What fields, approvals and limits do they need?", why: "Lead module Q-11 and Farmer module F-09 ask the same. We should design one sample object for all." },
+        { id: "O-12", sub: "sm", q: "Who tests the sample and records the result: the customer, or your technical team? Does the technical team use Salesforce?", why: "If the technical team does not log in, results must be entered by sales, and licences differ." },
+        { id: "O-13", sub: "qt", q: "Is a formal quote needed for every deal, or only for export and large deals? May a domestic customer order directly by email or PO?", why: "A forced quote step slows simple orders." },
+        { id: "O-14", sub: "qt", q: "What should the quote PDF look like: language, currency, terms, validity, and who signs it?", why: "Decides the quote template and how many templates are needed." },
+        { id: "O-15", sub: "ap", q: "Who approves a discount, a special payment term or a special delivery term, and up to what value for each approver?", why: "Needed to build the approval chain." },
+        { id: "O-16", sub: "ag", q: "Are volume or supply agreements in scope for this module? What must be recorded, and is e-signature needed?", why: "Agreements are a separate area of the agreed scope. We need to decide whether they hang under the Opportunity." },
+        { id: "O-17", sub: "ag", q: "Who owns the BOM for a custom formulation, and should Salesforce store only a SAP reference?", why: "BOM is not in the agreed scope. Salesforce is the wrong place to own a BOM." },
+        { id: "O-18", sub: "od", q: "Does every repeat order from a known B2B customer need a new Opportunity, or only the first deal?", why: "Opportunities for every repeat order clutter the pipeline and add licence use." },
+        { id: "O-19", sub: "od", q: "Who creates the SAP customer code for a new B2B or export customer, and how long does it take? Can an order be saved before the code exists?", why: "An order cannot reach SAP without the customer code." },
+        { id: "O-20", sub: "af", q: "Do your business development staff use Outlook or Gmail? Should their customer emails be saved on the Opportunity?", why: "Email logging depends on the tool and the licence, and has privacy rules." },
+        { id: "O-21", sub: "af", q: "After how many days without activity is a deal inactive? Who is reminded, and who is told after that?", why: "Needed to build the reminder and escalation rules." },
+        { id: "O-22", sub: "fc", q: "Should the forecast be by amount, by quantity, or both? For which periods: month, quarter, year?", why: "A forecast needs one agreed measure." },
+        { id: "O-23", sub: "fc", q: "Do you want targets per sales person and a forecast tool, or only pipeline reports?", why: "Collaborative Forecasts needs verification of fit and licence. Reports alone cost less." },
+        { id: "O-24", sub: "rp", q: "Which dashboards do you want first: pipeline, funnel, win and loss, sample to order, quote and order? Do you have a Tableau licence?", why: "Decides report design and cost." },
+        { id: "O-25", sub: "ne", q: "Do export deals need their own fields: country, registration status, import permit, shipping terms? Or should these wait for the Export module?", why: "Registration tracking is not in the agreed scope. It could be a large piece of work." },
+        { id: "O-26", sub: "oc", q: "How many people will work on Opportunities, and which Salesforce licences are procured (Sales Cloud, Service Cloud, Experience Cloud)?", why: "Licences are not yet procured. Features and cost depend on them." },
+        { id: "O-27", sub: "st", q: "What are the lost reasons, and after how many months should a lost deal be re-opened for contact?", why: "Lost reasons feed the win and loss reports, and the re-engage list needs a date rule." }
+      ]
+    },
     { id: "exp", no: "07", icon: "🚢", status: "coming", name: "Export",
       tagline: "Coming after Opportunity", summary: "" }
   ]
@@ -2158,7 +2692,7 @@ window.KB_DOC = {
     /* types / who uses it */
     if (T) {
       S.types = '<section class="sec soft" id="s-types"><div class="wrap"><div class="head"><span class="tagpill">' + esc(U.typesTag) + "</span>" +
-        "<h2>" + U.typesTitle + "</h2><p>" + esc(U.typesSub) + "</p></div><div class=\"types\">" +
+        "<h2>" + U.typesTitle + "</h2><p>" + esc(U.typesSub) + '</p></div><div class="types">' +
         T.map(function (t) {
           return '<div class="type" style="--c:' + t.color + '"><h3>' + t.icon + " " + esc(t.name) + "</h3><dl>" +
             "<dt>" + esc(U.typeLabels[0]) + "</dt><dd>" + esc(t.who) + "</dd><dt>" + esc(U.typeLabels[1]) + "</dt><dd>" + esc(t.source) + "</dd>" +
@@ -2190,7 +2724,7 @@ window.KB_DOC = {
 
     /* journey steps */
     S.steps = '<section class="sec soft" id="s-steps"><div class="wrap"><div class="head"><span class="tagpill">Journey steps</span>' +
-      "<h2>What each step <em>does</em></h2><p>The sub-modules of " + esc(m.name) + ", with the questions we need answered.</p></div><div class=\"jl\">" +
+      "<h2>What each step <em>does</em></h2><p>The sub-modules of " + esc(m.name) + ', with the questions we need answered.</p></div><div class="jl">' +
       m.subModules.map(function (s) {
         var h = '<details class="js" id="js-' + s.id + '"' + ((state.openSub ? s.id === state.openSub : s.no === 1) ? " open" : "") + '><summary><span class="num">' + s.no + "</span><div><h3>" + esc(s.name) +
           '</h3><div class="pu">' + esc(s.purpose) + '</div></div></summary><div class="jb"><h4>How it works</h4><ul>' +
@@ -2225,7 +2759,7 @@ window.KB_DOC = {
   }
   function subsSection(m) {
     return '<section class="sec soft" id="s-subs"><div class="wrap"><div class="head"><span class="tagpill">Sub-modules</span>' +
-      "<h2>" + esc(m.name) + " <em>at a glance</em></h2><p>The " + m.subModules.length + " sub-modules of this module. Click one for full details.</p></div><div class=\"sgrid\">" +
+      "<h2>" + esc(m.name) + " <em>at a glance</em></h2><p>The " + m.subModules.length + ' sub-modules of this module. Click one for full details.</p></div><div class="sgrid">' +
       m.subModules.map(function (s) {
         var ps = parts(m, s), shown = ps.slice(0, 6);
         return '<button class="scard" data-sub="' + s.id + '"><span class="num">' + s.no + "</span><h3>" + esc(s.name) + "</h3><p>" + esc(s.short) + "</p>" +
