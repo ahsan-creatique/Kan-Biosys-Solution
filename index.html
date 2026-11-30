@@ -243,7 +243,7 @@ footer{background:var(--p1);color:#cfc3ee;text-align:center;padding:30px 20px;fo
    ===================================================================== */
 window.KB_DOC = {
   company: { name: "Creatique", rest: "Technologies", tagline: "YOU DREAM. WE DELIVER." },
-  project: { client: "Kan Biosys", version: "Draft 0.6", date: "30 Nov 2026" },
+  project: { client: "Kan Biosys", version: "Draft 0.7", date: "30 Nov 2026" },
 
   hero: {
     pill: "Digital Transformation Proposal",
@@ -1454,7 +1454,7 @@ window.KB_DOC = {
       connects: [
         { n: "SAP", d: "Product master, price master and inventory flow from SAP to Salesforce" },
         { n: "Dealer 360 (Module 02)", d: "Lifting discount, cash discount, credit notes and schemes also appear on the dealer screen (D-25 to D-27). Build them once" },
-        { n: "Quotation and Order", d: "Quote lines and order lines use the same product and price" },
+        { n: "Quotation Management (Module 07) and Order", d: "Quote lines and order lines use the same product and price" },
         { n: "Farmer 360 (Module 03)", d: "Products used by the farmer, product leaflets, samples" },
         { n: "Lead Management (Module 01)", d: "Product interest on a lead, and samples for B2B leads" },
         { n: "Dealer Portal", d: "Price requests from dealers (to confirm, not in the agreed portal scope)" }
@@ -1810,7 +1810,8 @@ window.KB_DOC = {
         { n: "Dealer 360 (Module 02)", d: "Sub-module 12 gave the short version (D-34, D-35). This module is the full one. Portal activity shows on the dealer screen" },
         { n: "Lead Management (Module 01)", d: "Onboarding ends with a SAP dealer code. The dealer gets a portal login after that" },
         { n: "Product Management (Module 04)", d: "Product list, price and lifting discount on the order. Price requests (P-11) are decided once, there" },
-        { n: "Quotation and Order Management", d: "Quotes the dealer views and orders the dealer creates. Both are later modules" },
+        { n: "Quotation Management (Module 07)", d: "Quotes the dealer views are made in the Quotation module. The portal shows them view only (QT-24, DP-10)" },
+        { n: "Order Management", d: "Orders the dealer creates. This is a later module" },
         { n: "Case Management", d: "Cases the dealer raises. This is a later module" },
         { n: "WhatsApp", d: "The second order channel. It must follow the same rules as the portal" }
       ],
@@ -1872,7 +1873,7 @@ window.KB_DOC = {
             { n: "2.2 Quotes", w: "Quotes shared with the dealer.",
               u: "Opens a quote and sees details, products, quantities, prices and status.",
               s: "Shows only quotes for this dealer, with their status. Hides internal fields.",
-              r: "The agreed scope says view only. Who creates dealer quotes, and whether a dealer can accept one online, is not stated (DP-10). Quotation is a later module." },
+              r: "The agreed scope says view only. Who creates dealer quotes, and whether a dealer can accept one online, is not stated (DP-10). Quotes are built in the Quotation Management module (Module 07)." },
             { n: "2.3 Orders and SAP Status", w: "Every order of the dealer, and where it is.",
               u: "Filters by date and status and opens an order.",
               s: "Shows the order lines, the SAP order number, the status (Draft to Closed), dispatch and delivery. If sending to SAP failed, shows the reason in plain words.",
@@ -2006,7 +2007,7 @@ window.KB_DOC = {
         { id: "DP-07", sub: "ac", q: "The agreed scope lists Opportunity for portal access. We recommend leaving it out. Do you agree?", why: "Dealer onboarding is not an Opportunity (Lead module, Q-15), and a dealer should not see the sales pipeline." },
         { id: "DP-08", sub: "ac", q: "When a dealer is Blocked, can they still log in? Can they view, save a draft, or nothing?", why: "Order submit depends on the SAP status. Dealer 360 (D-28) asks the same for the rep." },
         { id: "DP-09", sub: "ss", q: "Which tiles should the landing page show: open orders, quotes, cases, and any money figures?", why: "Decides the dashboard and whether SAP data is needed on every login." },
-        { id: "DP-10", sub: "ss", q: "Who creates dealer quotes, and can the dealer accept a quote online, or only view it?", why: "The agreed scope says view only. Quotes are an internal process in a later module." },
+        { id: "DP-10", sub: "ss", q: "Who creates dealer quotes, and can the dealer accept a quote online, or only view it?", why: "The agreed scope says view only. Quotes are an internal process in the Quotation module (Module 07)." },
         { id: "DP-11", sub: "ss", q: "How fresh must the order status from SAP be: live, hourly or daily? Does SAP push it, or does Salesforce ask for it?", why: "Decides the integration pattern and the API load." },
         { id: "DP-12", sub: "ss", q: "Which case types do dealers raise, who owns each, and what response time is promised?", why: "Needed for case routing and for the status the dealer sees." },
         { id: "DP-13", sub: "ss", q: "Which documents should dealers see or upload, and who uploads them? Which must never show (PAN, Aadhaar, bank papers)?", why: "Files shared with external users need careful sharing." },
@@ -2088,9 +2089,10 @@ window.KB_DOC = {
         { n: "Product Management (Module 04)", d: "Product list, price books and discount rules used on opportunity products and quotes" },
         { n: "SAP", d: "Customer code, order submit and order status. BOM stays in SAP" },
         { n: "Dealer 360 and Dealer Portal", d: "Dealers do not use Opportunity. Dealer orders use the Order process, not a deal" },
-        { n: "Quotation, Sample and Agreement", d: "Child records of the Opportunity. They are built inside this module's journey" },
+        { n: "Quotation Management (Module 07)", d: "The full quote process, from lines and approvals to PDF, versions and order, is built in Module 07. This module only holds the deal that the quote belongs to" },
+        { n: "Sample and Agreement", d: "Child records of the Opportunity. They are built inside this module's journey" },
         { n: "Email and calendar", d: "Outlook or Gmail logging, so emails and meetings reach the deal" },
-        { n: "Export module (Module 07)", d: "Country registration, import permits and shipping come later. This module only holds the deal" }
+        { n: "Export module (Module 08)", d: "Country registration, import permits and shipping come later. This module only holds the deal" }
       ],
 
       /* ---------- sub-modules ---------- */
@@ -2262,7 +2264,8 @@ window.KB_DOC = {
           points: [
             "Declarative first: the standard Quote object, synced with the Opportunity (needs verification), and a quote PDF template.",
             "A domestic customer who orders by email or PO may not need a formal quote. We should not force a quote on every deal (O-13).",
-            "An export quote may need another currency, language and shipping terms (O-14)."
+            "An export quote may need another currency, language and shipping terms (O-14).",
+            "This sub-module shows only how a quote sits inside a deal. The full detail of lines, discounts, approvals, versions, PDF, expiry and quote to order is in Quotation Management (Module 07)."
           ],
           parts: [
             { n: "6.1 Create Quote", w: "A priced offer from the deal.",
@@ -2276,7 +2279,8 @@ window.KB_DOC = {
               s: "Uses one template per record type with the company logo and terms, and saves a copy on the Opportunity.",
               r: "Template look, language and currency are open (O-14)." },
             { n: "6.4 Quote Status", w: "Where the quote stands.",
-              s: "Draft, In Approval, Approved, Sent, Accepted, Rejected and Expired. Reminds the owner before the validity ends." },
+              s: "Draft, In Approval, Approved, Sent, Accepted, Rejected and Expired. Reminds the owner before the validity ends.",
+              r: "Module 07 uses nine statuses. The two lists must be matched when Module 07 is confirmed (QT-19)." },
             { n: "6.5 Quote Versions", w: "A revised offer after negotiation.",
               u: "Revises the quote and sends the new version.",
               s: "Keeps old versions. Only one quote syncs with the Opportunity at a time (needs verification)." }
@@ -2560,8 +2564,566 @@ window.KB_DOC = {
         { id: "O-27", sub: "st", q: "What are the lost reasons, and after how many months should a lost deal be re-opened for contact?", why: "Lost reasons feed the win and loss reports, and the re-engage list needs a date rule." }
       ]
     },
-    { id: "exp", no: "07", icon: "🚢", status: "coming", name: "Export",
-      tagline: "Coming after Opportunity", summary: "" }
+    /* =================================================================
+       MODULE 07: QUOTATION MANAGEMENT
+       "(to confirm)" = raised in discussions, not yet agreed.
+       "(needs verification)" = a Salesforce feature, limit or price we have not confirmed.
+       Quotes are mainly for B2B and export customers. Dealers see quotes in the portal, view only.
+       ================================================================= */
+    {
+      id: "quote", no: "07", icon: "🧾", status: "active",
+      name: "Quotation Management",
+      tagline: "Price, approve, send and track every quote, from the first offer to an accepted order",
+      summary:
+        "A quote is a priced offer to one customer: products, quantities, price, discount, taxes, freight and terms. Salesforce builds it from the deal, " +
+        "checks the discount rules, sends it for approval when needed, creates one standard PDF, emails it to the customer and tracks what the customer says. " +
+        "If the customer asks for a change, a new version is made and the old one is kept. When the customer accepts, the quote becomes an order for SAP. " +
+        "Prices and customer codes stay in SAP. Approval limits, the quote number format and the lock rules have not been agreed, so they are our proposal and marked (to confirm).",
+
+      ui: {
+        typesTab: "Who uses it",
+        typesTag: "Who uses it",
+        typesTitle: "Six groups, <em>one quote record</em>",
+        typesSub: "Each group works on the same quote. Groups marked (to confirm) were raised in discussions and are not yet agreed.",
+        typeLabels: ["Who", "What they do", "What they own", "Result"],
+        pathsTitle: "Four journeys, <em>side by side</em>",
+        pathsSub: "Every quote starts the same way, then follows the journey it needs: a standard domestic quote, a revised quote, an export quote, or a quote that ends without an order. Steps run top to bottom. Click any step for details.",
+        split: "what happens to the quote decides the journey"
+      },
+
+      types: [
+        { id: "bd", name: "Sales and business development", color: "#2563eb", icon: "🤝",
+          who: "Business development executives and sales users who send offers to customers",
+          source: "Create quotes, add products, set terms, send for approval, email the PDF, record customer feedback, revise, convert to order",
+          owner: "Their own quotes and versions",
+          end: "Every offer is on record, in one standard format" },
+        { id: "mgr", name: "Approvers", color: "#7c3aed", icon: "✅",
+          who: "BD head, Sales Head and regional managers (to confirm who)",
+          source: "Approve or reject discounts, special prices and unusual terms",
+          owner: "The approval of quotes in their limit",
+          end: "No special price leaves without a recorded approval" },
+        { id: "fin", name: "Accounts and Finance", color: "#b45309", icon: "💰",
+          who: "Sales accounts and Finance",
+          source: "Approve pricing for a new client, check credit and payment terms",
+          owner: "New-client price approval and credit terms",
+          end: "No new client gets a price before accounts agree" },
+        { id: "ord", name: "Sales Coordination and order desk", color: "#0e7490", icon: "🔗",
+          who: "Sales Coordination, order desk and the SAP team",
+          source: "Check an accepted quote, create the SAP customer code if missing, receive the order in SAP",
+          owner: "Order creation from an accepted quote",
+          end: "One accepted quote becomes one order, with no re-typing" },
+        { id: "dlr", name: "The dealer (to confirm)", color: "#15803d", icon: "🏪",
+          who: "Active dealers with a portal login",
+          source: "Open a quote shared with them and read the products, quantities, price and status",
+          owner: "Only quotes made for their own dealer",
+          end: "Fewer calls to ask what was quoted" },
+        { id: "mg2", name: "Management", color: "#475569", icon: "📊",
+          who: "Sales Head, regional managers and leadership",
+          source: "Watch quote value, status, aging, approvals, expiry, acceptance and loss reasons",
+          owner: "Dashboards by role and reporting line",
+          end: "A clear view of the offers in the market" }
+      ],
+
+      connects: [
+        { n: "Opportunity Management (Module 06)", d: "A quote is made from a deal. Products and amount flow in. One quote syncs with the Opportunity at a time (needs verification)" },
+        { n: "Product Management (Module 04)", d: "Product list, price book, lifting and cash discount rules, minimum quantity. Build them once, use them in the quote" },
+        { n: "SAP", d: "Price master, customer code and order. SAP stays the owner of price and customer data" },
+        { n: "Lead Management (Module 01)", d: "No pricing is shared with a B2B lead before the NDA is signed. The gate sits in the quote" },
+        { n: "Dealer Portal (Module 05)", d: "The dealer can view quotes made for it. View only (to confirm)" },
+        { n: "Dealer 360 (Module 02)", d: "Dealer level, status and credit can guide a dealer quote (to confirm)" },
+        { n: "Email and calendar", d: "Quote PDF is sent by Salesforce email. Replies and follow-ups are logged on the quote and the deal" },
+        { n: "Export module (Module 08)", d: "Country rules, currency and shipping come later. This module holds the offer only" }
+      ],
+
+      /* ---------- sub-modules ---------- */
+      subModules: [
+        {
+          id: "qc", no: 1, name: "Quote Creation and Record",
+          short: "One quote record per offer, made from a deal or an account.",
+          purpose: "A quote is a priced offer to one customer. It is created from an Opportunity or from an Account, and it holds the customer, contact, products, price, terms and validity.",
+          points: [
+            "Declarative first: the standard Quote object with Quote Line Items, a Record Type for Domestic and one for Export, and a page layout for each.",
+            "The standard Quote is built as a child of an Opportunity (needs verification). If quotes must also exist on an Account with no Opportunity, the standard Quote may not fit and we will need another design (QT-02).",
+            "Dealers and farmers do not get an Opportunity (Module 06). If dealers also get quotes, this is a conflict we must settle first (QT-01).",
+            "Salesforce CPQ or Revenue Cloud is not assumed. The standard Quote is enough for this set of rules, unless the pricing rules grow much larger (needs verification, QT-02)."
+          ],
+          parts: [
+            { n: "1.1 Create from an Opportunity", w: "A priced offer made from a live deal.",
+              u: "Clicks New Quote on the Opportunity.",
+              s: "Copies the Account, contact, products and quantities from the Opportunity, and takes the prices from the price book. Links the quote back to the deal.",
+              r: "The first quote on a deal can be marked as the one that syncs with the Opportunity (needs verification)." },
+            { n: "1.2 Create from an Account (to confirm)", w: "An offer for a customer who has no open deal.",
+              u: "Clicks New Quote on the Account.",
+              s: "Fills the customer and contact from the Account.",
+              r: "This is the part that may not fit the standard Quote (QT-02). A custom Quote object is another option, at the cost of losing standard quote features." },
+            { n: "1.3 Quote Details", w: "The facts on every quote.",
+              u: "Fills or checks customer, contact, owner, quote date, currency, validity and remarks.",
+              s: "Fills what it can from the Account and the deal. Mandatory fields are enforced before the quote can be sent for approval or to the customer.",
+              r: "The final field list is to be agreed (QT-05)." },
+            { n: "1.4 Quote Number", w: "A number in the format Kan Biosys wants.",
+              s: "Creates the number by itself when the quote is saved, using the agreed format, and keeps it fixed for life of the quote.",
+              r: "The standard quote number is a plain running number. A custom format with a prefix, year or version needs an extra field and a Flow (needs verification, QT-04)." },
+            { n: "1.5 Owner and Team", w: "Who owns the quote and who can see it.",
+              u: "The owner adds a colleague who helps, such as the technical or finance person.",
+              s: "Follows the same owner and team as the deal, so the same people see the quote and others do not." }
+          ],
+          outcome: "One clean record per offer, linked to its customer and deal.",
+          q: ["QT-01", "QT-02", "QT-03", "QT-04"]
+        },
+        {
+          id: "ql", no: 2, name: "Quote Lines and Pricing",
+          short: "Many products per quote, with price, discount, tax and freight worked out.",
+          purpose: "A quote holds many products. Each line has quantity, unit, price, discount and tax. Salesforce works out the line totals and the quote total.",
+          points: [
+            "SAP owns the price. Prices are frozen once a year (to confirm), so the rep should not retype a price. The price comes from the price book.",
+            "Discount rules (lifting, cash, schemes, special rate) are shared with Product Management and Dealer 360. Build them once and use them in the quote.",
+            "Declarative first: Quote Line Items from the price book, validation rules for minimum quantity, and a Flow to work out discounts. If the discount rules combine in a complex way, a small piece of Apex may be needed. We decide after QT-07.",
+            "A different currency needs multiple currencies switched on in the org. It cannot be switched off later (needs verification, QT-09)."
+          ],
+          parts: [
+            { n: "2.1 Quote Lines", w: "The products on the quote.",
+              u: "Adds products and quantities. Can add many lines.",
+              s: "Lists each product with unit and pack, and keeps the lines in order. Copies the lines from the Opportunity products when the quote is created." },
+            { n: "2.2 Price from the Price Book", w: "The list price of each product.",
+              s: "Takes the price from the price book that SAP fills. Shows the list price and the quoted price side by side.",
+              r: "Whether a rep may change a list price is open (QT-06). We recommend no: use a discount, which can be approved." },
+            { n: "2.3 Discounts", w: "How a price is reduced.",
+              u: "Enters a discount on a line, or lets the system apply the standing rule.",
+              s: "Applies the lifting discount from the quantity, shows cash discount options where they apply, applies a running scheme, and flags a special rate above 96 packets for approval (to confirm).",
+              r: "How the discounts combine is not defined. The rules need a working meeting (QT-07)." },
+            { n: "2.4 Quantity Rules", w: "Rules on how much can be quoted.",
+              s: "Checks a minimum of 12 packets (to confirm). Different pack sizes can be mixed, and the discount is counted on total litres (to confirm).",
+              r: "The pack-to-litre rule is open (Product module, P-04)." },
+            { n: "2.5 Taxes and Freight", w: "The extra amounts that are not the product price.",
+              u: "Adds freight, or picks a freight rule. Checks the tax.",
+              s: "Works out tax on each line and shows tax, freight and the total.",
+              r: "Who works out tax, and how freight is set, is open (QT-05, QT-08). SAP may have to stay the owner of tax." },
+            { n: "2.6 Currency and Totals", w: "The quote in the customer's currency.",
+              s: "Shows the quote in the customer's currency with the exchange rate used, and the total in rupees for reports (to confirm).",
+              r: "Multiple currencies cannot be undone once switched on (needs verification, QT-09)." }
+          ],
+          outcome: "Every line has the right price, discount and tax, and the total can be trusted.",
+          q: ["QT-05", "QT-06", "QT-07", "QT-08", "QT-09"]
+        },
+        {
+          id: "qtm", no: 3, name: "Terms and Conditions",
+          short: "Payment, delivery and import terms, validity and remarks.",
+          purpose: "Every quote carries the terms the customer will be held to: how and when to pay, how the goods are delivered, and for export, the import terms. It also carries how long the offer is valid.",
+          points: [
+            "Declarative first: pick lists and a standard text library, so reps do not type terms by hand.",
+            "A term outside the standard list needs an approval (sub-module 5).",
+            "Terms may differ for domestic and export quotes. Record Types keep them apart."
+          ],
+          parts: [
+            { n: "3.1 Payment Terms", w: "How and when the customer pays.",
+              u: "Picks from the list: advance, cash discount windows, credit days (to confirm).",
+              s: "Shows the chosen term on the quote and on the PDF. A term outside the list asks for approval." },
+            { n: "3.2 Delivery Terms", w: "How the goods reach the customer.",
+              u: "Picks the delivery term and enters the delivery place.",
+              s: "Saves it on the quote and prints it on the PDF." },
+            { n: "3.3 Import Terms (export)", w: "The terms the importer needs.",
+              u: "Picks the shipping and import terms and enters the destination country.",
+              s: "Shows these fields only on an Export quote.",
+              r: "The list of terms is open (QT-10). Country rules belong to the Export module." },
+            { n: "3.4 Validity and Expiry Date", w: "How long the offer stands.",
+              u: "Accepts the default validity or changes it within the allowed range.",
+              s: "Sets the expiry date from the quote date plus the validity days.",
+              r: "Default validity and who may extend it are open (QT-11)." },
+            { n: "3.5 Remarks and Standard Text", w: "Notes to the customer.",
+              u: "Adds a remark, or picks a standard paragraph.",
+              s: "Keeps the standard paragraphs in one place so a change is made once." }
+          ],
+          outcome: "Terms are chosen from one list, not typed, and every quote shows its validity.",
+          q: ["QT-10", "QT-11"]
+        },
+        {
+          id: "qv", no: 4, name: "Versions and Revisions",
+          short: "A change makes a new version. The old version is kept.",
+          purpose: "A customer may ask for a change in price, quantity or terms. Each change makes a new version, so the full history of the offer is kept.",
+          points: [
+            "Salesforce has no built-in quote versioning (needs verification). We build it with a Version Number, a link to the first quote and a Flow that copies the quote and its lines.",
+            "Only one quote can sync with the Opportunity at a time (needs verification), so one version is always the Active version.",
+            "Declarative first: Flow, a lookup field and a validation rule. No Apex is expected."
+          ],
+          parts: [
+            { n: "4.1 Revise a Quote", w: "Make a changed offer.",
+              u: "Clicks Revise on a sent quote and changes the price, quantity or terms.",
+              s: "Copies the quote and its lines into a new version, links it to the first quote, and marks the old version Revised." },
+            { n: "4.2 Version Number", w: "Version 1, Version 2 and so on.",
+              s: "Adds a running version number to the quote number in the agreed format.",
+              r: "The numbering format is open (QT-04, QT-12)." },
+            { n: "4.3 Active Version", w: "The version that counts.",
+              s: "Keeps one version Active. Only the Active version syncs with the Opportunity amount and products (needs verification).",
+              r: "If two quotes are sent for one deal at the same time, only one can sync. Decide which (QT-12)." },
+            { n: "4.4 Version History", w: "Every version in one list.",
+              u: "Opens the list and picks two versions to compare.",
+              s: "Shows each version with date, owner, total and status. Highlights what changed between two versions.",
+              r: "A side-by-side compare screen may need a small custom screen (to decide)." },
+            { n: "4.5 Approval After a Revision", w: "A new version may need approval again.",
+              s: "Checks the discount and terms of the new version against the rules, and sends it for approval if it crosses a limit." }
+          ],
+          outcome: "Every change is a new version, nothing is overwritten, and the history is clear.",
+          q: ["QT-12"]
+        },
+        {
+          id: "qa", no: 5, name: "Approvals",
+          short: "Approve discounts, special prices and new-client pricing before the offer goes out.",
+          purpose: "A quote beyond the normal rules needs approval before the customer sees it. The reasons can be a discount, a special price, a new client, or other criteria we agree.",
+          points: [
+            "Declarative first: approval processes or Flow approvals, with approvers chosen by discount, value or type.",
+            "No price is shared with a B2B or export customer before the NDA is signed, and new-client pricing needs approval from accounts (to confirm).",
+            "The approval chain should be decided once for Product Management (P-12), Opportunity (O-15) and this module.",
+            "Approver names and limits have not been given (QT-13)."
+          ],
+          parts: [
+            { n: "5.1 Approval Rules", w: "What needs approval.",
+              s: "Checks each quote against the rules: discount above a limit, a special price, an unusual term, a quote value above a limit, a new client. If any rule fires, the quote cannot be sent until it is approved.",
+              r: "The rules and limits are open (QT-13)." },
+            { n: "5.2 Approval Chain", w: "Who approves, and in what order.",
+              u: "The owner submits the quote with a reason.",
+              s: "Routes the quote to the right approver by discount, value or type, one step after another where needed." },
+            { n: "5.3 Notify the Approver", w: "Telling the approver there is work.",
+              s: "Sends an email and a notification the moment the quote is submitted, with the key numbers and a link." },
+            { n: "5.4 Automatic Status Update", w: "The quote status follows the answer.",
+              u: "The approver approves or rejects, with a comment.",
+              s: "Changes the status to Approved or Rejected by itself, tells the owner, and unlocks or locks the quote as the rules say." },
+            { n: "5.5 NDA and New-client Gates", w: "Two checks before any price is shared.",
+              s: "A B2B or export quote cannot be sent until the NDA is signed. A client with no earlier orders needs approval from sales accounts first (to confirm).",
+              r: "Whether these are hard stops or warnings, and what a new client is, are open (QT-14, QT-15)." },
+            { n: "5.6 Delegation and Escalation", w: "When the approver is away or slow.",
+              s: "Lets the approver name a delegate. A request that waits too long reminds the approver, and then tells the next manager.",
+              r: "The number of days is open (QT-16)." },
+            { n: "5.7 Approval History", w: "A record of every approval.",
+              s: "Shows each request with approver, answer, comment and time taken, on the quote." }
+          ],
+          outcome: "Every special price and term is approved and recorded, and nobody chases it on email.",
+          q: ["QT-13", "QT-14", "QT-15", "QT-16"]
+        },
+        {
+          id: "qd", no: 6, name: "Quote Document and Sending",
+          short: "One standard PDF, sent from Salesforce.",
+          purpose: "Every quote goes out in the same format. Salesforce makes the PDF, attaches the terms and any other document needed, and emails it to the customer.",
+          points: [
+            "Declarative first: the standard Quote PDF template and a standard email template.",
+            "The standard PDF template has limits on layout (needs verification). A very custom design may need a document-generation tool, which is extra cost (to decide, QT-17).",
+            "Sending from Salesforce depends on the email set-up and deliverability. Daily send limits apply (needs verification, QT-18).",
+            "Only an Approved quote can be sent."
+          ],
+          parts: [
+            { n: "6.1 Standard PDF Template", w: "The one format for the whole company.",
+              u: "Clicks Create PDF on an approved quote.",
+              s: "Builds the PDF from the template with the logo, quote number, customer, lines, totals and terms.",
+              r: "The approved template is needed from Kan Biosys (QT-17)." },
+            { n: "6.2 Field Visibility", w: "Which fields show on the PDF.",
+              s: "Shows only the fields chosen for the customer. Internal fields such as cost, margin and approval notes never print.",
+              r: "The list of visible fields is open (QT-17)." },
+            { n: "6.3 Terms and Documents Attached", w: "Extra papers sent with the quote.",
+              u: "Picks the standard terms and conditions or another document to attach.",
+              s: "Attaches the chosen files to the email together with the PDF." },
+            { n: "6.4 Send by Salesforce Email", w: "The quote reaches the customer.",
+              u: "Checks the email, adds a short note, and sends.",
+              s: "Uses the standard email template, sends from Salesforce, and sets the status to Sent to Customer. Logs the email on the quote and the deal.",
+              r: "Sender address, copies and the mail set-up are open (QT-18)." },
+            { n: "6.5 Saved Copy", w: "A copy of what was sent.",
+              s: "Keeps the PDF on the quote as a file, so the exact offer can be shown later." },
+            { n: "6.6 Domestic and Export Variants (to confirm)", w: "Different layouts for different customers.",
+              s: "Uses one template per Record Type if export needs another currency, language or terms block.",
+              r: "Each extra template is extra upkeep (QT-17)." }
+          ],
+          outcome: "Every quote leaves in one standard format and a copy is kept.",
+          q: ["QT-17", "QT-18"]
+        },
+        {
+          id: "qs", no: 7, name: "Status and Customer Feedback",
+          short: "Nine statuses, and what the customer said.",
+          purpose: "The status tells everyone where a quote is. Customer feedback is kept on the quote, so the next offer starts with what was learned.",
+          points: [
+            "Declarative first: a status pick list with a Path, and validation rules to stop wrong jumps.",
+            "Most status changes happen by themselves, from an approval, an email or a date. The user changes only a few.",
+            "The nine statuses are our proposal and need to be confirmed (QT-19)."
+          ],
+          parts: [
+            { n: "7.1 The Nine Statuses", w: "Draft, Submitted for Approval, Approved, Sent to Customer, Accepted, Rejected, Revised, Expired and Closed.",
+              u: "Moves a quote from Sent to Accepted or Rejected after the customer answers.",
+              s: "Shows the status on a Path. Allows only the moves that make sense, for example Draft to Submitted for Approval, but not Draft to Accepted.",
+              r: "Does Rejected mean rejected by the approver or by the customer? Both are possible. One word should not mean two things (QT-19)." },
+            { n: "7.2 Automatic Changes", w: "Statuses that change without a click.",
+              s: "Submitted for Approval when the owner submits. Approved or Rejected after the approver answers. Sent to Customer when the email goes. Revised when a new version is made. Expired when the validity date passes.",
+              r: "Closed should be a manual step by the owner after the order or the loss." },
+            { n: "7.3 Customer Feedback", w: "What the customer said about the offer.",
+              u: "Records the reply: accepted, wants a lower price, wants other terms, will decide later, or not interested. Adds a note.",
+              s: "Saves the feedback with date and who entered it, and shows it on the quote and the deal.",
+              r: "Free text or a pick list, and who enters it, are open (QT-20)." },
+            { n: "7.4 Loss Reasons", w: "Why a quote did not become an order.",
+              u: "Picks a reason when the quote is Rejected or Expired.",
+              s: "Keeps the reason for the reports.",
+              r: "The same list as the deal lost reasons (Opportunity, O-27) should be used." },
+            { n: "7.5 Closing a Quote", w: "The quote has reached its end.",
+              u: "Closes the quote after the order is created or the offer is lost.",
+              s: "Locks the quote and keeps the history." }
+          ],
+          outcome: "Everyone sees where each quote is, and why it was won or lost.",
+          q: ["QT-19", "QT-20"]
+        },
+        {
+          id: "qe", no: 8, name: "Expiry, Reminders and Locking",
+          short: "Remind before a quote expires, and stop changes after approval or expiry.",
+          purpose: "An offer is valid for a time. Salesforce reminds the owner before it ends, expires it on the date, and stops changes that would break the approved offer.",
+          points: [
+            "Declarative first: scheduled Flow for reminders and expiry, and record locks or validation rules for the lock.",
+            "Lock rules must be agreed, or reps will find ways around a lock that is too strict (QT-21).",
+            "An expired quote should not be sent again. It is revised into a new version."
+          ],
+          parts: [
+            { n: "8.1 Expiry Date", w: "The date the offer ends.",
+              s: "Shows the expiry date and the days left on the quote and in list views." },
+            { n: "8.2 Reminders", w: "A nudge before the offer ends.",
+              s: "Emails the owner a few days before expiry, and again on the last day. Includes the customer and the quote value.",
+              r: "The number of days is open (QT-11)." },
+            { n: "8.3 Automatic Expiry", w: "The quote expires by itself.",
+              s: "Sets the status to Expired after the expiry date if the quote is not Accepted, and asks the owner for a loss reason or a new version." },
+            { n: "8.4 Lock After Approval", w: "The approved offer must not change by accident.",
+              s: "Locks price, quantity and terms once the quote is Approved. The owner can still add notes and send it. A change goes through Revise, which makes a new version.",
+              r: "Which fields stay editable is open (QT-21)." },
+            { n: "8.5 Lock After Expiry", w: "An expired offer stays as it was.",
+              s: "Locks the quote after expiry. Only an authorised user can unlock it or revise it into a new version." },
+            { n: "8.6 Extend or Unlock", w: "A controlled way to change a lock.",
+              u: "An authorised user asks to extend the validity or unlock a quote, with a reason.",
+              s: "Records who did it and why, and sets the lock again when done.",
+              r: "Who may do this is open (QT-21)." }
+          ],
+          outcome: "Offers do not go stale in silence, and approved prices are not changed by accident.",
+          q: ["QT-11", "QT-21"]
+        },
+        {
+          id: "qo", no: 9, name: "Quote to Order",
+          short: "An accepted quote becomes an order for SAP, and conversion is tracked.",
+          purpose: "When the customer accepts, an authorised user converts the quote to an order. Salesforce then sends the order to SAP and tracks how many quotes become orders.",
+          points: [
+            "Declarative first: a Flow creates the standard Order and Order Products from the accepted quote (needs verification: Orders must be enabled).",
+            "SAP receives the order through the same integration as dealer orders and Opportunity orders (Dealer 360 sub-module 8, Opportunity sub-module 9). This is a separate build and cost.",
+            "A customer with no SAP customer code cannot have an order sent to SAP. The code must come first (O-19).",
+            "Many domestic orders arrive by email or a PO with no quote. The order process must work without a quote (QT-03)."
+          ],
+          parts: [
+            { n: "9.1 Convert to Order", w: "Turning the accepted quote into an order.",
+              u: "Clicks Create Order on an Accepted quote.",
+              s: "A Flow creates the Order and its lines from the quote, links it back to the quote and the deal, and marks the quote Closed when done." },
+            { n: "9.2 Checks Before the Order", w: "Making sure the order is safe to send.",
+              s: "Checks that the quote is Accepted, not expired, all products are active, credit is clear and a PO or confirmation is attached if required." },
+            { n: "9.3 SAP Customer Code", w: "The customer must exist in SAP.",
+              s: "If the customer has no code, raises a request to Sales Coordination or the SAP team and waits for the code.",
+              r: "Who creates the code, and how long it takes, is open (QT-22)." },
+            { n: "9.4 Send to SAP and Status", w: "The order reaches SAP.",
+              s: "Sends the order, saves the SAP order number and shows the status and any error with a retry.",
+              r: "Needs a live link, as for dealer orders." },
+            { n: "9.5 Quote-to-Order Conversion", w: "How many quotes become orders.",
+              s: "Counts quotes sent against quotes that became orders, by number and by value, and shows the ratio by owner, product, customer type and period.",
+              r: "Count by quote or by deal, and across versions, is open (QT-23)." },
+            { n: "9.6 Orders Without a Quote", w: "An order that comes by email or PO.",
+              s: "Lets an order be created from the deal or the Account without a quote, so a simple domestic order is not slowed down (to confirm)." }
+          ],
+          outcome: "An accepted quote becomes one order in SAP, and the conversion ratio is known.",
+          q: ["QT-03", "QT-22"]
+        },
+        {
+          id: "qp", no: 10, name: "Dealer and Portal View",
+          short: "Dealers see their own quotes in the portal, view only.",
+          purpose: "A dealer with a portal login can open the quotes made for it and read the products, quantities, price and status. The dealer cannot change a quote.",
+          points: [
+            "Declarative first: Experience Cloud page, sharing and field-level security. No code.",
+            "A dealer sees only its own quotes, and never the internal fields.",
+            "A dealer's training or certification does not block a quote or an order unless Kan Biosys approves it (to confirm).",
+            "Quotes for dealers are a conflict to settle: dealers have no Opportunity, but a quote needs one (needs verification, QT-01)."
+          ],
+          parts: [
+            { n: "10.1 Dealer View", w: "The dealer reads its quote.",
+              u: "Logs in, opens Quotes, picks a quote and reads it.",
+              s: "Shows the quote number, date, products, quantities, price, validity and status. No edit buttons." },
+            { n: "10.2 Which Quotes the Dealer Sees", w: "Only quotes meant for the dealer.",
+              s: "Shows a quote only after it has been sent, and only to the dealer it was made for.",
+              r: "Whether Approved but not yet Sent quotes show is open (QT-24)." },
+            { n: "10.3 Hidden Fields", w: "Internal details stay internal.",
+              s: "Hides cost, margin, internal notes, approval comments and discount rules that are not for dealers." },
+            { n: "10.4 No Blocking by Certification", w: "Skills do not stop a quote.",
+              s: "Does not block a quote or an order because of a dealer's training status, unless Kan Biosys approves the rule (to confirm).",
+              r: "Same question as in Product Management, P-15 (QT-24)." },
+            { n: "10.5 Dealer Reply (to confirm)", w: "The dealer says yes or no.",
+              u: "May accept or reject online, or reply by message.",
+              s: "Records the answer and sets the status.",
+              r: "Online acceptance is not agreed. View only is the base (QT-24, Dealer Portal DP-10)." }
+          ],
+          outcome: "Dealers read their own quotes without calling, and cannot see or change anything else.",
+          q: ["QT-24"]
+        },
+        {
+          id: "qx", no: 11, name: "Access and Price Visibility",
+          short: "Who sees which quote, and who sees the discount.",
+          purpose: "A quote shows prices and discounts. Only the right people may see them and change them. Access is set by role, reporting line and quote status.",
+          points: [
+            "Declarative first: profiles, permission sets, sharing rules and field-level security.",
+            "Lifting and cash discounts are not shown publicly, so some fields must be hidden from most users.",
+            "Each user who creates quotes needs a Salesforce licence that includes Quote (needs verification). Licences are not yet procured."
+          ],
+          parts: [
+            { n: "11.1 Who Sees Quotes", w: "Visibility of quote records.",
+              s: "The owner and the reporting line see the quote. The team on the deal sees it. Others do not." },
+            { n: "11.2 Price and Discount Visibility", w: "Who may see the numbers.",
+              s: "Shows list price, discount and margin only to the roles that need them.",
+              r: "Which roles see what is open (QT-25)." },
+            { n: "11.3 Field Security", w: "Hiding fields from some roles.",
+              s: "Uses field-level security for internal fields, so they do not show on screens, reports or the portal." },
+            { n: "11.4 Edit Rights by Status", w: "Who can change a quote, and when.",
+              s: "A quote is open for edit in Draft. After approval or expiry it is locked, as in sub-module 8." },
+            { n: "11.5 Audit Trail", w: "A record of who changed what.",
+              s: "Keeps history on key fields such as price, discount and status.",
+              r: "Field history has a limit on the number of fields tracked per object (needs verification)." }
+          ],
+          outcome: "Only the right people see prices and discounts, and every change is traceable.",
+          q: ["QT-25"]
+        },
+        {
+          id: "qr", no: 12, name: "Reports and Dashboards",
+          short: "Value, status, aging, versions, approvals, expiry, acceptance and loss reasons.",
+          purpose: "Replace Excel with live reports and dashboards, so managers see the offers in the market and what happens to them.",
+          points: [
+            "Declarative first: standard reports and dashboards on the Quote and Quote Line objects.",
+            "Tableau only if you have the licence.",
+            "Reports are only as good as the status and loss reason data, so those fields must be mandatory at the right points."
+          ],
+          parts: [
+            { n: "12.1 Quote Value and Status", w: "How many quotes, and how much.",
+              s: "Shows quote count and value by status, owner, product, customer type, region and period." },
+            { n: "12.2 Quote Aging and Expiry", w: "How old a quote is, and what is about to expire.",
+              s: "Shows days since the quote was sent, quotes expiring soon and quotes already expired." },
+            { n: "12.3 Versions and Approvals", w: "The changes and the approvals.",
+              s: "Shows how many versions each deal needed, the approval status, and how long approvals take." },
+            { n: "12.4 Acceptance and Conversion", w: "How many quotes win.",
+              s: "Shows the acceptance ratio and the quote-to-order ratio, by owner, product, customer type and period.",
+              r: "How to count a version family is open (QT-23)." },
+            { n: "12.5 Loss Reasons", w: "Why quotes are lost.",
+              s: "Shows rejected and expired quotes by reason, product, price band and competitor." },
+            { n: "12.6 Quote Follow-up", w: "Whether quotes are followed up.",
+              s: "Shows quotes sent with no reply, the last email and the next action, so a manager can chase early." }
+          ],
+          outcome: "Managers see the whole life of a quote at a glance.",
+          q: ["QT-23"]
+        }
+      ],
+
+      /* ---------- journey paths ---------- */
+      flow: {
+        start: {
+          name: "Every quote starts here", color: "#475569",
+          steps: [
+            { id: "qs1", t: "A customer needs a price", sub: "qc", q: ["QT-03"], d: "A customer asks for a price, or the owner decides to make an offer. A simple domestic order by email or PO may skip the quote (to confirm)." },
+            { id: "qs2", t: "Quote created", sub: "qc", q: ["QT-01", "QT-02"], d: "Made from the Opportunity, or from the Account where there is no deal. The customer, contact and owner are filled in, and the quote number is created." },
+            { id: "qs3", t: "Gates checked", sub: "qa", q: ["QT-14", "QT-15"], d: "For B2B and export, the NDA must be signed before any price is shared. A new client needs accounts approval before pricing (to confirm)." },
+            { id: "qs4", t: "Products and price added", sub: "ql", q: ["QT-06"], d: "Products and quantities come in from the deal. Prices come from the price book that SAP fills." }
+          ]
+        },
+        lanes: [
+          {
+            id: "std", name: "Standard quote", color: "#2563eb", icon: "📄",
+            outcome: "An accepted quote and an order in SAP",
+            steps: [
+              { id: "sq1", t: "Discount and quantity rules applied", sub: "ql", q: ["QT-07"], d: "Lifting discount, cash discount options and schemes are applied. The minimum quantity is checked (12 packets, to confirm)." },
+              { id: "sq2", t: "Tax, freight and total", sub: "ql", q: ["QT-05", "QT-08"], d: "Tax and freight are added. The total is worked out from the lines." },
+              [
+                { id: "sq3", t: "Terms and validity set", sub: "qtm", q: ["QT-10", "QT-11"], d: "Payment, delivery and import terms are picked from lists. The expiry date is set from the validity." },
+                { id: "sq4", t: "Rules checked", sub: "qa", q: ["QT-13"], d: "The quote is checked against the approval rules: discount, special price, term, value and new client." }
+              ],
+              { id: "sq5", t: "Approval, if a rule fires", sub: "qa", q: ["QT-13", "QT-16"], d: "The quote is submitted with a reason. The approver is told at once, and the status updates by itself after the answer." },
+              { id: "sq6", t: "Approved and locked", sub: "qe", q: ["QT-21"], d: "Price, quantity and terms are locked. The owner can still send the quote." },
+              { id: "sq7", t: "PDF made", sub: "qd", q: ["QT-17"], d: "One standard PDF is built from the template. Chosen fields show, and internal fields never print. Terms and documents are attached." },
+              { id: "sq8", t: "Emailed from Salesforce", sub: "qd", q: ["QT-18"], d: "The quote is sent with the standard email. The status becomes Sent to Customer, and the email is logged." },
+              { id: "sq9", t: "Shown in the dealer portal", sub: "qp", q: ["QT-24"], d: "For a dealer quote, the dealer sees it in the portal, view only (to confirm)." },
+              { id: "sq10", t: "Customer feedback recorded", sub: "qs", q: ["QT-20"], d: "The owner records the reply: accepted, wants a change, will decide later, or not interested." },
+              { id: "sq11", t: "Accepted: order created", sub: "qo", q: ["QT-22"], d: "An authorised user clicks Create Order. A Flow creates the order and checks the SAP customer code. The order goes to SAP, and the status comes back." },
+              { id: "sq12", t: "Quote closed, conversion counted", sub: "qo", q: ["QT-23"], d: "The quote is Closed and counts as converted in the ratio." }
+            ]
+          },
+          {
+            id: "rev", name: "Revised quote", color: "#15803d", icon: "🔁",
+            outcome: "A new version that replaces the old one, with the history kept",
+            steps: [
+              { id: "rv1", t: "Customer asks for a change", sub: "qs", d: "The customer asks for a different price, quantity or term." },
+              { id: "rv2", t: "Owner clicks Revise", sub: "qv", q: ["QT-12"], d: "A Flow copies the quote and its lines into a new version, links it to the first quote and gives it the next version number." },
+              { id: "rv3", t: "Old version marked Revised", sub: "qv", d: "The earlier version stays on record and is locked. It is no longer Active." },
+              { id: "rv4", t: "Changes made in the new version", sub: "ql", d: "Price, quantity or terms are changed in the new version only." },
+              { id: "rv5", t: "Rules checked again", sub: "qv", q: ["QT-13"], d: "The new version is checked against the approval rules. If it crosses a limit, it goes for approval again." },
+              { id: "rv6", t: "New version becomes Active", sub: "qv", q: ["QT-12"], d: "Only the Active version syncs with the Opportunity (needs verification)." },
+              { id: "rv7", t: "PDF and email sent", sub: "qd", d: "A new PDF is made and emailed. Both versions stay on the quote history." }
+            ]
+          },
+          {
+            id: "exp", name: "Export quote (to confirm)", color: "#7c3aed", icon: "🌍",
+            outcome: "An export quote with the right currency and terms, ready to be accepted",
+            steps: [
+              { id: "ex1", t: "NDA confirmed", sub: "qa", q: ["QT-15"], d: "The quote cannot be sent until the NDA is signed. This is checked before any price is shown." },
+              { id: "ex2", t: "New-client pricing approved", sub: "qa", q: ["QT-14"], d: "A client with no earlier orders needs approval from sales accounts first (to confirm)." },
+              { id: "ex3", t: "Price in the customer's currency", sub: "ql", q: ["QT-09"], d: "Multiple currencies must be switched on in the org and cannot be undone (needs verification). The exchange rate used is saved on the quote." },
+              { id: "ex4", t: "Import and shipping terms added", sub: "qtm", q: ["QT-10"], d: "Shipping terms, destination country and import terms are added. Country rules stay with the Export module." },
+              { id: "ex5", t: "Approval", sub: "qa", q: ["QT-13"], d: "Price and terms are approved, with the credit view where needed." },
+              { id: "ex6", t: "Export PDF", sub: "qd", q: ["QT-17"], d: "The export template carries the currency, language and terms block the buyer needs (to confirm)." },
+              { id: "ex7", t: "Sent and followed up", sub: "qs", d: "The quote is emailed. Replies are logged. The reply may lead to a revision or an order." }
+            ]
+          },
+          {
+            id: "end", name: "Quote ends without an order", color: "#be123c", icon: "⏳",
+            outcome: "A closed quote with a reason, and a date to try again",
+            steps: [
+              { id: "en1", t: "Reminder before expiry", sub: "qe", q: ["QT-11"], d: "The owner is emailed a few days before the offer ends, and again on the last day." },
+              { id: "en2", t: "Customer does not reply, or says no", sub: "qs", d: "The customer rejects the offer or goes silent." },
+              { id: "en3", t: "Quote expires", sub: "qe", d: "The status changes to Expired after the expiry date, if the quote was not accepted." },
+              { id: "en4", t: "Quote locked", sub: "qe", q: ["QT-21"], d: "The quote is locked as it was. Only an authorised user can unlock or revise it." },
+              { id: "en5", t: "Loss reason recorded", sub: "qs", q: ["QT-20"], d: "The owner picks a reason and adds a note. This feeds the loss reports." },
+              { id: "en6", t: "Revise or re-engage", sub: "qv", d: "If interest returns, the owner makes a new version or a new quote. The old one stays as history." }
+            ]
+          }
+        ],
+        engine: {
+          name: "Approvals and reminders: run alongside every journey", color: "#b45309",
+          steps: [
+            { id: "qe1", t: "A quote waits", sub: "qa", d: "The quote waits for approval, for the customer, or for its expiry date." },
+            { id: "qe2", t: "Approver or owner is told", sub: "qa", q: ["QT-16"], d: "An email and a notification go to the person who must act." },
+            { id: "qe3", t: "Reminder, then escalation", sub: "qa", q: ["QT-16"], d: "If nothing happens in the agreed days, the person is reminded, then the next manager is told." },
+            { id: "qe4", t: "Status updates by itself", sub: "qs", q: ["QT-19"], d: "The answer, the email or the date moves the status, and the change is saved in the history." }
+          ]
+        }
+      },
+
+      /* ---------- questions ---------- */
+      questions: [
+        { id: "QT-01", sub: "qc", q: "Who gets quotes: only B2B and export customers, or dealers as well? If dealers get quotes, are they made by your team or by the dealer?", why: "Dealers have no Opportunity, and the standard Quote is built on an Opportunity (needs verification). This decides the whole design." },
+        { id: "QT-02", sub: "qc", q: "Should a quote be made from an Opportunity, from an Account, or both? Which Salesforce licences are procured, and is Salesforce CPQ or Revenue Cloud in the budget?", why: "A quote on an Account with no Opportunity may not fit the standard Quote. Licences are not yet procured, and cost depends on them." },
+        { id: "QT-03", sub: "qc", q: "Is a formal quote needed for every deal, or may a domestic customer order directly by email or PO?", why: "A forced quote step slows simple orders. Same question as Opportunity O-13." },
+        { id: "QT-04", sub: "qc", q: "What is the quote number format: prefix, year, running number and version suffix? Please give an example.", why: "The standard number is a plain running number. A custom format needs extra build (needs verification)." },
+        { id: "QT-05", sub: "ql", q: "Which fields must be on every quote? Does Salesforce work out tax, or does SAP stay the owner of tax?", why: "Decides the mandatory fields, and whether tax is a Salesforce calculation or a figure from SAP." },
+        { id: "QT-06", sub: "ql", q: "Prices come from SAP and are frozen once a year. May a rep change a list price on a line, or only apply a discount that can be approved?", why: "Free price edits break the approval control. We recommend discount only." },
+        { id: "QT-07", sub: "ql", q: "Please share the rules for lifting discount, cash discount, schemes, the special rate above 96 packets and the 12-packet minimum. Which apply to a quote, and how do they combine?", why: "No combination rule has been given. Complex stacking may need code, so we decide the build after this." },
+        { id: "QT-08", sub: "ql", q: "How is freight set: a fixed table, a figure the rep enters, or a figure from SAP?", why: "Decides the freight field and whether it needs an approval." },
+        { id: "QT-09", sub: "ql", q: "Which currencies do you quote in? Who sets the exchange rate, and how often?", why: "Multiple currencies cannot be undone once switched on (needs verification). The exchange rate changes the quote value." },
+        { id: "QT-10", sub: "qtm", q: "Please share the standard payment, delivery and import terms. Is there one list, or a different list for domestic and export?", why: "Needed to build the pick lists and the standard text." },
+        { id: "QT-11", sub: "qtm", q: "What is the default validity in days, who may extend it, and how many days before expiry should the reminder go out?", why: "Needed to build the expiry date, reminders and the extension rule." },
+        { id: "QT-12", sub: "qv", q: "How are versions numbered, and how many versions may a quote have? When two quotes exist for one deal, which one counts for the Opportunity?", why: "Only one quote syncs with the Opportunity at a time (needs verification). There is no built-in versioning." },
+        { id: "QT-13", sub: "qa", q: "What needs approval: a discount above what percentage, a quote above what value, a special price, a special term? Who approves each, and up to what limit?", why: "Needed to build the approval rules and chain. Decide it once with Product Management (P-12) and Opportunity (O-15)." },
+        { id: "QT-14", sub: "qa", q: "What is a new client: no SAP code, or no earlier order? Does the accounts approval come before any price is shown, or before the quote is sent?", why: "Decides when the gate fires and who is blocked." },
+        { id: "QT-15", sub: "qa", q: "Must the NDA be signed before a B2B or export quote can be made, or only before it is sent? Is it a hard stop or a warning?", why: "No pricing is shared before the NDA. The system must know how strict to be." },
+        { id: "QT-16", sub: "qa", q: "How many days does an approver have, who can be a delegate, and who is told when the approval is late?", why: "Needed to build reminders and escalation." },
+        { id: "QT-17", sub: "qd", q: "Please share the approved quote template. Which fields show on the PDF, and do domestic and export need different templates, languages or currencies?", why: "The standard PDF has layout limits (needs verification). A very custom design may need a paid tool." },
+        { id: "QT-18", sub: "qd", q: "Which sender address should quotes use, who may send, and who should be copied? Do your users also send mail from Outlook?", why: "Sending from Salesforce depends on the email set-up and has daily limits (needs verification)." },
+        { id: "QT-19", sub: "qs", q: "Please confirm the nine statuses. Does Rejected mean rejected by the approver or by the customer? What is the difference between Accepted and Closed?", why: "One status word must not mean two things, or reports will mislead." },
+        { id: "QT-20", sub: "qs", q: "How should customer feedback be recorded: free text, a pick list, or both? Who enters it, and what are the loss reasons?", why: "Needed for the feedback fields and the loss reports. Use the same reasons as the deal (Opportunity, O-27)." },
+        { id: "QT-21", sub: "qe", q: "After approval or expiry, which fields are locked? Who may unlock, extend or revise a locked quote, and must they give a reason?", why: "A lock that is too strict makes reps work around the system." },
+        { id: "QT-22", sub: "qo", q: "Who may create the order from an accepted quote? Who creates the SAP customer code if it is missing, and how long does it take? Does the order come from the quote or the Opportunity?", why: "An order cannot reach SAP without a customer code. Orders must be enabled in Salesforce (needs verification)." },
+        { id: "QT-23", sub: "qr", q: "Is the quote-to-order ratio counted by number of quotes or by value, and do versions of one quote count once? Which reports do you want first, and do you have a Tableau licence?", why: "Needed to count conversion correctly and to plan the dashboards." },
+        { id: "QT-24", sub: "qp", q: "Should a dealer see only Sent quotes? Is view only confirmed, or may the dealer accept online? Does certification ever block a quote or an order?", why: "Dealer Portal (DP-10) and Product Management (P-15) ask the same. Decide once." },
+        { id: "QT-25", sub: "qx", q: "Which roles may see discount, margin and list price on a quote, and which must not?", why: "Lifting and cash discounts are not shown publicly. Field security depends on the answer." }
+      ]
+    },
+    { id: "exp", no: "08", icon: "🚢", status: "coming", name: "Export",
+      tagline: "Coming after Quotation", summary: "" }
   ]
 };
 
