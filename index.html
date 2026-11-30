@@ -243,7 +243,7 @@ footer{background:var(--p1);color:#cfc3ee;text-align:center;padding:30px 20px;fo
    ===================================================================== */
 window.KB_DOC = {
   company: { name: "Creatique", rest: "Technologies", tagline: "YOU DREAM. WE DELIVER." },
-  project: { client: "Kan Biosys", version: "Draft 0.3", date: "27 Nov 2026" },
+  project: { client: "Kan Biosys", version: "Draft 0.4", date: "27 Nov 2026" },
 
   hero: {
     pill: "Digital Transformation Proposal",
@@ -1401,9 +1401,362 @@ window.KB_DOC = {
       ]
     },
 
-    { id: "opp", no: "04", icon: "📈", status: "coming", name: "Opportunity",
+    /* =================================================================
+       MODULE 04: PRODUCT MANAGEMENT
+       Sources: SOW (Product Management, SAP Integration Matrix, Quotation, Reports),
+       Sessions 1, 2, 3, 4 and 7, Existing Dealer SOP, Farmer Visit SOP.
+       "(to confirm)" = found only in an AI-generated session summary.
+       ================================================================= */
+    {
+      id: "product", no: "04", icon: "📦", status: "active",
+      name: "Product Management",
+      tagline: "One product list and one price, from SAP, used in every order, quote, sample and report",
+      summary:
+        "SAP owns the product, the price and the material code. Salesforce receives them, shows them to the field team, and uses them in orders, quotes, samples, agreements and reports. " +
+        "On top of that sit the discount rules the sessions describe: lifting discount, cash discount, credit notes, schemes and a special rate above 96 packets. " +
+        "The SOW gives Product Management only a short section, so most pricing rules here come from session notes and need the client to confirm them.",
+
+      ui: {
+        typesTab: "Who uses it",
+        typesTag: "Who uses it",
+        typesTitle: "Five groups, <em>one product list</em>",
+        typesSub: "Each group touches products differently. Groups marked (to confirm) come only from session notes.",
+        typeLabels: ["Who", "What they do", "What they own", "Result"],
+        pathsTitle: "Three journeys, <em>side by side</em>",
+        pathsSub: "A product starts in SAP, reaches the rep, and is priced on an order. A special rate takes a longer approval path. Steps run top to bottom. Click any step for details.",
+        split: "what happens to the product decides the journey"
+      },
+
+      types: [
+        { id: "adm", name: "Salesforce admin and master data owner", color: "#475569", icon: "🛠",
+          who: "The person who looks after product and price data",
+          source: "Checks the SAP load, fixes errors, and activates or deactivates products",
+          owner: "Product list, price books and the SAP sync log",
+          end: "A clean product list that matches SAP" },
+        { id: "rep", name: "Field rep", color: "#2563eb", icon: "📱",
+          who: "Intern, MDO and TM",
+          source: "Picks products for orders, punches stock by product, and talks about launches and schemes",
+          owner: "Orders and stock entries for their dealers",
+          end: "Right product, right price, on the first try" },
+        { id: "mgr", name: "Managers and approvers", color: "#7c3aed", icon: "📊",
+          who: "RSM, ASM, Sales Coordination and Sales Head",
+          source: "Approve discounts beyond standard, review rate changes, and watch product reports",
+          owner: "Approval of special rates and extra discounts",
+          end: "Every special price is approved and on record" },
+        { id: "sap", name: "Kan Biosys SAP team", color: "#b45309", icon: "🔗",
+          who: "SAP team or SAP partner",
+          source: "Makes the product and price data available and fixes SAP-side errors",
+          owner: "Product master and price master in SAP",
+          end: "Salesforce and SAP always agree" },
+        { id: "exp", name: "Export and B2B team (to confirm)", color: "#0f766e", icon: "🌍",
+          who: "International business development",
+          source: "Sends samples, quotes in other currencies, and sells custom formulations under client brands",
+          owner: "Export product variants and registration checklist",
+          end: "Export products and prices kept apart from domestic ones" }
+      ],
+
+      connects: [
+        { n: "SAP", d: "Product master, price master and inventory flow from SAP to Salesforce" },
+        { n: "Dealer 360 (Module 02)", d: "Lifting discount, cash discount, credit notes and schemes also appear on the dealer screen (D-25 to D-27). Build them once" },
+        { n: "Quotation and Order", d: "Quote lines and order lines use the same product and price" },
+        { n: "Farmer 360 (Module 03)", d: "Products used by the farmer, product leaflets, samples" },
+        { n: "Lead Management (Module 01)", d: "Product interest on a lead, and samples for B2B leads" },
+        { n: "Dealer Portal", d: "Price requests from dealers (to confirm, not in the SOW portal scope)" }
+      ],
+
+      /* ---------- sub-modules ---------- */
+      subModules: [
+        {
+          id: "pm", no: 1, name: "Product Master",
+          short: "One record per product, with the fields the SOW lists.",
+          purpose: "Keep the list of Kan Biosys products in Salesforce with name, code, family, category, subgroup, description, unit and active status. Sales uses this list everywhere.",
+          points: [
+            "SAP is the system of record, so the SAP material code is the key.",
+            "The SOW also says users can create products. Who owns the master is still open (P-01)."
+          ],
+          parts: [
+            { n: "1.1 Product Record", w: "The basic details of one product.",
+              u: "An admin views or edits the allowed fields.",
+              s: "Holds name, product code, family, category, subgroup, description, unit of measure and active status.",
+              r: "The SOW says other required attributes, but never names them (P-16)." },
+            { n: "1.2 Product Hierarchy", w: "Family, category and subgroup.",
+              u: "Picks the right group when needed.",
+              s: "Keeps three levels so reports and pickers can filter by group. Session 3 says to group by product category, not by clubs (to confirm).",
+              r: "No document lists the actual families or categories (P-02)." },
+            { n: "1.3 Material Code and Naming", w: "The unique code that ties Salesforce to SAP.",
+              s: "Uses the material code as the key, so a sync never creates a duplicate. Session 3 says dealer systems name products differently and cause mismatches (to confirm).",
+              r: "A mapping from dealer names to material codes may be needed (P-03)." },
+            { n: "1.4 Packs and Units", w: "Pack size and unit.",
+              s: "Keeps pack size and unit. Discounts are counted on total litres, for example a 5 kg pack counted as 25 litres (to confirm).",
+              r: "The conversion rule is not given (P-04)." },
+            { n: "1.5 Activate and Deactivate", w: "Hide a product that is no longer sold.",
+              u: "An authorised user switches the active flag.",
+              s: "Inactive products stay on old orders and reports but cannot be picked for new ones.",
+              r: "Who may do this is not stated." }
+          ],
+          outcome: "A clean product list that sales can trust.",
+          q: ["P-01", "P-02", "P-03", "P-04", "P-16"]
+        },
+        {
+          id: "sy", no: 2, name: "SAP Sync",
+          short: "Bring product and price data from SAP, and log what fails.",
+          purpose: "SAP is the system of record for product and price. Salesforce receives it on an agreed schedule or API call. Creatique builds the Salesforce side. The SAP team owns the API and the SAP side.",
+          points: [
+            "Direction is SAP to Salesforce only.",
+            "Session 2 says price updates sync once a year. The SOW says scheduled or API. These differ (P-08)."
+          ],
+          parts: [
+            { n: "2.1 Product Sync", w: "SAP sends the product list.",
+              s: "Creates or updates products by material code. Errors are logged and retried." },
+            { n: "2.2 Price Sync", w: "SAP sends the price list.",
+              s: "Creates or updates price entries. Errors are logged and reconciled.",
+              r: "If the annual cycle is right, the load is rare but large." },
+            { n: "2.3 Errors and Retry", w: "See what failed and why.",
+              u: "The admin reads the failure and the reason.",
+              s: "Records type, direction, record, SAP document, status, error, retry count and last retry. Technical failures can retry. Business or master-data failures must be fixed in the source first." }
+          ],
+          outcome: "Salesforce matches SAP, and every failure is visible.",
+          q: ["P-08", "P-03"]
+        },
+        {
+          id: "pb", no: 3, name: "Price Books and Price Lists",
+          short: "Where the price lives in Salesforce.",
+          purpose: "Hold product-wise price list details. The SOW says price books and entries are configured if required, so the need is not yet confirmed.",
+          points: [
+            "Salesforce either stores SAP prices in price books or only displays them (P-05).",
+            "The number of price lists decides the number of price books (P-06)."
+          ],
+          parts: [
+            { n: "3.1 Price Book", w: "A named price list.",
+              s: "Uses the standard Price Book and Price Book Entry objects, with one entry per product per list." },
+            { n: "3.2 Dealer Price and MRP", w: "The price the dealer pays, and the maximum retail price.",
+              s: "Shows dealer price to the right roles. MRP is the price to the farmer (to confirm).",
+              r: "Lifting and cash discounts are not shown publicly, so access must be limited." },
+            { n: "3.3 Currency", w: "Domestic and export prices.",
+              s: "Keeps domestic and international prices apart, with currency and exchange rate (to confirm).",
+              r: "Multiple currencies must be switched on in the org, and it cannot be undone (to verify)." },
+            { n: "3.4 Price by Dealer Level", w: "Whether the level changes the price or the products offered.",
+              s: "Only if the Dealer Operating Rules say so (P-07)." }
+          ],
+          outcome: "One clear place for price, with no dual pricing.",
+          q: ["P-05", "P-06", "P-07"]
+        },
+        {
+          id: "ds", no: 4, name: "Discounts and Schemes",
+          short: "The discount rules on an order.",
+          purpose: "Work out what the dealer pays. All figures here are from session notes and need the client to confirm them.",
+          points: [
+            "Dealer 360 already shows these discounts (D-25 to D-27). Build the rules once.",
+            "No document says how the discounts combine (P-09)."
+          ],
+          parts: [
+            { n: "4.1 Lifting Discount", w: "A discount for the quantity picked up.",
+              s: "Calculated when the order is booked, from the dealer price. Session 2 gives Rs 27 per packet for bulk (to confirm)." },
+            { n: "4.2 Cash Discount", w: "A discount for early payment.",
+              s: "After the order is saved, shows options for advance payment or payment in 15, 30 or 45 days, so the rep can tell the dealer. It is independent of the volume discount." },
+            { n: "4.3 Credit Notes", w: "How volume and prompt-payment discounts are paid back.",
+              s: "Valid only if the dealer pays within 90 days, and revoked after that. Provisional credit notes expire (to confirm)." },
+            { n: "4.4 Schemes", w: "Time-limited offers.",
+              s: "Schemes are valid for about three months. Expired schemes need review (to confirm).",
+              r: "Eligibility and stacking rules are not given (P-13)." },
+            { n: "4.5 Order Rules", w: "Quantity rules on the order.",
+              s: "Minimum order of 12 packets. Different sizes can be mixed in one order, and the discount is counted on total litres (to confirm)." }
+          ],
+          outcome: "Every order shows the right price, and the rep can explain it.",
+          q: ["P-09", "P-13", "P-04"]
+        },
+        {
+          id: "pr", no: 5, name: "Price Requests and Vouchers (to confirm)",
+          short: "A special rate above the top slab, approved and tied to one dealer.",
+          purpose: "Session 2 describes a special rate for orders above 96 packets, handled through a request and a voucher. It is not in the SOW, so scope must be confirmed first.",
+          points: [
+            "Only about 3 to 5% of requests go above 96 packets (to confirm).",
+            "A simple quotation approval may be enough for phase one (P-11)."
+          ],
+          parts: [
+            { n: "5.1 Price Request", w: "The dealer asks for a better rate.",
+              u: "The dealer raises it in the dealer portal.",
+              s: "Creates a request for the product and quantity, and routes it for approval.",
+              r: "The SOW portal scope does not list price requests." },
+            { n: "5.2 Approval", w: "A manager decides.",
+              u: "The approver approves, rejects or revises the rate.",
+              s: "Uses dealer payment history and commercial feasibility. Records the decision.",
+              r: "Who approves, and by what value, is not stated (P-12)." },
+            { n: "5.3 Special Voucher", w: "The approved rate, as a voucher.",
+              s: "Ties the voucher to one dealer, one quantity and one SAP code. It cannot be reused for another. Raises a provisional credit note if the rule needs it (to confirm).",
+              r: "The threshold may be fixed or per product (P-10)." }
+          ],
+          outcome: "Every special rate is approved, single-use and on record.",
+          q: ["P-10", "P-11", "P-12"]
+        },
+        {
+          id: "pu", no: 6, name: "Products in Orders, Quotes, Stock and Samples",
+          short: "The same product list in every place a product is used.",
+          purpose: "The SOW says users manage products used in opportunities, quotations, samples, agreements and orders.",
+          points: [
+            "Quote lines and order lines hold multiple products, price and discount.",
+            "The SOW says no order blocking by dealer certification unless Kan Biosys approves it (P-15)."
+          ],
+          parts: [
+            { n: "6.1 Quote and Order Lines", w: "Products on a quote or order.",
+              u: "Picks products and quantity.",
+              s: "Prices each line from the dealer price, applies the lifting discount and checks the minimum quantity." },
+            { n: "6.2 Stock by Product", w: "Dealer stock, product by product.",
+              u: "Picks the product from the dealer's active SKU list and enters inward and outward stock.",
+              s: "Opening stock comes from the last entry. Closing stock is worked out. Mandatory before check-out." },
+            { n: "6.3 Samples and Agreements", w: "Products given as samples or named in volume agreements.",
+              s: "Keeps product, quantity and status on samples and agreements. Product code and volume rate are needed on dealer agreements (to confirm)." },
+            { n: "6.4 Customer Product History", w: "Which products a customer has had.",
+              s: "Shows sampled, ordered, accepted, or not yet pitched, per customer.",
+              r: "This is a new data point. It is not a standard Salesforce feature." }
+          ],
+          outcome: "One product list, used the same way everywhere.",
+          q: ["P-15"]
+        },
+        {
+          id: "pf", no: 7, name: "Product Focus and Launches",
+          short: "Which products to push to which dealer.",
+          purpose: "The crop plan (POP) sets the focus crops and products for each dealer. Reps also push new launches.",
+          points: [
+            "A dealer has 3 to 5 focus crops (Session 4), or 5 within 15 km (Session 3). The figures differ (to confirm)."
+          ],
+          parts: [
+            { n: "7.1 Focus Crops and Products", w: "The dealer's priority list.",
+              s: "Shows the crops with their POP on the dealer screen, and tags priority products for promotion (to confirm)." },
+            { n: "7.2 Launch Information", w: "Details of a new product.",
+              u: "The rep reads the product info, price and promotional support.",
+              s: "Shows launch details in the visit, and marks the product as pitched." },
+            { n: "7.3 Stock Reminder", w: "A nudge to enter stock.",
+              s: "Reminds the rep when POP stock is not punched before check-out." }
+          ],
+          outcome: "Reps push the right products to the right dealers.",
+          q: []
+        },
+        {
+          id: "rp", no: 8, name: "Product Reports",
+          short: "Product-wise numbers for management.",
+          purpose: "The SOW lists product-wise reports.",
+          points: [
+            "Product focus analysis is named in the SOW but not defined."
+          ],
+          parts: [
+            { n: "8.1 Product-wise Reports", w: "Numbers by product.",
+              s: "Opportunity value, sample requests, quotations, orders and sales performance, by product." },
+            { n: "8.2 Product Focus Analysis", w: "How well focus products sell.",
+              s: "Compares focus products with actual orders by dealer and crop.",
+              r: "The exact measure is not defined." }
+          ],
+          outcome: "Managers see which products move, and where.",
+          q: []
+        },
+        {
+          id: "ex", no: 9, name: "Export Products (to confirm)",
+          short: "Brand variants, custom formulations and registration.",
+          purpose: "Session 7 says export clients may register the same formulation under their own brand, and may get a custom formulation. About 70% of export products are existing and 30% are new.",
+          points: [
+            "Registration in a new country takes 6 months to 2.5 years (to confirm).",
+            "Export is its own module later. This part only sets the product side."
+          ],
+          parts: [
+            { n: "9.1 Brand Variants", w: "One formulation, more than one brand name.",
+              s: "Keeps a brand name per client against the base product.",
+              r: "How this maps to one SAP material is open (P-14)." },
+            { n: "9.2 Custom Formulations", w: "A product made for one client.",
+              s: "Holds the custom product and its approval status per country." },
+            { n: "9.3 Registration Checklist", w: "Country-specific rules.",
+              s: "The client will send 10 registration parameters, with country differences (to confirm)." }
+          ],
+          outcome: "Export products are kept apart from domestic ones.",
+          q: ["P-14"]
+        }
+      ],
+
+      /* ---------- journey paths ---------- */
+      flow: {
+        start: {
+          name: "Every product starts in SAP", color: "#475569",
+          steps: [
+            { id: "ps1", t: "Product and price set in SAP", sub: "sy", q: ["P-01"], d: "SAP is the system of record. Material code, name, family, unit and price are created there." },
+            { id: "ps2", t: "Sync to Salesforce", sub: "sy", q: ["P-08"], d: "SAP sends the data on the agreed schedule or API call. How often is still open." },
+            { id: "ps3", t: "Product saved by material code", sub: "pm", q: ["P-03"], d: "The material code is the key, so the same product is never created twice." }
+          ]
+        },
+        lanes: [
+          {
+            id: "master", name: "Master data journey", color: "#2563eb", icon: "🛠",
+            outcome: "A clean product list and price list in Salesforce",
+            steps: [
+              { id: "md1", t: "Load runs", sub: "sy", d: "Product and price data arrive from SAP." },
+              { id: "md2", t: "Record created or updated", sub: "pm", q: ["P-02", "P-16"], d: "Name, code, family, category, subgroup, unit and active flag are saved." },
+              { id: "md3", t: "Price entry saved", sub: "pb", q: ["P-05", "P-06"], d: "The price goes into the right price book, with currency where needed." },
+              [
+                { id: "md4", t: "Error logged", sub: "sy", d: "If the load fails, the error is logged with a reason. Technical failures retry. Master-data failures are fixed in SAP first." },
+                { id: "md5", t: "Admin reviews", sub: "sy", d: "The admin checks the log and asks the SAP team to fix source data." }
+              ],
+              { id: "md6", t: "Product ready for sales", sub: "pm", d: "Active products appear in the catalog, quotes, orders, samples and agreements." }
+            ]
+          },
+          {
+            id: "order", name: "Order pricing journey", color: "#15803d", icon: "📍",
+            outcome: "An order with the right price and discounts",
+            steps: [
+              { id: "op1", t: "Rep opens the dealer", sub: "pu", d: "The dealer screen shows focus crops, active schemes and launch details." },
+              { id: "op2", t: "Rep picks products and quantity", sub: "pu", q: ["P-04"], d: "Different sizes can sit in one order. The minimum is 12 packets (to confirm)." },
+              { id: "op3", t: "Price and lifting discount worked out", sub: "ds", q: ["P-09"], d: "Value comes from the dealer price. The lifting discount comes from the quantity slab." },
+              { id: "op4", t: "Quantity above the top slab?", sub: "ds", q: ["P-10"], d: "Above 96 packets (to confirm), the special-rate path starts." },
+              { id: "op5", t: "Order saved", sub: "pu", d: "The order is saved with time and rep. Credit is checked before it goes to SAP." },
+              { id: "op6", t: "Cash discount options shown", sub: "ds", d: "Advance, 15, 30 and 45 day options show, so the rep can tell the dealer." },
+              { id: "op7", t: "Credit note later", sub: "ds", q: ["P-13"], d: "Volume and prompt-payment discounts come as credit notes, valid if paid within 90 days." }
+            ]
+          },
+          {
+            id: "special", name: "Special rate journey (to confirm)", color: "#7c3aed", icon: "🎟",
+            outcome: "An approved, single-use voucher",
+            steps: [
+              { id: "sr1", t: "Dealer raises a price request", sub: "pr", q: ["P-11"], d: "Through the dealer portal, for a product and quantity above the top slab." },
+              { id: "sr2", t: "Request routed", sub: "pr", q: ["P-12"], d: "Goes to the Territory Manager and RSM, by value or territory." },
+              { id: "sr3", t: "Approver reviews", sub: "pr", d: "Looks at payment history and commercial feasibility." },
+              { id: "sr4", t: "Approve, reject or revise", sub: "pr", d: "The decision and the rate are recorded." },
+              { id: "sr5", t: "Voucher issued", sub: "pr", q: ["P-10"], d: "Tied to one dealer, one quantity and one SAP code." },
+              { id: "sr6", t: "Voucher used once", sub: "pr", d: "The order checks dealer, quantity and code, then marks the voucher used." }
+            ]
+          }
+        ],
+        engine: {
+          name: "Checks and alerts: run alongside every journey", color: "#b45309",
+          steps: [
+            { id: "pa1", t: "Something is wrong", sub: "sy", d: "A load fails, a price is missing, or an order has an inactive product." },
+            { id: "pa2", t: "Alert to the admin", sub: "sy", d: "The admin is told with the error reason." },
+            { id: "pa3", t: "Source fixed and retried", sub: "sy", d: "The SAP team fixes the data, then the record is retried." },
+            { id: "pa4", t: "Result recorded", sub: "sy", d: "Status, retry count and last retry date are saved in the log." }
+          ]
+        }
+      },
+
+      /* ---------- questions ---------- */
+      questions: [
+        { id: "P-01", sub: "pm", q: "Who owns the product master: SAP only, or can Salesforce users create products?", why: "The SOW says both. This decides permissions and sync direction." },
+        { id: "P-02", sub: "pm", q: "Can we get the current product list with codes, families, categories, subgroups, pack sizes and units?", why: "Needed to design the hierarchy and picklists. No list was uploaded." },
+        { id: "P-03", sub: "pm", q: "Is the SAP material code the unique key on both sides? How are dealer-system names mapped to it?", why: "Prevents duplicates and mismatches." },
+        { id: "P-04", sub: "pm", q: "What is the base unit: packet, kg or litre? What are the pack-to-litre rules?", why: "Discounts are counted on total litres." },
+        { id: "P-05", sub: "pb", q: "Does Salesforce hold prices in price books, or only display SAP prices?", why: "The SOW says price books are 'if required'." },
+        { id: "P-06", sub: "pb", q: "How many price lists exist: domestic, export, by state, by dealer level?", why: "Decides the number of price books." },
+        { id: "P-07", sub: "pb", q: "Do price lists or product access change with the Dealer Operating Funnel level?", why: "Links to the Dealer 360 level rules." },
+        { id: "P-08", sub: "sy", q: "How often do prices change, and does SAP push them yearly, on change, or daily?", why: "Session 2 says yearly. The SOW says scheduled or API." },
+        { id: "P-09", sub: "ds", q: "Please share the lifting slab table and the cash discount table, and say how they combine.", why: "Needed to build the discount rules. No document explains it." },
+        { id: "P-10", sub: "pr", q: "Is the 96-packet special-rate threshold fixed, or set per product?", why: "Decides the approval rule." },
+        { id: "P-11", sub: "pr", q: "Are price requests and vouchers in scope, and in the dealer portal?", why: "Not in the SOW. Affects scope, licences and effort." },
+        { id: "P-12", sub: "pr", q: "Who approves a price request: Territory Manager, RSM or Sales Head, and by what value?", why: "Decides the approval chain." },
+        { id: "P-13", sub: "ds", q: "What are the scheme rules: validity, eligibility and stacking?", why: "Schemes run about three months. Rules are not given." },
+        { id: "P-14", sub: "ex", q: "Do export clients get the same formulation under different brand names? How is it stored in SAP?", why: "Decides the export product model." },
+        { id: "P-15", sub: "pu", q: "Does certification or capability by product family restrict who can order?", why: "The SOW says no blocking unless Kan Biosys approves it." },
+        { id: "P-16", sub: "pm", q: "Which attributes are in 'other required product attributes': registration number, batch, shelf life, hazard class?", why: "Decides the extra product fields." }
+      ]
+    },
+
+    { id: "opp", no: "05", icon: "📈", status: "coming", name: "Opportunity",
       tagline: "Coming next", summary: "" },
-    { id: "exp", no: "05", icon: "🚢", status: "coming", name: "Export",
+    { id: "exp", no: "06", icon: "🚢", status: "coming", name: "Export",
       tagline: "Coming after Opportunity", summary: "" }
   ]
 };
