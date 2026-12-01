@@ -776,7 +776,7 @@ window.KB_DOC = {
               s: "Looks at the dealer's status and credit from SAP. If the dealer is blocked or the limit would be crossed, the screen says why. Only orders that pass go to SAP.",
               r: "This needs a live link. With no network the rep can only draft the order." },
             { n: "8.3 Order Tracking", w: "Following the order after it is sent.",
-              s: "Shows the SAP order number, the status (Draft to Closed), dispatch and delivery on the order and the dealer. Shows the error and a retry if sending fails. Reminds when a dealer with a volume agreement has not ordered." }
+              s: "Shows the SAP order number, the status (Draft to Closed), dispatch and delivery on the order and the dealer. Shows the error and a retry if sending fails. The reminder for a dealer with a volume agreement is built once, in Module 11 (Sales / Volume Agreement)." }
           ],
           outcome: "Orders are booked once, checked, and tracked to delivery.",
           q: ["D-28", "D-29"]
@@ -2033,7 +2033,7 @@ window.KB_DOC = {
         "An Opportunity is one sales deal with one B2B or export customer. It starts when a qualified lead is ready to talk business, and it follows the deal through the NDA, needs discussion, samples and testing, " +
         "quote, approval and purchase order, until the order goes to SAP. Everything is saved on the one record, so a deal does not depend on one person's email or memory. " +
         "Dealers and farmers do not need an Opportunity: dealer onboarding is an approval process and farmers are tracked in Farmer 360. " +
-        "Stage names, approval limits and the NDA, credit and BOM steps have not been agreed, so they are our proposal and marked (to confirm).",
+        "Stage names, approval limits and the NDA and credit steps have not been agreed, so they are our proposal and marked (to confirm).",
 
       ui: {
         typesTab: "Who uses it",
@@ -2087,10 +2087,10 @@ window.KB_DOC = {
       connects: [
         { n: "Lead Management (Module 01)", d: "Qualified B2B and export leads become Opportunities. The conversion point is still open (Q-03, O-02)" },
         { n: "Product Management (Module 04)", d: "Product list, price books and discount rules used on opportunity products and quotes" },
-        { n: "SAP", d: "Customer code, order submit and order status. BOM stays in SAP" },
+        { n: "SAP", d: "Customer code, order submit and order status" },
         { n: "Dealer 360 and Dealer Portal", d: "Dealers do not use Opportunity. Dealer orders use the Order process, not a deal" },
         { n: "Quotation Management (Module 07)", d: "The full quote process, from lines and approvals to PDF, versions and order, is built in Module 07. This module only holds the deal that the quote belongs to" },
-        { n: "Sample and Agreement", d: "Child records of the Opportunity. They are built inside this module's journey" },
+        { n: "Sample Management (Module 08) and Sales / Volume Agreement (Module 11)", d: "A sample is a child record of the Opportunity and is built in Module 08. A volume agreement is built in Module 11 and can be linked back to the deal" },
         { n: "Email and calendar", d: "Outlook or Gmail logging, so emails and meetings reach the deal" },
         { n: "Export module (Module 09)", d: "Country registration, import permits and shipping come later. This module only holds the deal" }
       ],
@@ -2153,7 +2153,7 @@ window.KB_DOC = {
               r: "Which stages can be skipped, and for which type, is open (O-05)." },
             { n: "2.4 Closed Won", w: "The customer has confirmed the order.",
               u: "Sets Closed Won with the PO or email reference.",
-              s: "Needs the amount, the close date and the PO reference. Allows the Create Order step (sub-module 9)." },
+              s: "Needs the amount, the close date and the PO reference. Allows the Create Order step (sub-module 8)." },
             { n: "2.5 Closed Lost", w: "The deal did not go ahead.",
               u: "Picks a lost reason and adds a note.",
               s: "Locks the deal, keeps the history and adds it to the re-engage list.",
@@ -2318,34 +2318,7 @@ window.KB_DOC = {
           q: ["O-10", "O-15"]
         },
         {
-          id: "ag", no: 8, name: "Agreements, Terms and BOM (to confirm)",
-          short: "Volume agreements and formulation details for repeat business.",
-          purpose: "Some B2B customers sign a volume or supply agreement. A custom formulation may also need a bill of materials (BOM). Agreements are a separate area of the agreed scope. The BOM is not in the agreed scope.",
-          points: [
-            "Salesforce should hold the agreement status and key terms, not the full contract text. The signed file is attached.",
-            "The BOM belongs in SAP. Salesforce can show a reference, not own it (O-17).",
-            "Declarative first: a custom Agreement object linked to the Account and Opportunity, with a status path and key dates. The standard Contract object is another option (O-16)."
-          ],
-          parts: [
-            { n: "8.1 Agreement Record", w: "The agreement with the customer.",
-              u: "Records customer, products, volume, rate, start and end dates.",
-              s: "Links it to the Opportunity and the Account, and shows it on both." },
-            { n: "8.2 Agreement Status and File", w: "The signed paper.",
-              u: "Uploads the signed file.",
-              s: "Status Draft, In Review, Signed and Expired. Reminds before it expires." },
-            { n: "8.3 Volume Commitment", w: "Whether the customer buys what it promised.",
-              s: "Compares committed volume with ordered volume and flags a customer who falls behind.",
-              r: "Needs order data from SAP (O-16)." },
-            { n: "8.4 BOM Reference", w: "The formulation behind a custom product.",
-              u: "Enters the BOM or the SAP reference.",
-              s: "Stores only the reference and its approval status.",
-              r: "The BOM is not in the agreed scope, and its owner is open (O-17)." }
-          ],
-          outcome: "Agreements and formulation details are linked to the deal, without Salesforce taking over SAP's job.",
-          q: ["O-16", "O-17"]
-        },
-        {
-          id: "od", no: 9, name: "Order and SAP Handover",
+          id: "od", no: 8, name: "Order and SAP Handover",
           short: "Turn a won deal into an order and send it to SAP.",
           purpose: "When the customer confirms by PO or email, the Opportunity is Closed Won and an Order is created for SAP. The customer needs a SAP code first.",
           points: [
@@ -2354,19 +2327,19 @@ window.KB_DOC = {
             "A new B2B or export customer needs a SAP customer code before the first order can go (O-19)."
           ],
           parts: [
-            { n: "9.1 PO and Confirmation", w: "Proof that the customer wants the goods.",
+            { n: "8.1 PO and Confirmation", w: "Proof that the customer wants the goods.",
               u: "Uploads the PO or email and enters the PO number.",
               s: "Required before Closed Won." },
-            { n: "9.2 Create Order", w: "The order from the won deal.",
+            { n: "8.2 Create Order", w: "The order from the won deal.",
               u: "Clicks Create Order on the Closed Won Opportunity.",
               s: "A Flow creates the Order and its lines from the quote or the Opportunity products, and checks that products are active and credit is cleared." },
-            { n: "9.3 SAP Customer Code", w: "The customer must exist in SAP.",
+            { n: "8.3 SAP Customer Code", w: "The customer must exist in SAP.",
               s: "If the customer has no SAP code, raises a request to Sales Coordination or the SAP team and waits for the code.",
               r: "Who creates the code, and how long it takes, is open (O-19)." },
-            { n: "9.4 Send to SAP and Status", w: "The order reaches SAP.",
+            { n: "8.4 Send to SAP and Status", w: "The order reaches SAP.",
               s: "Sends the order, saves the SAP order number, and shows the status and any error with a retry.",
               r: "Needs a live link, as for dealer orders." },
-            { n: "9.5 Repeat Business", w: "The customer orders again.",
+            { n: "8.5 Repeat Business", w: "The customer orders again.",
               s: "Shows repeat orders on the Account.",
               r: "Whether every repeat order needs a new Opportunity is open (O-18)." }
           ],
@@ -2374,7 +2347,7 @@ window.KB_DOC = {
           q: ["O-05", "O-18", "O-19"]
         },
         {
-          id: "af", no: 10, name: "Activities, Email and Follow-up",
+          id: "af", no: 9, name: "Activities, Email and Follow-up",
           short: "Record every interaction and nudge people when a deal goes quiet.",
           purpose: "B2B deals are long, and they go quiet. Every call, meeting and email is saved on the Opportunity, and reminders push the owner to follow up.",
           points: [
@@ -2383,19 +2356,19 @@ window.KB_DOC = {
             "Cold deals are re-engaged with emails, campaigns and exhibitions, as in Lead Management."
           ],
           parts: [
-            { n: "10.1 Activities", w: "Every call, meeting and visit.",
+            { n: "9.1 Activities", w: "Every call, meeting and visit.",
               u: "Logs the activity, sets the next step and its date.",
               s: "Shows everything on one timeline on the Opportunity and Account." },
-            { n: "10.2 Email Logging", w: "Emails to and from the customer.",
+            { n: "9.2 Email Logging", w: "Emails to and from the customer.",
               u: "Sends and receives mail in Outlook or Gmail.",
               s: "Saves chosen emails on the Opportunity (needs verification of the product and licence).",
               r: "The email tool and the privacy rules are open (O-20)." },
-            { n: "10.3 Next Step and Close Date", w: "What happens next, and by when.",
+            { n: "9.3 Next Step and Close Date", w: "What happens next, and by when.",
               s: "Next Step is required while the deal is open. A close date in the past asks the owner to update it." },
-            { n: "10.4 Inactive Deal Alerts", w: "A deal with no activity.",
+            { n: "9.4 Inactive Deal Alerts", w: "A deal with no activity.",
               s: "After the agreed days, reminds the owner. After more days, tells the manager.",
               r: "The days and the chain are open (O-21)." },
-            { n: "10.5 Re-engage List", w: "Lost or stalled deals worth a second try.",
+            { n: "9.5 Re-engage List", w: "Lost or stalled deals worth a second try.",
               s: "Forms a list with a review date, so the customer is contacted again later.",
               r: "How long to wait is open (O-27)." }
           ],
@@ -2403,7 +2376,7 @@ window.KB_DOC = {
           q: ["O-20", "O-21", "O-27"]
         },
         {
-          id: "fc", no: 11, name: "Pipeline and Forecast",
+          id: "fc", no: 10, name: "Pipeline and Forecast",
           short: "See expected sales by stage, owner, product and month.",
           purpose: "Managers need to know what will close and when. The forecast is built from the open pipeline.",
           points: [
@@ -2412,23 +2385,23 @@ window.KB_DOC = {
             "It is not clear if Expected Revenue means the standard calculated field (amount times probability) or a figure the sales team enters (O-07)."
           ],
           parts: [
-            { n: "11.1 Amount and Expected Revenue", w: "The value of the deal.",
+            { n: "10.1 Amount and Expected Revenue", w: "The value of the deal.",
               s: "Amount is the total of the product lines. Probability comes from the stage. Expected Revenue is amount times probability, unless you want another meaning.",
               r: "Needs your decision (O-07)." },
-            { n: "11.2 Forecast Categories", w: "How each stage counts in the forecast.",
+            { n: "10.2 Forecast Categories", w: "How each stage counts in the forecast.",
               s: "Each stage maps to a category: Pipeline, Best Case, Commit or Closed.",
               r: "The mapping is to be agreed (O-06)." },
-            { n: "11.3 Targets", w: "Forecast against target.",
+            { n: "10.3 Targets", w: "Forecast against target.",
               s: "Compares the forecast with targets per owner and period (to confirm).",
               r: "Targets and the forecast tool need verification (O-23)." },
-            { n: "11.4 Pipeline by Product and Country", w: "Where the pipeline sits.",
+            { n: "10.4 Pipeline by Product and Country", w: "Where the pipeline sits.",
               s: "Splits the pipeline by product, family, country and customer type, using the Opportunity products." }
           ],
           outcome: "Managers see what will close, and when, without Excel.",
           q: ["O-06", "O-07", "O-22", "O-23"]
         },
         {
-          id: "rp", no: 12, name: "Reports and Dashboards",
+          id: "rp", no: 11, name: "Reports and Dashboards",
           short: "Funnel, win rate, cycle time and lost reasons.",
           purpose: "Replace manual Excel with live dashboards. The agreed scope already names dashboards for B2B and for samples, quotes and cases.",
           points: [
@@ -2436,15 +2409,15 @@ window.KB_DOC = {
             "Declarative first: standard reports and dashboards. Tableau only if you have the licence (O-24)."
           ],
           parts: [
-            { n: "12.1 Pipeline Dashboard", w: "Where the deals are.",
+            { n: "11.1 Pipeline Dashboard", w: "Where the deals are.",
               s: "Pipeline by stage, owner, type, product and country. Deals closing this month. Stale deals." },
-            { n: "12.2 Funnel and Conversion", w: "From lead to won deal.",
+            { n: "11.2 Funnel and Conversion", w: "From lead to won deal.",
               s: "Lead to Opportunity to Won, with rates and time at each stage." },
-            { n: "12.3 Win and Loss", w: "Why deals are won or lost.",
+            { n: "11.3 Win and Loss", w: "Why deals are won or lost.",
               s: "Win rate, lost reasons and competitors, by product and country." },
-            { n: "12.4 Sample to Order", w: "Whether samples turn into sales.",
+            { n: "11.4 Sample to Order", w: "Whether samples turn into sales.",
               s: "Samples sent, tested, approved and converted into orders." },
-            { n: "12.5 Quote and Order", w: "The back end of the deal.",
+            { n: "11.5 Quote and Order", w: "The back end of the deal.",
               s: "Quotes sent, accepted and expired. Orders created and sent to SAP. Errors." }
           ],
           outcome: "Managers see the whole sales cycle at a glance.",
@@ -2492,9 +2465,9 @@ window.KB_DOC = {
               { id: "ns5", t: "Sample dispatched and tracked", sub: "sm", d: "Courier, docket and date are saved. The owner is reminded if no feedback arrives." },
               { id: "ns6", t: "Customer tests the sample", sub: "sm", q: ["O-12"], d: "The customer tests the product. Who records the result is still open." },
               { id: "ns7", t: "Test result recorded", sub: "sm", d: "Approved, Rejected or Retest, with remarks and files." },
-              { id: "ns8", t: "Commercial terms and BOM", sub: "ag", q: ["O-17"], d: "After testing approval, commercial terms are agreed and the internal BOM is set up in SAP. Salesforce keeps only the reference." },
+              { id: "ns8", t: "Commercial terms agreed", sub: "qt", d: "After testing approval, commercial terms are agreed with the customer." },
               { id: "ns9", t: "Quote and approval", sub: "qt", q: ["O-15"], d: "The quote is prepared, approved where needed and sent." },
-              { id: "ns10", t: "Agreement or PO, then order", sub: "ag", q: ["O-16"], d: "A volume agreement or a PO confirms the deal. The order follows the same steps as a standard deal." }
+              { id: "ns10", t: "PO or volume agreement, then order", sub: "od", d: "A purchase order, or a volume agreement (Module 11), confirms the deal. The order follows the same steps as a standard deal." }
             ]
           },
           {
@@ -2550,8 +2523,6 @@ window.KB_DOC = {
         { id: "O-13", sub: "qt", q: "Is a formal quote needed for every deal, or only for export and large deals? May a domestic customer order directly by email or PO?", why: "A forced quote step slows simple orders." },
         { id: "O-14", sub: "qt", q: "What should the quote PDF look like: language, currency, terms, validity, and who signs it?", why: "Decides the quote template and how many templates are needed." },
         { id: "O-15", sub: "ap", q: "Who approves a discount, a special payment term or a special delivery term, and up to what value for each approver?", why: "Needed to build the approval chain." },
-        { id: "O-16", sub: "ag", q: "Are volume or supply agreements in scope for this module? What must be recorded, and is e-signature needed?", why: "Agreements are a separate area of the agreed scope. We need to decide whether they hang under the Opportunity." },
-        { id: "O-17", sub: "ag", q: "Who owns the BOM for a custom formulation, and should Salesforce store only a SAP reference?", why: "BOM is not in the agreed scope. Salesforce is the wrong place to own a BOM." },
         { id: "O-18", sub: "od", q: "Does every repeat order from a known B2B customer need a new Opportunity, or only the first deal?", why: "Opportunities for every repeat order clutter the pipeline and add licence use." },
         { id: "O-19", sub: "od", q: "Who creates the SAP customer code for a new B2B or export customer, and how long does it take? Can an order be saved before the code exists?", why: "An order cannot reach SAP without the customer code." },
         { id: "O-20", sub: "af", q: "Do your business development staff use Outlook or Gmail? Should their customer emails be saved on the Opportunity?", why: "Email logging depends on the tool and the licence, and has privacy rules." },
@@ -2901,7 +2872,7 @@ window.KB_DOC = {
           purpose: "When the customer accepts, an authorised user converts the quote to an order. Salesforce then sends the order to SAP and tracks how many quotes become orders.",
           points: [
             "Declarative first: a Flow creates the standard Order and Order Products from the accepted quote (needs verification: Orders must be enabled).",
-            "SAP receives the order through the same integration as dealer orders and Opportunity orders (Dealer 360 sub-module 8, Opportunity sub-module 9). This is a separate build and cost.",
+            "SAP receives the order through the same integration as dealer orders and Opportunity orders (Dealer 360 sub-module 8, Opportunity sub-module 8). This is a separate build and cost.",
             "A customer with no SAP customer code cannot have an order sent to SAP. The code must come first (O-19).",
             "Many domestic orders arrive by email or a PO with no quote. The order process must work without a quote (QT-03)."
           ],
@@ -3924,6 +3895,280 @@ window.KB_DOC = {
         { id: "AI-34", sub: "ct", q: "Who will own the assistant after go-live: who corrects the answers, reads the wrong chats and changes the list of allowed actions?", why: "An assistant with no owner gets worse over time." },
         { id: "AI-35", sub: "ct", q: "Must dealers and farmers agree before chats, voice notes and photos are recorded? Is there a rule on where data may be processed?", why: "Consent and data location need checking (needs verification)." },
         { id: "AI-36", sub: "ct", q: "Which general AI tools do staff already use, and what company data may they paste into them?", why: "Staff said they use such tools to write content and manage reports. A rule protects dealer and price data." }
+      ]
+    },
+
+    /* =================================================================
+       MODULE 11: SALES / VOLUME AGREEMENT
+       "Agreed" = in the agreed scope. "(to confirm)" = our proposal, not yet agreed.
+       "(needs verification)" = a Salesforce feature, limit or price we have not confirmed.
+       Only what the agreed scope names is built here: the agreement record, its stages,
+       planned against actual volume, alerts and reminders, and five reports.
+       Not in this module: BOM, the dealership (onboarding) agreement, consultant agreements,
+       e-signature, creating the order itself, discounts and credit notes.
+       ================================================================= */
+    {
+      id: "agree", no: "11", icon: "📑", status: "active",
+      name: "Sales / Volume Agreement",
+      tagline: "Agree a volume and a price with a customer, then watch every order against the promise",
+      summary:
+        "A sales or volume agreement is a promise between Kan Biosys and a customer: the customer will buy a stated volume of a product, at an agreed price, between two dates. " +
+        "Salesforce keeps the agreement, adds up what the customer actually buys, and compares it with the promise. It warns the team when the customer falls behind or goes quiet, " +
+        "reminds the customer about pending orders, and follows the agreement from negotiation to Active, Expired, Renewed or Closed. " +
+        "Salesforce does not hold the full contract text and does not replace SAP, which stays the owner of orders, invoices and prices. " +
+        "Volume agreements were not described in detail in the discussions, so this module follows the agreed scope and the rest is our proposal. " +
+        "Which customers sign these agreements, the volume unit, the alert level and the reminder days are not agreed, and are marked (to confirm).",
+
+      ui: {
+        typesTab: "Who is involved",
+        typesTag: "Who is involved",
+        typesTitle: "Four groups, <em>one agreement record</em>",
+        typesSub: "Each group touches the same agreement. The customer contact does not log in. They only receive emails.",
+        typeLabels: ["Who", "What they do", "What they own", "Result"],
+        pathsTitle: "Three journeys, <em>side by side</em>",
+        pathsSub: "Every agreement starts the same way, then follows the journey it is on: a customer who buys as promised, a customer who falls behind or goes quiet, or an agreement that ends and is renewed or closed. Steps run top to bottom. Click any step for details.",
+        split: "what the customer does decides the journey"
+      },
+
+      types: [
+        { id: "bd", name: "Sales and business development", color: "#2563eb", icon: "🤝",
+          who: "The people who agree the volume and price with the customer",
+          source: "Create the agreement, move it from Negotiation to Active, renew or close it",
+          owner: "Their own agreements",
+          end: "Every agreement is on record, and nobody has to search for it" },
+        { id: "am", name: "Account manager", color: "#0e7490", icon: "👤",
+          who: "The person who looks after the customer account",
+          source: "Get the alerts, and follow up with the customer about pending orders",
+          owner: "The customer relationship on each agreement",
+          end: "A customer who falls behind or goes quiet is followed up early" },
+        { id: "cp", name: "Customer contact", color: "#b45309", icon: "✉️",
+          who: "The customer's point of contact named on the agreement",
+          source: "Receives the follow-up email about a pending order (content to be finalised)",
+          owner: "Placing the order",
+          end: "The customer is reminded without a phone call" },
+        { id: "mgt", name: "Management", color: "#475569", icon: "📊",
+          who: "Sales Head, regional managers and leadership",
+          source: "Watch agreements by customer and product, volume achieved, agreements about to end and agreements that are behind",
+          owner: "Reports and dashboards by role and reporting line",
+          end: "A clear view of which agreements deliver" }
+      ],
+
+      connects: [
+        { n: "Dealer 360 (Module 02) and business customers", d: "The agreement belongs to a customer Account. Which kinds of customer can have one (dealers, B2B and export customers, or both) is open (AG-01)" },
+        { n: "Opportunity Management (Module 06)", d: "An agreement can come from a won deal and is linked back to it" },
+        { n: "Quotation Management (Module 07)", d: "A quote can be linked to the agreement. The agreed price is a reference for the quote (AG-03)" },
+        { n: "Product Management (Module 04)", d: "Product list, unit of measure and the pack-to-litre rule. Built once, used here (AG-09)" },
+        { n: "Orders and SAP", d: "Orders linked to the agreement give the actual volume. Creating an order from an active agreement is built in the order process, not here. SAP stays the owner of orders, invoices and prices (AG-08)" },
+        { n: "Email", d: "Alerts to staff and reminder emails to the customer contact, using approved templates" },
+        { n: "Reports and dashboards", d: "Five agreement reports. A place on a management dashboard is open (AG-13)" }
+      ],
+
+      /* ---------- sub-modules ---------- */
+      subModules: [
+        {
+          id: "ar", no: 1, name: "Agreement Record",
+          short: "One record per customer agreement: customer, product, volume, price, dates and terms.",
+          purpose: "The agreement record is the starting point. It says who the customer is, which product, how much volume, at what price, for how long and on which terms. Everything else is worked out from it.",
+          points: [
+            "Declarative first: a custom Agreement object linked to the Account, with a page layout. A Record Type is added only if dealers and business customers need different fields (AG-01). Standard objects do not cover volume agreements. The standard Contract object is an alternative, but it has no product lines (needs verification).",
+            "The agreed scope names one product on an agreement. If one agreement covers several products, a child Agreement Line object is needed, one line per product (AG-02).",
+            "The agreed price is kept on the agreement. SAP stays the owner of price, so whether the agreed price must also apply on orders is open (AG-03).",
+            "Salesforce keeps the key terms and remarks, not the full contract text.",
+            "The Salesforce edition is not confirmed. Custom objects and scheduled Flows need an edition that includes them (needs verification)."
+          ],
+          parts: [
+            { n: "1.1 Agreement Details", w: "The promise between Kan Biosys and the customer.",
+              u: "Enters the customer, product, agreed volume and its unit, agreed price, start date, end date, validity, terms and remarks.",
+              s: "Saves the record, works out the agreement period from the dates, and shows the agreement on the customer.",
+              r: "One product or many is open (AG-02). The volume unit is open (AG-09)." },
+            { n: "1.2 Links to Other Records", w: "Where the agreement connects.",
+              u: "Picks the Account, and where they apply, the Opportunity, the products and the quotation.",
+              s: "Shows the agreement on each of those records. Links orders to the agreement so the volume can be counted.",
+              r: "How an order is tied to an agreement, by the user or by the system, is open (AG-04)." },
+            { n: "1.3 People on the Agreement", w: "Who is told when something goes wrong.",
+              u: "Picks the account manager and the customer contact.",
+              s: "Uses them for alerts and follow-up emails.",
+              r: "Who else is told, such as the manager, is open (AG-12)." }
+          ],
+          outcome: "Every agreement is on record with customer, product, volume, price and dates, and is linked to the deal, the quote and the orders.",
+          q: ["AG-01", "AG-02", "AG-03", "AG-04", "AG-05"]
+        },
+        {
+          id: "al", no: 2, name: "Agreement Lifecycle",
+          short: "Negotiation, Active, Expired, Renewed and Closed.",
+          purpose: "An agreement moves through a few stages. The stage tells everyone whether the customer is still being talked to, is bound by the agreement, or is finished.",
+          points: [
+            "Declarative first: a Status pick list shown as a Path, and a record-triggered Flow for the automatic changes.",
+            "The stage names come from the agreed scope. What each one means, and who moves it, is not agreed (AG-06).",
+            "Only an Active agreement is checked for volume and for missing orders. The other stages are not."
+          ],
+          parts: [
+            { n: "2.1 Stages", w: "Where the agreement stands.",
+              u: "Moves it from Negotiation to Active when the customer agrees.",
+              s: "Shows the stage on a Path. Allows only sensible moves, for example Negotiation to Active, but not Closed to Active.",
+              r: "Whether Active needs an approval, and who may move it, is open (AG-06)." },
+            { n: "2.2 Automatic Changes", w: "Stages that change without a click.",
+              s: "Turns the agreement Expired the day after the end date. Saves when each stage changed.",
+              r: "Whether the agreement turns Active by itself on the start date is open (AG-06)." },
+            { n: "2.3 Renewal", w: "The customer agrees to continue.",
+              u: "Renews an agreement that has ended or is about to end.",
+              s: "Marks the old agreement Renewed. Either creates a new agreement with the new dates, linked to the old one, or extends the dates (to confirm). The old history stays.",
+              r: "New record or same record is open (AG-07). A new record keeps the volume totals of each period clean." },
+            { n: "2.4 Closing", w: "The agreement is finished.",
+              u: "Closes the agreement.",
+              s: "Stops the checks and alerts. Keeps the history." }
+          ],
+          outcome: "Everyone can see which agreements are being negotiated, in force, ended or renewed.",
+          q: ["AG-06", "AG-07"]
+        },
+        {
+          id: "vt", no: 3, name: "Volume Tracking",
+          short: "Planned volume against actual volume, over the whole agreement period.",
+          purpose: "The point of the agreement is to know whether the customer buys what it promised. Salesforce adds up the actual volume and compares it with the plan.",
+          points: [
+            "Declarative first: a scheduled Flow adds up the volume of the linked orders (or SAP invoice lines) and saves the total, the percentage achieved and the last order date on the agreement. Flow limits for a very large number of order lines need verification.",
+            "Orders are linked by a lookup, not master-detail, so a standard roll-up summary field cannot be used (needs verification). The alternative is a code-based or app-based roll-up, which adds maintenance.",
+            "Actual volume can come from Salesforce orders (placed) or from SAP invoices (billed). The numbers differ. Invoices need the SAP billing interface (AG-08).",
+            "Volume must be counted in one unit. Pack sizes differ and discounts are counted in total litres, so a pack-to-litre rule is needed first (AG-09, same as P-04 in Product Management)."
+          ],
+          parts: [
+            { n: "3.1 Planned Volume", w: "What the customer promised.",
+              s: "Takes the agreed volume and the dates. Works out the volume that should have been bought by today, at an even pace (to confirm).",
+              r: "Even pace, or a plan by month, is open (AG-10)." },
+            { n: "3.2 Actual Volume", w: "What the customer has bought.",
+              s: "Adds up the volume of the orders linked to the agreement, for the agreed product, between the start and end dates. Saves the total and the date of the last order.",
+              r: "The source and the unit are open (AG-08, AG-09)." },
+            { n: "3.3 Performance Over the Period", w: "How the customer is doing.",
+              s: "Shows the percentage achieved, the volume left and the days left, with a status such as On Track, Behind or Achieved (names to confirm). Updated on a schedule, for example every night (to confirm).",
+              r: "What counts as Behind is the alert level (AG-10)." }
+          ],
+          outcome: "Planned and actual volume sit side by side on every active agreement.",
+          q: ["AG-08", "AG-09"]
+        },
+        {
+          id: "af", no: 4, name: "Alerts and Follow-up",
+          short: "Tell the team when a customer falls behind or goes quiet, and remind the customer.",
+          purpose: "Three situations need action: the volume is below the agreed level, no order has come for too long, and a customer needs a follow-up about a pending order.",
+          points: [
+            "Declarative first: a scheduled Flow with custom notifications and email alerts. No code is needed.",
+            "Only Active agreements are checked.",
+            "Emails to the customer contact need approved content, an organisation-wide sender address and email delivery set-up (needs verification). The agreed scope says the content and process are still to be finalised.",
+            "Daily email limits apply to Flow email alerts (needs verification). They are not a problem at the likely number of agreements, but the number is not known (AG-05).",
+            "The reminder for a dealer with a volume agreement in Dealer 360 uses this same rule, so it is built once."
+          ],
+          parts: [
+            { n: "4.1 Volume Below the Agreed Level", w: "The customer is behind.",
+              s: "When the achieved volume is below the agreed level, sends a notification and an email to the owner and the account manager, and flags the agreement. Sends once for each period, not every day (to confirm).",
+              r: "The level, and the period it is checked over, are open (AG-10)." },
+            { n: "4.2 No Order Received", w: "The customer has gone quiet.",
+              s: "When no order has arrived for the agreed number of days under an Active agreement, reminds the owner and the account manager.",
+              r: "The number of days, and whether it is the same for every agreement, is open (AG-11)." },
+            { n: "4.3 Customer Follow-up for Pending Orders", w: "A nudge to the customer.",
+              u: "Checks the email before it goes, if the business wants a person to check it (to confirm).",
+              s: "Sends a standard email to the customer contact, with the account manager in copy, using an approved template. Saves the email on the agreement.",
+              r: "Automatic or after a check, the wording and the language are open (AG-12)." }
+          ],
+          outcome: "A customer who falls behind or goes quiet is noticed early, and the customer is reminded.",
+          q: ["AG-10", "AG-11", "AG-12"]
+        },
+        {
+          id: "rp", no: 5, name: "Reports and Dashboards",
+          short: "The agreement reports named in the agreed scope.",
+          purpose: "Managers need to see which agreements exist, which are ending and which are behind.",
+          points: [
+            "Declarative first: standard reports and dashboards on the Agreement object. A custom report type is needed (needs verification).",
+            "The agreed scope lists eight management dashboards, and none is an agreement dashboard. 'Agreement performance' is named among management dashboard topics. We suggest an Agreement section inside the Management Sales Overview dashboard (AG-13)."
+          ],
+          parts: [
+            { n: "5.1 Agreements by Customer and by Product", w: "Who has an agreement, and for what.",
+              s: "Lists active agreements by customer and by product, with volume and price." },
+            { n: "5.2 Volume Achievement", w: "Planned against actual.",
+              s: "Shows planned volume, actual volume and percentage achieved, by agreement, customer and product." },
+            { n: "5.3 Expiring Agreements", w: "Agreements about to end.",
+              s: "Lists Active agreements that end within a chosen number of days.",
+              r: "The agreed scope asks for an expiry report, not an expiry reminder. A reminder is not included unless you ask for it (AG-14)." },
+            { n: "5.4 Underperforming Agreements and Missing Orders", w: "Agreements that are behind.",
+              s: "Lists agreements below the agreed level, and customers with no order for the agreed days." }
+          ],
+          outcome: "Management sees every agreement, how it is performing and when it ends.",
+          q: ["AG-13", "AG-14"]
+        }
+      ],
+
+      /* ---------- journey paths ---------- */
+      flow: {
+        start: {
+          name: "Every agreement starts here", color: "#475569",
+          steps: [
+            { id: "ga1", t: "A customer agrees to buy a volume", sub: "ar", q: ["AG-01"], d: "A customer, usually after a deal or a quote, agrees to buy a volume of a product at an agreed price for a period. Which kinds of customer sign these agreements is open." },
+            { id: "ga2", t: "Agreement created", sub: "ar", q: ["AG-02", "AG-03", "AG-04"], d: "Customer, product, agreed volume, agreed price, start and end dates, validity, terms and remarks are entered. The agreement is linked to the Account, and to the Opportunity, products and quotation where they apply." },
+            { id: "ga3", t: "Stage: Negotiation", sub: "al", q: ["AG-06"], d: "The agreement stays in Negotiation while the terms are discussed. Nothing is checked yet." }
+          ]
+        },
+        lanes: [
+          {
+            id: "track", name: "Customer buys as promised", color: "#15803d", icon: "✅",
+            outcome: "A customer who buys as promised, with the volume on record",
+            steps: [
+              { id: "gt1", t: "Agreement turns Active", sub: "al", q: ["AG-06"], d: "The agreement becomes Active when the customer agrees, and on the start date (to confirm). From now on it is checked." },
+              { id: "gt2", t: "Orders come in and are linked", sub: "vt", q: ["AG-04"], d: "Each order for the agreed product is linked to the agreement, picked by the user or matched by the system (to confirm)." },
+              { id: "gt3", t: "Actual volume added up", sub: "vt", q: ["AG-08", "AG-09"], d: "On a schedule, the system adds up the volume of the linked orders and compares it with the planned volume." },
+              { id: "gt4", t: "Performance shown", sub: "vt", q: ["AG-10"], d: "Percentage achieved, volume left and days left show on the agreement. Managers see the same in the reports." },
+              { id: "gt5", t: "End date reached", sub: "al", d: "The agreement becomes Expired the day after the end date. The history stays." }
+            ]
+          },
+          {
+            id: "behind", name: "Customer falls behind or goes quiet", color: "#b45309", icon: "⚠️",
+            outcome: "The team and the customer are told early",
+            steps: [
+              { id: "gb1", t: "Volume below the agreed level", sub: "af", q: ["AG-10"], d: "The achieved volume is below the agreed level. The agreement is flagged as Behind (name to confirm)." },
+              [
+                { id: "gb2", t: "Owner and account manager told", sub: "af", q: ["AG-12"], d: "A notification and an email go to the owner and the account manager." },
+                { id: "gb3", t: "Shown in reports", sub: "rp", d: "The agreement appears in the underperforming agreements report." }
+              ],
+              { id: "gb4", t: "No order for the agreed days", sub: "af", q: ["AG-11"], d: "Under an Active agreement, no order has arrived for the agreed number of days. The owner and the account manager are reminded." },
+              { id: "gb5", t: "Customer follow-up email", sub: "af", q: ["AG-12"], d: "A standard email goes to the customer contact, with the account manager in copy, subject to the final content and process. The email is saved on the agreement." },
+              { id: "gb6", t: "Order arrives, or sales follows up", sub: "vt", d: "A new order clears the reminder. If none arrives, the account manager follows up with the customer." }
+            ]
+          },
+          {
+            id: "end", name: "Agreement ends: renew or close", color: "#7c3aed", icon: "🔁",
+            outcome: "An ended agreement is renewed or closed, and its history is kept",
+            steps: [
+              { id: "ge1", t: "Agreement nearing its end", sub: "rp", q: ["AG-14"], d: "The agreement shows in the expiring agreements report. An email reminder before expiry is not in the agreed scope (to confirm)." },
+              { id: "ge2", t: "Sales talks to the customer", sub: "al", d: "The owner finds out whether the customer wants to continue." },
+              { id: "ge3", t: "Renewed", sub: "al", q: ["AG-07"], d: "The old agreement is marked Renewed. A new agreement with new dates is created and linked to it, or the dates are extended (to confirm)." },
+              { id: "ge4", t: "Or closed", sub: "al", d: "The agreement is closed. The checks and alerts stop and the history stays." }
+            ]
+          }
+        ],
+        engine: {
+          name: "Checks that run on their own: alongside every journey", color: "#b45309",
+          steps: [
+            { id: "gz1", t: "The schedule runs", sub: "vt", d: "A scheduled Flow runs over all Active agreements, for example every night (to confirm)." },
+            { id: "gz2", t: "Volume added up", sub: "vt", q: ["AG-08", "AG-09"], d: "The volume of the linked orders is added up and compared with the plan." },
+            { id: "gz3", t: "Rules checked", sub: "af", q: ["AG-10", "AG-11"], d: "Is the volume below the agreed level? Has no order come for the agreed days?" },
+            { id: "gz4", t: "People told", sub: "af", q: ["AG-12"], d: "Notifications and emails go to the owner, the account manager and, where agreed, the customer contact." }
+          ]
+        }
+      },
+
+      /* ---------- questions ---------- */
+      questions: [
+        { id: "AG-01", sub: "ar", q: "Who signs these agreements: dealers, B2B and export customers, or both? Do dealers need to see their own agreement in the Dealer Portal?", why: "The agreed scope says only 'customer'. The answer decides which accounts can have an agreement, whether one layout or two is needed, and whether the portal is involved." },
+        { id: "AG-02", sub: "ar", q: "Does one agreement cover one product or several? If several, are volume and price set for each product?", why: "The agreed scope lists one product. Several products need a line record for each product, and the volume is checked for each line." },
+        { id: "AG-03", sub: "ar", q: "Is the agreed price only a reference on the agreement, or must it apply on the orders and quotes? Does a different price need an approval?", why: "SAP owns prices. A reference is simple. Forcing the agreed price onto an order means the price must also reach SAP, and may need an approval." },
+        { id: "AG-04", sub: "ar", q: "How is an order tied to an agreement: does the user pick the agreement on the order, or should the system match it by customer, product and dates? Can one order count against two agreements?", why: "Volume cannot be counted without this link. Automatic matching is simple when a customer has one agreement for a product. It breaks when two agreements overlap." },
+        { id: "AG-05", sub: "ar", q: "How many agreements do you expect to be active at one time, and where are agreements kept today? Should the existing ones be loaded?", why: "Sets data volume and any data load. Nothing about today's agreements was described in the discussions." },
+        { id: "AG-06", sub: "al", q: "What does each stage mean: Negotiation, Active, Expired, Renewed and Closed? Who moves an agreement to Active: the owner, or only after an approval? Does it turn Active by itself on the start date?", why: "Needed to build the status path and any approval step." },
+        { id: "AG-07", sub: "al", q: "When an agreement is renewed, do you want a new record linked to the old one, or the same record with new dates?", why: "A new record keeps clean history and clean volume for each period. The same record is simpler but mixes periods." },
+        { id: "AG-08", sub: "vt", q: "What counts as actual volume: orders placed in Salesforce, or goods billed in SAP? If billed, is the SAP invoice-line interface in scope for this?", why: "The two give different numbers. Invoices need the SAP billing interface. Orders do not, but they include orders that are later cancelled." },
+        { id: "AG-09", sub: "vt", q: "In which unit is volume agreed: packets, litres or kg? What is the rule to turn a pack size into that unit?", why: "Discounts are counted in total litres, and export orders use kg. One unit is needed to compare the plan with the orders. Same as P-04 in Product Management." },
+        { id: "AG-10", sub: "vt", q: "What is the 'agreed level' that triggers the low-volume alert? A percentage of the planned volume? Checked every month, every quarter, or over the whole period? Is the planned volume spread evenly, or set by month?", why: "The agreed scope names a level but not its value. It is needed to build the alert and the Behind status." },
+        { id: "AG-11", sub: "af", q: "After how many days without an order should a reminder go out? Is it the same for every agreement, or set on each one? Does it repeat?", why: "Needed to build the missing-order reminder. The agreed scope says only 'the agreed period'." },
+        { id: "AG-12", sub: "af", q: "Who is told for each alert: the owner, the account manager, the manager? Should the email to the customer contact go automatically, or after a person checks it? What should it say, and in which language?", why: "Customer emails need approved content. The agreed scope says content and process are still to be finalised. A wrong automatic email to a customer is hard to take back." },
+        { id: "AG-13", sub: "rp", q: "Do you want a separate agreement dashboard, or an Agreement section inside the Management Sales Overview dashboard? Which of the reports do you need first?", why: "The eight dashboards in the agreed scope have no agreement dashboard. A new one is extra work." },
+        { id: "AG-14", sub: "rp", q: "Do you want a reminder before an agreement expires? If yes, how many days before, and who gets it?", why: "The agreed scope asks for an expiry report, not a reminder. A reminder is small to build, but it is not agreed." }
       ]
     }
   ]
