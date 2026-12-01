@@ -243,7 +243,7 @@ footer{background:var(--p1);color:#cfc3ee;text-align:center;padding:30px 20px;fo
    ===================================================================== */
 window.KB_DOC = {
   company: { name: "Creatique", rest: "Technologies", tagline: "YOU DREAM. WE DELIVER." },
-  project: { client: "Kan Biosys", version: "Draft 0.8", date: "1 Dec 2026" },
+  project: { client: "Kan Biosys", version: "Draft 0.9", date: "1 Dec 2026" },
 
   hero: {
     pill: "Digital Transformation Proposal",
@@ -3415,7 +3415,517 @@ window.KB_DOC = {
       ]
     },
     { id: "exp", no: "09", icon: "🚢", status: "coming", name: "Export",
-      tagline: "Coming after Sample Management", summary: "" }
+      tagline: "Coming after Sample Management", summary: "" },
+
+    /* =================================================================
+       MODULE 10: AGENTFORCE AND AI
+       "Agreed" = in the agreed scope. "(to confirm)" = raised in discussions, not yet agreed.
+       "(needs verification)" = a Salesforce feature, limit or price we have not confirmed.
+       Only the WhatsApp order assistant is in the agreed scope. Everything else is raised in discussions.
+       ================================================================= */
+    {
+      id: "ai", no: "10", icon: "🤖", status: "active",
+      name: "Agentforce and AI",
+      tagline: "A WhatsApp assistant that takes dealer orders and hands over to a person, plus voice, document and insight help",
+      summary:
+        "Kan Biosys asked for AI in two places. The first is an assistant on WhatsApp that talks to dealers. The second is smaller AI help for the field team, the farmer team and managers. " +
+        "The agreed scope covers one thing: a WhatsApp assistant that checks the dealer, takes the product and quantity, suggests products, confirms the order, creates it in Salesforce, sends it to SAP, " +
+        "replies with the status, hands over to a person when it cannot help, and keeps the chat on the dealer record. " +
+        "Everything else in this module was raised in discussions and is marked (to confirm). We suggest building the agreed order assistant first, proving it with a small group of dealers, and then choosing what to add. " +
+        "The assistant must work only from Kan Biosys data and approved content, must never invent a price, a discount or an order, and must hand over to a person when it is not sure.",
+
+      ui: {
+        typesTab: "Who uses it",
+        typesTag: "Who uses it",
+        typesTitle: "Six groups, <em>one assistant</em>",
+        typesSub: "Each group meets the assistant in a different way. Groups marked (to confirm) were raised in discussions and are not yet agreed.",
+        typeLabels: ["Who", "What they do", "What they see", "Result"],
+        pathsTitle: "Six journeys, <em>side by side</em>",
+        pathsSub: "Every message starts the same way: the assistant finds out who is writing, in which language, and what they need. Then it follows the journey it needs. Steps run top to bottom. Click any step for details.",
+        split: "what the person needs decides the journey"
+      },
+
+      types: [
+        { id: "dlr", name: "Dealer", color: "#0e7490", icon: "🤝",
+          who: "The owner or staff of an active dealer who messages the company on WhatsApp",
+          source: "Place an order, ask where an order is, ask about the account, report a damaged product (the last two are to confirm)",
+          owner: "Only the records of their own dealer",
+          end: "Fewer calls to the sales team and the back office" },
+        { id: "frm", name: "Farmer (to confirm)", color: "#15803d", icon: "🌾",
+          who: "A farmer who writes to the company, chats on the website or scans the code on a box",
+          source: "Ask about a product or a disease, find a nearby dealer, send proof of purchase",
+          owner: "Approved product and crop information only",
+          end: "A farmer gets a fast answer and becomes a record" },
+        { id: "fld", name: "Field rep and demand generation (to confirm)", color: "#2563eb", icon: "📱",
+          who: "MDO, TM, DM, the demand generation team and agronomists",
+          source: "Send voice notes, photos and farmer details, and read a short summary before a visit",
+          owner: "Their own dealers, farmers and visits",
+          end: "Less typing in the field, and complete records" },
+        { id: "bo", name: "Back office and Sales Coordination", color: "#7c3aed", icon: "🛠",
+          who: "Sales Coordination, the sales accounts team and service staff",
+          source: "Take over chats the assistant cannot handle, check flagged orders and documents, answer cases",
+          owner: "The full chat, the draft order and the reason for the handover",
+          end: "People spend time only on the exceptions" },
+        { id: "mgt", name: "Managers and leadership", color: "#475569", icon: "📊",
+          who: "Sales Head, regional managers and leadership",
+          source: "Watch how many chats the assistant handled, how many it handed over, and what dealers ask (the last part is to confirm)",
+          owner: "Dashboards by role and reporting line",
+          end: "A clear view of what the assistant does and where it fails" },
+        { id: "adm", name: "Salesforce admin and assistant owner", color: "#b45309", icon: "⚙️",
+          who: "The nominated admin and a business owner for the assistant",
+          source: "Decide what the assistant may do, keep the answers up to date, and review wrong chats",
+          owner: "The list of allowed actions and the approved content",
+          end: "An assistant that stays correct after go-live" }
+      ],
+
+      connects: [
+        { n: "Dealer Portal (Module 05)", d: "A WhatsApp order and a portal order must create the same order and follow the same checks (DP-17). Build the actions once and use them in both" },
+        { n: "Dealer 360 (Module 02)", d: "Sub-module 12 gave the short version (D-35). Chats, orders and cases are saved on the dealer record. Market news by voice note is asked there too (D-31)" },
+        { n: "Farmer 360 (Module 03)", d: "The farmer record, languages (F-13), the QR code and chatbot idea, and the farmer-to-dealer link live there" },
+        { n: "Lead Management (Module 01)", d: "Leads that come in by WhatsApp are asked there (Q-07). Licences are asked there too (Q-16)" },
+        { n: "Product Management (Module 04)", d: "Product list, pack sizes, price, lifting discount and certification. Recommendations use this data" },
+        { n: "Opportunity (Module 06) and Quotation (Module 07)", d: "Requirement files from B2B customers and email enquiries would feed a deal (to confirm)" },
+        { n: "SAP", d: "Dealer status, credit check, order submit, order status, dispatch, ledger and invoices" },
+        { n: "Marketing Cloud and WhatsApp provider", d: "Campaign messages, templates and the WhatsApp number. One provider should serve every module" },
+        { n: "Call centre", d: "First contact for farmers, and the person who takes over a farmer chat" },
+        { n: "Order Management and Case Management", d: "Later modules. The assistant creates orders and cases that they will manage" },
+        { n: "Tableau", d: "Forecast and chat dashboards, if the licence is in place" }
+      ],
+
+      /* ---------- sub-modules ---------- */
+      subModules: [
+        {
+          id: "wa", no: 1, name: "Assistant Access and Conversation",
+          short: "Who is writing, in which language, and what happens when the assistant cannot help.",
+          purpose: "Before the assistant can do anything useful it must know who it is talking to, speak the person's language, stay inside its limits, and pass the chat to a person when needed. Everything else in this module depends on this.",
+          points: [
+            "Agreed scope: validate the dealer's identity through WhatsApp, escalate unsupported requests to a human agent, and keep the WhatsApp conversation in Salesforce.",
+            "Declarative first: a Salesforce messaging channel for WhatsApp, a Salesforce agent with a short list of allowed actions, Flows behind each action, and routing to a queue for handover. No Apex is planned for the agreed scope (needs verification).",
+            "Agentforce has its own licence and usage cost, and may need extra set-up to read Kan Biosys data (needs verification). Kan Biosys said WhatsApp with Agentforce is new for them and that function and licence must be tested before build.",
+            "A business WhatsApp account, not a private one, was said to be in place (to confirm)."
+          ],
+          parts: [
+            { n: "1.1 WhatsApp Channel", w: "The business number dealers write to.",
+              u: "Sends a message to the company's business number.",
+              s: "Receives it in Salesforce, starts or continues the conversation, and replies. One number can serve dealers and, if agreed, farmers.",
+              r: "The provider and the number are open (AI-01). Salesforce, Marketing Cloud and Agentforce each have their own WhatsApp options, so one choice must serve all of them (needs verification, same as Q-07 and D-35)." },
+            { n: "1.2 Dealer Identity Check", w: "Making sure the writer is a real dealer user.",
+              u: "Writes in. If the number is not known, is asked to confirm a detail such as the SAP dealer code and a one-time code (to confirm).",
+              s: "Matches the WhatsApp number with a contact on a Dealer Account, reads the dealer status (Active, Inactive or Blocked) and shows only that dealer's data. An unknown number gets no dealer information and goes to a person or to lead capture.",
+              r: "One phone may be used by several people at a dealer, and staff change. The rule for a new number, and what a Blocked dealer may do, are open (AI-02, same as DP-08)." },
+            { n: "1.3 Language and Menu", w: "How the assistant speaks.",
+              u: "Picks a language first and then a topic, or writes freely in their own language.",
+              s: "Replies in the same language. Offers a short menu (order, status, account, complaint, talk to a person) and also understands free text without a menu (to confirm).",
+              r: "Languages, and the choice between menu and free chat, are open (AI-03). Content today is mainly Hindi and Marathi, with some Gujarati. Quality in each language must be tested (needs verification)." },
+            { n: "1.4 Handover to a Person", w: "Passing the chat to a human when the assistant cannot or should not answer.",
+              u: "Asks for a person, or asks for something the assistant cannot do.",
+              s: "Stops answering, tells the dealer that a person will reply, and sends the whole chat to the right queue with the reason. The person replies in the same chat.",
+              r: "Who answers, in which hours and how fast are open (AI-04). A chat with no reply in the agreed time needs a reminder and an escalation." },
+            { n: "1.5 Conversation History", w: "A record of every chat.",
+              s: "Saves each conversation on the dealer record with the time, the messages, what the assistant did and who took over, so the team can read it before a visit.",
+              r: "How long chats are kept, and who may read them, are open (AI-05). Voice notes and photos add storage (needs verification)." },
+            { n: "1.6 Limits and Safe Answers", w: "What the assistant is not allowed to do.",
+              s: "Works only from allowed actions and approved content. Does not invent a price, a discount, a stock figure or an order. Never shows one dealer's data to another. Says it does not know, and hands over, when it does not know.",
+              r: "Lifting and cash discounts are not shown publicly, so the assistant needs a clear list of what a dealer may see (AI-06)." }
+          ],
+          outcome: "Every chat starts with a known dealer, in the right language, with a person ready when the assistant cannot help.",
+          q: ["AI-01", "AI-02", "AI-03", "AI-04", "AI-05", "AI-06"]
+        },
+        {
+          id: "od", no: 2, name: "Order Taking by WhatsApp",
+          short: "The agreed scope: product, quantity, check, confirm, create the order, send to SAP, reply.",
+          purpose: "A dealer places an order by chatting. The assistant collects the product and quantity, checks them, shows a summary, creates the order only after the dealer says yes, sends it to SAP, and reports the status back on WhatsApp.",
+          points: [
+            "This is the agreed Agentforce scope: capture product and quantity, recommend products, confirm order details before submission, create confirmed orders in Salesforce, integrate with SAP, and send confirmation and status on WhatsApp.",
+            "A WhatsApp order must create the same Order as the Dealer Portal and follow the same checks: dealer status, credit, minimum quantity and price. Two channels must not give two sets of rules (DP-17).",
+            "Declarative first: the agent calls Flows that find products, check the dealer, build a draft order and create the Order. The same Flows can serve the portal. Apex only if a Flow cannot do the price or credit logic (to decide).",
+            "The credit and dealer status check needs a live link to SAP. If SAP is down the assistant cannot submit, must say so, and hands over. The portal has the same risk.",
+            "Order volume is about 400 to 500 a month today (to confirm), so the test is accuracy, not scale. The goal of 3,000 to 10,000 dealers would raise it."
+          ],
+          parts: [
+            { n: "2.1 Product and Quantity", w: "What the dealer wants to buy.",
+              u: "Writes or says the product and the quantity, for example packets or litres. May send several products in one message.",
+              s: "Matches the words to the product master, asks which pack size when there is more than one, and builds the draft lines. Applies the minimum order quantity (12 packets, to confirm).",
+              r: "Dealers name products in different ways and pack sizes differ. The accepted units, short names and the minimum rule are open (AI-07, same unit rule as P-04)." },
+            { n: "2.2 Product Recommendations", w: "Suggesting products the dealer may want.",
+              u: "Sees one or two suggestions in the chat and accepts or ignores them.",
+              s: "Suggests products from data the company already holds: the dealer's focus crops (three to five per dealer), past orders, the season, stock at the dealer, and training or certification. Never blocks an order.",
+              r: "The agreed scope says only based on available data. We propose simple rules first, and a prediction tool later if the data is good enough (needs verification, AI-08)." },
+            { n: "2.3 Checks Before the Order", w: "Rules that must pass.",
+              s: "Checks that the dealer is not Blocked, that credit is available (from SAP), that the products are active and that the minimum quantity is met. A failed check stops the order, and the assistant tells the dealer why in plain words, or hands over.",
+              r: "Whether the dealer may be told the credit figure is open (AI-09, same as DP-14)." },
+            { n: "2.4 Confirm Before Submit", w: "The dealer checks the summary.",
+              u: "Reads a summary of products, quantity, price, total and delivery. Replies Yes, changes a line, or cancels.",
+              s: "Creates nothing until the dealer says yes. A changed line starts the summary again. An unclear answer is asked again, not guessed.",
+              r: "Which price and discount lines the dealer sees in chat are open (AI-06)." },
+            { n: "2.5 Order Created and Sent to SAP", w: "The order becomes real.",
+              s: "Creates the Order and its lines on the Dealer Account, marked as coming from WhatsApp, with the chat linked. Sends it to SAP and keeps the SAP order number when it returns. A failed send shows the reason to the team, and the dealer is told the order is in progress.",
+              r: "Order Management is a later module. Retry and error rules follow the SAP integration rules in the agreed scope." },
+            { n: "2.6 Confirmation and Status", w: "Messages back to the dealer.",
+              u: "Receives an order confirmation, then status updates, and can ask where an order is.",
+              s: "Sends the confirmation with the order and SAP numbers, then updates for confirmed, dispatched and delivered. Answers a status question from SAP data. A payment confirmation by WhatsApp or email was also raised (to confirm).",
+              r: "A company can start a WhatsApp message outside an open chat only with a pre-approved template (needs verification). Which updates, how often and when are open (AI-10)." },
+            { n: "2.7 Order from a Photo (to confirm)", w: "An order written on paper.",
+              u: "Sends a photo of a handwritten or printed order.",
+              s: "Reads the lines, matches them to products and shows the dealer a summary to confirm, like any other order. Lines it cannot read or match go to a person.",
+              r: "Raised in discussions: turning a handwritten picture into an order on WhatsApp. Reading handwriting is error-prone, so the dealer or a person must always check (AI-11)." }
+          ],
+          outcome: "A dealer orders by chat, and the order reaches SAP only after the dealer confirms it.",
+          q: ["AI-07", "AI-08", "AI-09", "AI-10", "AI-11"]
+        },
+        {
+          id: "sp", no: 3, name: "Dealer Questions and Support (to confirm)",
+          short: "Answers to common dealer questions, so the back office is not the first stop.",
+          purpose: "Dealers ask for information, marketing material and help. Today a sales employee or the back office finds the answer by phone or WhatsApp. The assistant could be the first line and pass on only what it cannot answer.",
+          points: [
+            "Raised in discussions, not in the agreed scope. We suggest it as a second phase after order taking works.",
+            "Today sales employees do back-office work such as pulling data from the head office. The goal raised was faster answers and a shorter response time.",
+            "Every answer must come from Salesforce or SAP data, or from approved content. An AI that makes up facts is not acceptable for money or product advice.",
+            "Declarative first: read-only actions on dealer data, Knowledge articles for approved answers (needs verification of licence), and Case creation by Flow."
+          ],
+          parts: [
+            { n: "3.1 Account Questions", w: "Money questions.",
+              u: "Asks about outstanding, ageing, credit notes, debit notes, recovery status or a ledger line.",
+              s: "Answers from the SAP data already shown in Dealer 360, with the time of the last update. Offers an invoice or credit note copy as a PDF from SAP, instead of working out figures in Salesforce.",
+              r: "Dealers asked for these, but they are not in the agreed portal list. Whether a dealer may see them in chat is open (AI-12, same as DP-14 and DP-15). A wrong figure in chat causes disputes, so freshness must show." },
+            { n: "3.2 Product Information and Materials", w: "Product, scheme and collateral questions.",
+              u: "Asks about a product, the disease it treats, or a scheme, or asks for brochures and marketing material.",
+              s: "Gives approved product information and sends approved files. Records what was asked, so Marketing can see which materials dealers lack.",
+              r: "Who writes and approves the content, and in which languages, are open (AI-13). Discounts that are not public must not appear to the wrong person." },
+            { n: "3.3 Complaints and Damaged Goods", w: "A problem with a product or a delivery.",
+              u: "Describes the problem and sends a photo, the batch number and the quantity.",
+              s: "Creates a Case on the dealer record with the photo and details, gives the dealer the case number, and routes it to the service team. The dealer can ask for the status later.",
+              r: "Case types, owners and response times are open (AI-14, same as DP-12). Returns follow the return rules, and the return rate feeds the dealer levels. Case Management is a later module." },
+            { n: "3.4 Scheme and Reminder Replies (to confirm)", w: "Yes and No answers to company messages.",
+              u: "Replies Yes or No to a scheme message or a reminder.",
+              s: "Saves the reply against the dealer, so participation is counted without phone calls.",
+              r: "Raised for schemes: today participation and questions are not structured. The campaign messages themselves belong to the Marketing Cloud and WhatsApp work (AI-15)." },
+            { n: "3.5 What Dealers Ask (to confirm)", w: "A count of questions over time.",
+              s: "Counts questions by topic, for example product enquiries over the last three months, so Marketing and Sales see what dealers want and which material is missing.",
+              r: "Needs chats saved in a way that can be counted (AI-05)." }
+          ],
+          outcome: "Common dealer questions are answered at once from approved data, and anything else reaches a person with the full chat.",
+          q: ["AI-12", "AI-13", "AI-14", "AI-15"]
+        },
+        {
+          id: "fa", no: 4, name: "Farmer Assistant (to confirm)",
+          short: "A first answer for farmers, then a farmer record and a nearby dealer.",
+          purpose: "Farmers contact the company by WhatsApp, website chat, call, ads or the QR code on a product box. An assistant could answer first, collect the farmer's details, and pass the farmer to the call centre and to nearby dealers.",
+          points: [
+            "Raised in discussions only. The agreed Agentforce scope is for dealers.",
+            "A farmer is linked to three or four dealers within about 15 to 20 km (to confirm). The Lead and Farmer 360 modules already hold the lead and the record. This sub-module only adds the chat.",
+            "Advice on crop diseases carries a risk. The assistant should give approved information. It should not give a diagnosis or a dose unless the agronomy team has signed it off.",
+            "A farmer chat is a different use from a staff chat (sub-module 5), and may be priced differently (needs verification)."
+          ],
+          parts: [
+            { n: "4.1 Farmer Questions", w: "Product and disease information.",
+              u: "Asks about a product, a disease or a spraying schedule.",
+              s: "Gives approved answers in the farmer's language, asks the crop and the place, and shows the nearest dealers. Hands complex cases to the call centre or an agronomist.",
+              r: "Who approves the content, and the languages, are open (AI-16, same as F-13)." },
+            { n: "4.2 Farmer Details and Lead", w: "Capturing the farmer from the chat.",
+              u: "Shares name, mobile, crop, acreage and location, by text or by voice.",
+              s: "Creates or updates the farmer lead, checks for duplicates, tags nearby dealers, routes it to the call centre, and saves the chat on the farmer record.",
+              r: "The duplicate and dealer rules belong to the Lead and Farmer modules (Q-07)." },
+            { n: "4.3 QR Code and Proof of Purchase (to confirm)", w: "Rewards and proof.",
+              u: "Scans the code on the box, or sends a photo of the receipt.",
+              s: "Tells the company the box was opened, records the proof of purchase on the farmer, and passes it to the cashback rule.",
+              r: "The cashback design is still open in Farmer 360. This only gives the chat entry (AI-17)." },
+            { n: "4.4 Disease and Weather Alerts (to confirm)", w: "Early warnings.",
+              u: "Receives a message when conditions, such as humidity, may cause a disease.",
+              s: "Sends an alert to the farmers of an area and crop when an agreed condition is met, with approved advice.",
+              r: "Raised: automatic alerts based on environmental triggers. Needs a weather or field data source and a rule for each crop, owned by the agronomy team. The messages can go through Marketing Cloud (AI-18)." }
+          ],
+          outcome: "A farmer gets a fast, approved answer, and every contact becomes a record linked to a dealer.",
+          q: ["AI-16", "AI-17", "AI-18"]
+        },
+        {
+          id: "fv", no: 5, name: "Voice and Visit Help for the Field Team (to confirm)",
+          short: "Voice to text, short visit summaries and visit planning help, with the rep always checking.",
+          purpose: "Field staff work by voice and WhatsApp, in regional languages, with little time to type. Voice to text and short summaries could make records complete without more typing.",
+          points: [
+            "Raised in discussions. Market news is meant to be recorded by voice note in the dealer visit. This sub-module adds the turn-into-text and the summary.",
+            "Kan Biosys raised the worry that AI summaries may be inaccurate or incomplete. So the person must read and fix a summary before it is saved.",
+            "Speech to text in Hindi, Marathi, Gujarati and other languages must be tested with real voices, not assumed (needs verification).",
+            "Declarative first: save the audio on the visit and call a speech service or a Salesforce AI feature from a Flow. A custom screen may be needed for recording on a phone (needs verification)."
+          ],
+          parts: [
+            { n: "5.1 Voice Note to Text", w: "Turning what was said into text.",
+              u: "Records a voice note after a visit (market news, farmer details, dealer feedback) in their own language.",
+              s: "Saves the audio on the visit, converts it to text, and shows the text so the rep can check and fix it before saving.",
+              r: "Languages, who listens, and whether text is needed are open (AI-19, same as D-31 and F-13). Audio storage grows quickly (needs verification)." },
+            { n: "5.2 Key Facts from the Note", w: "Finding the useful parts.",
+              s: "Pulls the competitor name, product, price, demand signals, threats and dealer feedback into fields, and tags the visit purpose as sales, recovery or market intelligence.",
+              r: "Raised: transcription should extract key information, and the visit should log whether it was sales, recovery or market intelligence. A wrong tag spoils reports, so the rep confirms it (AI-20)." },
+            { n: "5.3 Visit Summary and Action Items", w: "A short summary after each visit.",
+              u: "Reads a short summary and the next actions, and edits them.",
+              s: "Writes a summary from the visit record (outcome, orders, stock, recovery, notes) and lists next actions with an owner and a date. The mandatory visit fields stay the rule.",
+              r: "The summary format needs agreement (AI-20)." },
+            { n: "5.4 Brief Before a Visit", w: "What to know before walking in.",
+              u: "Opens a one-page brief.",
+              s: "Pulls the last visits, open actions, orders, outstanding, stock and market news from the dealer record, so the rep can prepare in a minute.",
+              r: "Raised: AI can store and summarise past visits and action items to prepare discussions. Dealer 360 already shows these facts, so this only shortens the reading (AI-21)." },
+            { n: "5.5 Visit Planning Help (to confirm)", w: "Which dealer to see next.",
+              u: "Sees a suggested visit list with the reason for each dealer.",
+              s: "Suggests visit timing from buying history, season, stock and overdue amounts, so productive visits replace fixed-frequency visits. Can send reminders by WhatsApp.",
+              r: "Raised: dynamic scheduling, service levels by buying history, and auto-scheduling by WhatsApp. We recommend simple rules first (days since last order, dealer level, overdue) before any prediction. Fixed monthly visit counts also exist, and the two ideas may conflict (AI-22)." },
+            { n: "5.6 Chat Assistant for the Demand Generation Team (to confirm)", w: "Replacing group chats.",
+              u: "Sends farmer names, numbers, crops and voice notes in a chat.",
+              s: "Turns the chat into records: farmer, activity and notes. Saves them without each person needing a full Salesforce login.",
+              r: "Raised: replace group chats with a company chatbot, and a chatbot may replace extra licences. Staff who only send data could use the chat. Anyone who must see or edit records cannot. The cost of each option needs verification (AI-23). The demand generation team is a separate team that works about six months of the year." }
+          ],
+          outcome: "Visit records are complete from a voice note, and the rep checks them before they are saved.",
+          q: ["AI-19", "AI-20", "AI-21", "AI-22", "AI-23"]
+        },
+        {
+          id: "dr", no: 6, name: "Document and Image Reading (to confirm)",
+          short: "Read paper orders, stock statements and files, and flag what does not match.",
+          purpose: "Many documents still arrive as photos, PDFs or Excel files on WhatsApp: paper order copies, dealer stock statements, papers that support an order, and requirement files from business customers. Reading them automatically could cut manual typing.",
+          points: [
+            "Raised in discussions, not in the agreed scope.",
+            "The rule Kan Biosys raised: the AI flags exceptions where quantities or data do not match, and the sales accounts team reviews the flagged records. We keep that rule.",
+            "Printed text is far more reliable than handwriting. Start with printed and standard formats.",
+            "Salesforce has document-reading features, and outside reading services exist. Which one fits, and which costs less, needs verification."
+          ],
+          parts: [
+            { n: "6.1 Paper Order Check", w: "Match a dealer's paper order to the punched order.",
+              u: "Uploads or forwards a photo of the paper order.",
+              s: "Reads product and quantity, compares them with what was punched, and flags a mismatch for review.",
+              r: "Today sales orders need supporting documents and the check is by hand. A standard format for quantity and product details was asked for (AI-24)." },
+            { n: "6.2 Order Approval Papers", w: "Letterhead, credit and overdue checks.",
+              s: "Checks that the supporting paper is there and readable, shows the credit limit and overdue next to it, and flags exceptions for the sales accounts team.",
+              r: "Raised: approval depends on the dealer letterhead, credit limit and overdue balance. It is done by hand today and could use image recognition (AI-24)." },
+            { n: "6.3 Stock Statements", w: "A dealer's stock summary sent as a scan, Excel or PDF.",
+              u: "Sends the stock summary, which is needed about every two weeks.",
+              s: "Reads product, quantity and balance, matches them to Kan Biosys products, and saves the stock record. Names that do not match go to a person.",
+              r: "Product names differ from dealer to dealer, which already causes mismatches. Stock punching belongs to Dealer 360. This only reads the file (AI-25)." },
+            { n: "6.4 Requirement Files from Business Customers (to confirm)", w: "Tender or RFP files.",
+              u: "Uploads an Excel or PDF requirement.",
+              s: "Reads the lines and drafts the products and quantities for an Opportunity, for a person to check.",
+              r: "Raised: uploading Excel or PDF for an RFP opportunity to save time. It belongs with the Opportunity and Quotation modules (AI-26)." },
+            { n: "6.5 Email to Lead (to confirm)", w: "Turning an enquiry email into a lead.",
+              s: "Reads an enquiry email, suggests the lead type, and creates a draft lead for a person to accept.",
+              r: "The agreed assumptions say automatic email-based creation or classification of leads will be evaluated. Fit depends on standard features and the email connector (AI-27)." }
+          ],
+          outcome: "Less typing from paper and files, and a person checks anything doubtful.",
+          q: ["AI-24", "AI-25", "AI-26", "AI-27"]
+        },
+        {
+          id: "in", no: 7, name: "Insights and Predictions (to confirm)",
+          short: "Forecasts and early warnings, only where a plain report cannot answer.",
+          purpose: "Managers want forecasts, early warnings and a view of the market. Some of this is in the agreed scope as normal reports. AI or prediction tools are needed only where simple reports cannot answer.",
+          points: [
+            "The agreed scope includes demand forecasting from historical sales, product, geography and seasonal data, subject to data availability. It does not name the tool.",
+            "Prediction needs clean history. A new Salesforce has none, so early forecasts must come from SAP history (needs verification, AI-28).",
+            "A prediction on thin or dirty data is worse than a plain report. We suggest reports first, then prediction once the data is clean.",
+            "Salesforce has its own prediction tools and Tableau is in the agreed scope. The right tool, licence and fit need verification."
+          ],
+          parts: [
+            { n: "7.1 Demand Forecast", w: "Expected demand by product and region.",
+              s: "Builds a forecast from past sales, product, geography and season, and shows it on dashboards.",
+              r: "Agreed in principle. The method, the level (product, dealer or territory) and the period are open (AI-28)." },
+            { n: "7.2 Dealer Payment Warnings (to confirm)", w: "Early alerts for risky dealers.",
+              s: "Flags unusual credit limits, discounts and payment patterns, for example a dealer paying late again and again within the 90-day cycle, so a manager can act before a block.",
+              r: "Raised: detecting anomalies in credit limits and discounts and flagging suspicious dealers by payment history. A fixed rule such as overdue days covers most cases. AI is needed only for unusual patterns (AI-29)." },
+            { n: "7.3 Market News Trends (to confirm)", w: "Patterns from market news.",
+              s: "Groups the market news from voice notes by theme, product, crop and area, to show competitor activity and demand signals.",
+              r: "Raised: analysing market intelligence trends by clustering. Needs enough notes with good tags (AI-30)." },
+            { n: "7.4 Satellite and Plot Insights (to confirm)", w: "Crop and soil data from outside.",
+              s: "Shows soil moisture, crop stress and heat maps from the satellite monitoring platform next to the demo plot and the visit, through a link or an agreed data feed.",
+              r: "The satellite platform is run by an outside agency and its processing is not Salesforce AI. What Salesforce receives depends on the platform's API (AI-31)." }
+          ],
+          outcome: "Managers get a forecast and early warnings they can trust, built on clean data.",
+          q: ["AI-28", "AI-29", "AI-30", "AI-31"]
+        },
+        {
+          id: "ct", no: 8, name: "Set-up, Licences and Control",
+          short: "Cost, pilot, rules, privacy and an owner, decided before and after go-live.",
+          purpose: "An assistant that talks to customers needs rules, a budget, testing and an owner. This sub-module covers what must be decided before go-live and kept up afterwards.",
+          points: [
+            "Licence and usage cost is the biggest open point. The agent, the WhatsApp channel and any data or knowledge feature are priced apart from normal users (needs verification).",
+            "Kan Biosys said function and licence testing is needed first. Salesforce licences were said not to be bought yet.",
+            "Third-party and paid application costs are borne by Kan Biosys under the agreed assumptions.",
+            "Declarative first: no code is planned here. This is mostly decisions, testing and ownership."
+          ],
+          parts: [
+            { n: "8.1 Licences and Cost", w: "What must be bought.",
+              s: "Lists what is needed: the agent, the WhatsApp channel, the data or knowledge feature and extra messages. Compares a WhatsApp chatbot with a Salesforce chatbot on cost and effort.",
+              r: "Prices need verification (AI-32)." },
+            { n: "8.2 Pilot and Testing", w: "Prove it before everyone uses it.",
+              s: "Starts with a small group of dealers and a short list of actions. Tests every language and every order case. Measures correct orders, handovers and time saved before it opens to all dealers.",
+              r: "The pilot size and the measure of success are open (AI-33)." },
+            { n: "8.3 Rules, Review and Monitoring", w: "Keeping it correct.",
+              s: "Keeps the list of what the assistant may do, lets the admin read every chat and action, tracks the handover rate and wrong answers, and lets the team correct the content.",
+              r: "Who owns it after go-live is open (AI-34). A monthly review is our proposal." },
+            { n: "8.4 Data Privacy and Safety", w: "What the assistant may read and keep.",
+              s: "Limits the customer data the assistant can read, keeps identity and bank papers out of chats, and keeps one dealer's data from another.",
+              r: "Where data is processed and stored, and consent for chats, voice notes and photos, need checking (needs verification, AI-35)." },
+            { n: "8.5 Use of Outside AI Tools", w: "A rule for staff.",
+              s: "A short rule for staff who already use general AI tools: which company data may and may not be pasted in.",
+              r: "Staff said they already use such tools to write content and manage reports. A written rule protects dealer and price data (AI-36)." },
+            { n: "8.6 When the Assistant or SAP Is Down", w: "A fallback.",
+              s: "Tells the dealer the assistant is not available, shows another way (the portal or a phone number), and queues the chat for a person.",
+              r: "Same risk as the Dealer Portal. The handover rules are open (AI-04)." }
+          ],
+          outcome: "A known cost, a tested pilot, a named owner and clear rules before the assistant is opened to all.",
+          q: ["AI-32", "AI-33", "AI-34", "AI-35", "AI-36"]
+        }
+      ],
+
+      /* ---------- journey paths ---------- */
+      flow: {
+        start: {
+          name: "Every message starts here", color: "#475569",
+          steps: [
+            { id: "as1", t: "A message arrives", sub: "wa", q: ["AI-01"], d: "A text, a voice note or a photo reaches the company WhatsApp number. It can come from a dealer, a farmer or an employee." },
+            { id: "as2", t: "Who is writing?", sub: "wa", q: ["AI-02"], d: "The number is matched with a dealer contact, a farmer or an employee. An unknown number gets no private data and goes to a person or to lead capture." },
+            { id: "as3", t: "Language set", sub: "wa", q: ["AI-03"], d: "The person picks a language, or the assistant detects it. Every reply stays in that language." },
+            { id: "as4", t: "What do they need?", sub: "wa", q: ["AI-03"], d: "The assistant works out the need: an order, a question, a complaint, a farmer enquiry, a voice note or a document. If it is not sure, it asks once and then hands over." }
+          ]
+        },
+        lanes: [
+          {
+            id: "ord", name: "Dealer places an order (agreed)", color: "#2563eb", icon: "🛒",
+            outcome: "A confirmed order in Salesforce and SAP, with the status sent back on WhatsApp",
+            steps: [
+              { id: "ao1", t: "Product and quantity taken", sub: "od", q: ["AI-07"], d: "The dealer writes or says what they want. Several products can come in one message." },
+              { id: "ao2", t: "Matched to the product master", sub: "od", q: ["AI-07"], d: "Words are matched to active products. If a product has more than one pack size, the assistant asks which one." },
+              [
+                { id: "ao3", t: "Products suggested", sub: "od", q: ["AI-08"], d: "One or two suggestions from the dealer's focus crops, past orders, season and stock. The dealer may ignore them." },
+                { id: "ao4", t: "Checks run", sub: "od", q: ["AI-09"], d: "Dealer status, credit with SAP, active products and the minimum quantity. A failed check stops the order with a reason." }
+              ],
+              { id: "ao5", t: "Summary shown, dealer says Yes", sub: "od", q: ["AI-06"], d: "Products, quantity, price, total and delivery are shown. Nothing is created until the dealer confirms." },
+              { id: "ao6", t: "Order created on the Dealer Account", sub: "od", d: "The Order and its lines are saved, marked as from WhatsApp, with the chat linked." },
+              { id: "ao7", t: "Order sent to SAP", sub: "od", d: "The order goes to SAP. A failed send shows the reason to the team and the dealer is told the order is in progress." },
+              [
+                { id: "ao8", t: "Confirmation sent on WhatsApp", sub: "od", q: ["AI-10"], d: "The dealer gets the order number and the SAP number." },
+                { id: "ao9", t: "Chat saved on the dealer record", sub: "wa", q: ["AI-05"], d: "The whole conversation and the order are visible in Dealer 360." }
+              ],
+              { id: "ao10", t: "Status updates until delivery", sub: "od", q: ["AI-10"], d: "Confirmed, dispatched and delivered, from SAP. The dealer can also ask where the order is." }
+            ]
+          },
+          {
+            id: "sup", name: "Dealer asks or complains (to confirm)", color: "#7c3aed", icon: "💬",
+            outcome: "A correct answer at once, or a case with a person",
+            steps: [
+              { id: "aq1", t: "Question understood", sub: "sp", d: "The assistant works out whether it is about money, a product, a scheme or a problem." },
+              { id: "aq2", t: "Answer taken from approved data", sub: "sp", q: ["AI-12", "AI-13"], d: "Money answers come from SAP data on Dealer 360 with the time of the last update. Product answers come from approved content only." },
+              { id: "aq3", t: "Answer sent, with a file if needed", sub: "sp", q: ["AI-12"], d: "An invoice or credit note PDF, or an approved brochure." },
+              { id: "aq4", t: "Problem described with a photo", sub: "sp", q: ["AI-14"], d: "For damaged goods or a delivery problem: photo, batch number and quantity." },
+              { id: "aq5", t: "Case created", sub: "sp", q: ["AI-14"], d: "A Case is created on the dealer record and the dealer gets the case number." },
+              { id: "aq6", t: "Routed to the service team", sub: "sp", q: ["AI-04"], d: "The case goes to the team that owns that case type." },
+              { id: "aq7", t: "Dealer asks for the status later", sub: "sp", d: "The assistant answers from the case." },
+              { id: "aq8", t: "Questions counted by topic", sub: "sp", q: ["AI-13"], d: "Marketing and Sales see what dealers ask and which material is missing (to confirm)." }
+            ]
+          },
+          {
+            id: "far", name: "Farmer enquiry (to confirm)", color: "#15803d", icon: "🌾",
+            outcome: "An approved answer, a farmer record and a nearby dealer",
+            steps: [
+              { id: "af1", t: "Farmer writes, chats or scans", sub: "fa", q: ["AI-16"], d: "By WhatsApp, website chat or the QR code on a box." },
+              { id: "af2", t: "Approved answer given", sub: "fa", q: ["AI-16"], d: "Product and disease information in the farmer's language, from approved content only." },
+              { id: "af3", t: "Crop, place and mobile taken", sub: "fa", d: "By text or voice." },
+              [
+                { id: "af4", t: "Duplicate check, farmer record", sub: "fa", q: ["AI-16"], d: "A farmer lead is created or updated, and the chat is saved on it." },
+                { id: "af5", t: "Nearby dealers found", sub: "fa", d: "Three or four dealers within about 15 to 20 km (to confirm)." }
+              ],
+              { id: "af6", t: "Passed to the call centre", sub: "fa", q: ["AI-04"], d: "Complex cases go to the call centre or an agronomist." },
+              { id: "af7", t: "Lead sent to the nearby dealers", sub: "fa", d: "The dealers are told about the farmer." },
+              { id: "af8", t: "Proof of purchase for cashback", sub: "fa", q: ["AI-17"], d: "A photo of the receipt or the box code, only if cashback is agreed (to confirm)." }
+            ]
+          },
+          {
+            id: "fld", name: "Field voice note and visit summary (to confirm)", color: "#b45309", icon: "🎙",
+            outcome: "A complete visit record from a voice note, checked by the rep",
+            steps: [
+              { id: "av1", t: "Rep records a voice note", sub: "fv", q: ["AI-19"], d: "After a visit, in their own language: market news, farmer details or dealer feedback." },
+              { id: "av2", t: "Audio saved on the visit", sub: "fv", q: ["AI-05"], d: "The audio is kept on the visit record." },
+              { id: "av3", t: "Converted to text", sub: "fv", q: ["AI-19"], d: "Speech to text in the language of the note." },
+              [
+                { id: "av4", t: "Key facts pulled out", sub: "fv", q: ["AI-20"], d: "Competitor, product, price, demand, threat and feedback go into fields." },
+                { id: "av5", t: "Visit purpose tagged", sub: "fv", q: ["AI-20"], d: "Sales, recovery or market intelligence." }
+              ],
+              { id: "av6", t: "Rep checks and fixes", sub: "fv", q: ["AI-20"], d: "Nothing is saved until the rep confirms the text, the facts and the tag." },
+              { id: "av7", t: "Summary and next actions saved", sub: "fv", q: ["AI-20"], d: "A short summary, with next actions, owners and dates." },
+              { id: "av8", t: "Next visit suggested", sub: "fv", q: ["AI-22"], d: "From buying history, season and overdue amounts (to confirm)." }
+            ]
+          },
+          {
+            id: "doc", name: "Photo or file arrives (to confirm)", color: "#0e7490", icon: "📄",
+            outcome: "Data read from the document, with doubtful lines checked by a person",
+            steps: [
+              { id: "ad1", t: "Photo, PDF or Excel received", sub: "dr", d: "Sent on WhatsApp or uploaded to a record." },
+              { id: "ad2", t: "Type recognised", sub: "dr", q: ["AI-24"], d: "A paper order, a stock statement, an order approval paper or a requirement file." },
+              { id: "ad3", t: "Lines read", sub: "dr", q: ["AI-25"], d: "Products, quantities and balances are read from the document." },
+              { id: "ad4", t: "Matched to products and records", sub: "dr", q: ["AI-25"], d: "Names are matched to Kan Biosys products and to the dealer." },
+              { id: "ad5", t: "Mismatch flagged", sub: "dr", q: ["AI-24"], d: "A quantity or product that does not match is flagged. Nothing doubtful is saved silently." },
+              { id: "ad6", t: "A person reviews the flagged lines", sub: "dr", d: "The sales accounts team resolves them." },
+              { id: "ad7", t: "Saved, or an order drafted", sub: "dr", q: ["AI-26"], d: "A stock record is saved, or a draft order or opportunity lines are prepared for a person to confirm." }
+            ]
+          },
+          {
+            id: "stop", name: "The assistant cannot help", color: "#be123c", icon: "⛔",
+            outcome: "A person has the full chat, and the dealer is not left waiting",
+            steps: [
+              { id: "an1", t: "Request unclear or not supported", sub: "wa", d: "The assistant is not sure, or the request is outside its allowed actions." },
+              { id: "an2", t: "The person is told a human will reply", sub: "wa", q: ["AI-04"], d: "A short message in the person's language." },
+              { id: "an3", t: "Chat sent to the right queue", sub: "wa", q: ["AI-04"], d: "The full chat, the draft order and the reason go with it." },
+              { id: "an4", t: "A person replies in the same chat", sub: "wa", d: "The dealer does not have to start again." },
+              { id: "an5", t: "No reply in time: reminder, then manager", sub: "wa", q: ["AI-04"], d: "The number of hours is to be agreed." },
+              { id: "an6", t: "Reason saved to improve answers", sub: "ct", q: ["AI-34"], d: "The handover reasons show which answers to add or fix." }
+            ]
+          }
+        ],
+        engine: {
+          name: "Rules and records: run behind every step", color: "#b45309",
+          steps: [
+            { id: "ae1", t: "Allowed actions only", sub: "ct", q: ["AI-34"], d: "The assistant can do only what is on the list of allowed actions. It cannot create a price or a discount." },
+            { id: "ae2", t: "Only the right data shown", sub: "wa", q: ["AI-06"], d: "A dealer sees only its own data, and only the figures it is allowed to see." },
+            { id: "ae3", t: "Every chat and action recorded", sub: "ct", q: ["AI-05", "AI-35"], d: "Chats, voice notes and actions are saved, with the time and the person." },
+            { id: "ae4", t: "Wrong answers reviewed", sub: "ct", q: ["AI-33", "AI-34"], d: "The owner reads wrong chats and handovers each month and fixes the content." }
+          ]
+        }
+      },
+
+      /* ---------- questions ---------- */
+      questions: [
+        { id: "AI-01", sub: "wa", q: "Which WhatsApp provider will the dealer assistant use, and will the same number also serve farmers and Marketing campaigns? Is the business WhatsApp account already registered in the company's name?", why: "Features and cost depend on the choice. Same as Q-07 and D-35. One number and one provider should serve every module." },
+        { id: "AI-02", sub: "wa", q: "How should the assistant know a dealer: by the saved mobile number only, or also by a code or a one-time password? What should happen with a new number, a shared phone or a Blocked dealer?", why: "The identity check is in the agreed scope. A wrong match lets one dealer see or order as another. The Blocked rule is also asked in DP-08." },
+        { id: "AI-03", sub: "wa", q: "Which languages must the assistant understand and reply in (Hindi, Marathi, Gujarati, English, others)? Should it work as a menu, as free chat, or both?", why: "Each language adds testing and, for some tools, cost. A menu is safer. Free chat is easier for dealers." },
+        { id: "AI-04", sub: "wa", q: "When the assistant hands over, who answers: Sales Coordination, the territory manager or the call centre? In which hours and within how long? What should the dealer be told when SAP or the assistant is not working?", why: "Handover is in the agreed scope but nobody owns it yet. A chat that is handed over and not answered is worse than no assistant." },
+        { id: "AI-05", sub: "wa", q: "How long should chats, voice notes and photos be kept, and who may read them?", why: "Storage grows quickly and chats may hold business and personal details. Disputes may also need the record." },
+        { id: "AI-06", sub: "wa", q: "What may a dealer see in chat: dealer price, lifting discount, cash discount, credit limit, outstanding? What must the assistant never show?", why: "Lifting and cash discounts are not shown publicly. The assistant needs a clear list, or it may say too much." },
+        { id: "AI-07", sub: "od", q: "How do dealers write product names and quantities (short names, local names, packets, litres, cartons)? Is the minimum of 12 packets right for a chat order too?", why: "Products have several pack sizes and names. The matching rules and the minimum decide how often the assistant must ask again." },
+        { id: "AI-08", sub: "od", q: "What data should drive product recommendations: the dealer's focus crops, past orders, season, stock at the dealer, training or certification? Should a product ever be pushed, for example one near expiry?", why: "The agreed scope says only based on available data. We propose simple rules first. Pushing near-expiry stock is a commercial decision." },
+        { id: "AI-09", sub: "od", q: "When an order fails a check (Blocked dealer, credit exceeded, minimum quantity), should the assistant explain the reason to the dealer, or hand over to a person?", why: "Telling a dealer the credit figure may not be wanted (DP-14). The same rule must apply in the portal (DP-17)." },
+        { id: "AI-10", sub: "od", q: "Which messages should the dealer get after an order: confirmation, SAP number, dispatched, delivered, payment received? By WhatsApp or by email?", why: "A company message outside an open chat needs an approved template (needs verification). Too many messages annoy dealers." },
+        { id: "AI-11", sub: "od", q: "Should dealers be able to send a photo of a paper order? If yes, who checks it before it becomes an order?", why: "Reading handwriting is not reliable. The dealer or a person must check every line." },
+        { id: "AI-12", sub: "sp", q: "Which money questions may the assistant answer: outstanding, ageing, credit notes, debit notes, ledger, recovery status? Should it send an invoice or credit note PDF?", why: "Dealers asked for these, but they are not in the agreed portal list. Each one needs SAP data and a decision on what a dealer may see (DP-14, DP-15)." },
+        { id: "AI-13", sub: "sp", q: "Who writes and approves the product, scheme and material answers, in which languages, and where are the files kept today?", why: "The assistant is only as good as the approved content. With no owner, answers go out of date." },
+        { id: "AI-14", sub: "sp", q: "How should damaged goods and complaints be handled in chat: which details are needed (photo, batch, quantity), who gets the case, and how fast must they respond? Should a return start from chat?", why: "No complaint or return process is defined yet, and the return rate feeds the dealer levels (DP-12)." },
+        { id: "AI-15", sub: "sp", q: "Should dealers answer scheme messages with Yes or No in chat? Who sends the scheme messages: Marketing or Sales?", why: "Scheme participation is not structured today. A simple reply makes it countable." },
+        { id: "AI-16", sub: "fa", q: "Should the assistant also talk to farmers? On which channels (WhatsApp, website chat, QR code), in which languages, and what may it answer about diseases and products?", why: "The agreed scope is for dealers. Farmer advice needs content approved by agronomists. Languages are also asked in F-13." },
+        { id: "AI-17", sub: "fa", q: "How should the QR code on a box and a proof-of-purchase photo work in chat, and what happens with the cashback?", why: "The incentive design is still open in Farmer 360. This question only decides the chat part." },
+        { id: "AI-18", sub: "fa", q: "Do you want disease or weather alerts for farmers? For which crops, from which data source (weather, humidity, field data), and who approves the message and the advice?", why: "Alerts need an outside data source and a rule per crop. Wrong advice can harm a farmer's crop." },
+        { id: "AI-19", sub: "fv", q: "In which languages will field staff record voice notes, who listens to them today, and do you need the text or only the audio?", why: "Same as D-31 and F-13. It decides the speech tool, the testing and the cost." },
+        { id: "AI-20", sub: "fv", q: "Which facts should be pulled from a voice note into fields (competitor, product, price, demand, threat, feedback)? Should the rep always confirm the text, the facts and the visit purpose before saving?", why: "Accuracy of AI summaries was a concern. We recommend that the rep always confirms." },
+        { id: "AI-21", sub: "fv", q: "What should the brief before a visit show? Would the rep rather read a short summary than the full dealer record?", why: "Dealer 360 already shows these facts. A summary helps only if it is shorter and correct." },
+        { id: "AI-22", sub: "fv", q: "How should visit timing be decided: a fixed number of visits a month, or by buying history and season? Which rules can we start with (days since last order, dealer level, overdue amount)?", why: "Fixed and flexible visit frequency conflict. Rules are simple and can be explained. Prediction can come later." },
+        { id: "AI-23", sub: "fv", q: "Which staff only need to send data by chat (for example the demand generation team), and which need to see records in Salesforce? How many of each? Which is cheaper in your plan: a chat assistant or extra users?", why: "A chat assistant may reduce the licences for send-only staff. It does not replace licences for anyone who must see or edit records. The cost comparison needs verification." },
+        { id: "AI-24", sub: "dr", q: "Which papers come with an order today (dealer letterhead, paper order, receipt), and which checks are done by hand? What counts as a mismatch that must be flagged?", why: "Kan Biosys wants exceptions flagged and the accounts team to review them. We need the exact rules." },
+        { id: "AI-25", sub: "dr", q: "In what form do dealers send stock statements (scan, PDF, Excel, accounting export), how often, and from how many dealers? Is a standard format possible?", why: "A standard format makes reading far more reliable. Names that do not match products already cause errors." },
+        { id: "AI-26", sub: "dr", q: "How often do business customers send requirement files (RFP, Excel, PDF), and in what form? Should the system draft the opportunity products, or only attach the file?", why: "Low volume may not justify automation. An attached file may be enough." },
+        { id: "AI-27", sub: "dr", q: "Should enquiry emails to the B2B and export mailboxes create draft leads automatically? Which mailboxes, and who reviews the drafts?", why: "The agreed assumptions say email-based lead creation will be evaluated. It depends on the email connector and the rules." },
+        { id: "AI-28", sub: "in", q: "Which forecast do you want: by product, dealer, territory or region? Monthly or seasonal? How many years of SAP sales history can be loaded?", why: "A forecast is only as good as its history. The agreed scope says subject to data availability." },
+        { id: "AI-29", sub: "in", q: "Which payment and credit warnings do you want: overdue days, repeated late payments, an unusual discount or credit limit? Are fixed rules enough?", why: "Most warnings can be rules. AI is needed only for unusual patterns." },
+        { id: "AI-30", sub: "in", q: "What do you want to learn from market news: competitor prices, new schemes, demand by area? How many notes a month do you expect?", why: "Trends need enough notes with good tags." },
+        { id: "AI-31", sub: "in", q: "Which satellite or field-data platform is used and who runs it? What should show in Salesforce: a link, a map, a number or an alert? Does it have an API?", why: "The platform is run by an outside agency. What Salesforce can show depends on what it shares." },
+        { id: "AI-32", sub: "ct", q: "Which Salesforce licences and Agentforce options do you have or plan to buy? Has anyone priced conversations, the WhatsApp channel and any data or knowledge feature?", why: "Cost and features depend on it (needs verification). Same as Q-16. Licences are not yet bought." },
+        { id: "AI-33", sub: "ct", q: "Which dealers should be in the first pilot, for how long, and what result means success (for example, the share of correct orders and the number of handovers)?", why: "A pilot proves the assistant before all dealers use it." },
+        { id: "AI-34", sub: "ct", q: "Who will own the assistant after go-live: who corrects the answers, reads the wrong chats and changes the list of allowed actions?", why: "An assistant with no owner gets worse over time." },
+        { id: "AI-35", sub: "ct", q: "Must dealers and farmers agree before chats, voice notes and photos are recorded? Is there a rule on where data may be processed?", why: "Consent and data location need checking (needs verification)." },
+        { id: "AI-36", sub: "ct", q: "Which general AI tools do staff already use, and what company data may they paste into them?", why: "Staff said they use such tools to write content and manage reports. A rule protects dealer and price data." }
+      ]
+    }
   ]
 };
 
