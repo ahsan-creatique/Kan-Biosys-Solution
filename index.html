@@ -243,7 +243,7 @@ footer{background:var(--p1);color:#cfc3ee;text-align:center;padding:30px 20px;fo
    ===================================================================== */
 window.KB_DOC = {
   company: { name: "Creatique", rest: "Technologies", tagline: "YOU DREAM. WE DELIVER." },
-  project: { client: "Kan Biosys", version: "Draft 0.7", date: "30 Nov 2026" },
+  project: { client: "Kan Biosys", version: "Draft 0.8", date: "1 Dec 2026" },
 
   hero: {
     pill: "Digital Transformation Proposal",
@@ -2092,7 +2092,7 @@ window.KB_DOC = {
         { n: "Quotation Management (Module 07)", d: "The full quote process, from lines and approvals to PDF, versions and order, is built in Module 07. This module only holds the deal that the quote belongs to" },
         { n: "Sample and Agreement", d: "Child records of the Opportunity. They are built inside this module's journey" },
         { n: "Email and calendar", d: "Outlook or Gmail logging, so emails and meetings reach the deal" },
-        { n: "Export module (Module 08)", d: "Country registration, import permits and shipping come later. This module only holds the deal" }
+        { n: "Export module (Module 09)", d: "Country registration, import permits and shipping come later. This module only holds the deal" }
       ],
 
       /* ---------- sub-modules ---------- */
@@ -2231,7 +2231,7 @@ window.KB_DOC = {
           short: "Send samples, follow the testing and record the result.",
           purpose: "Samples are sent to B2B customers for testing, and approval follows a good test. Sample tracking links each sample to the deal, so nobody has to ask what happened to it.",
           points: [
-            "Sample Management is a separate area of the agreed scope. This module only links a sample to the deal (O-11).",
+            "Sample Management is a separate module (Module 08). This sub-module only shows where a sample sits inside a deal. Request, QC, approval, dispatch and feedback are in Module 08 (O-11).",
             "Declarative first: a custom Sample Request object under the Opportunity, with a status path, an approval and a Flow. Standard objects do not cover samples (needs verification).",
             "Farmer samples (Farmer 360, F-09) and customer samples should use one design."
           ],
@@ -2245,7 +2245,7 @@ window.KB_DOC = {
               r: "Approver and limits are open (O-11)." },
             { n: "5.3 Dispatch and Tracking", w: "The sample leaves and arrives.",
               u: "Enters courier, docket and dispatch date.",
-              s: "Shows status Requested, Approved, Dispatched, Received and Tested. Reminds the owner when no feedback arrives." },
+              s: "Shows the sample stage. The full stage list is in Sample Management (Module 08). Reminds the owner when no feedback arrives." },
             { n: "5.4 Test Result", w: "What the customer found.",
               u: "Records Approved, Rejected or Retest, with remarks and files.",
               s: "Keeps the result for next time. Can suggest moving the deal on when the test is approved (to confirm).",
@@ -2632,7 +2632,7 @@ window.KB_DOC = {
         { n: "Dealer Portal (Module 05)", d: "The dealer can view quotes made for it. View only (to confirm)" },
         { n: "Dealer 360 (Module 02)", d: "Dealer level, status and credit can guide a dealer quote (to confirm)" },
         { n: "Email and calendar", d: "Quote PDF is sent by Salesforce email. Replies and follow-ups are logged on the quote and the deal" },
-        { n: "Export module (Module 08)", d: "Country rules, currency and shipping come later. This module holds the offer only" }
+        { n: "Export module (Module 09)", d: "Country rules, currency and shipping come later. This module holds the offer only" }
       ],
 
       /* ---------- sub-modules ---------- */
@@ -3122,8 +3122,300 @@ window.KB_DOC = {
         { id: "QT-25", sub: "qx", q: "Which roles may see discount, margin and list price on a quote, and which must not?", why: "Lifting and cash discounts are not shown publicly. Field security depends on the answer." }
       ]
     },
-    { id: "exp", no: "08", icon: "🚢", status: "coming", name: "Export",
-      tagline: "Coming after Quotation", summary: "" }
+    /* =================================================================
+       MODULE 08: SAMPLE MANAGEMENT
+       "(to confirm)" = raised in discussions or our proposal, not yet agreed.
+       "(needs verification)" = a Salesforce feature, limit or price we have not confirmed.
+       Three sub-modules only. The detail sits in the steps inside each one.
+       ================================================================= */
+    {
+      id: "sample", no: "08", icon: "🧪", status: "active",
+      name: "Sample Management",
+      tagline: "Request, check, approve, dispatch and follow every sample, from the request to the customer's result",
+      summary:
+        "A sample is a small quantity of a product sent to a customer to test quality and results. A sample request holds the customer, contact, address and many products. " +
+        "It goes to the QC team, each product is approved, and the sample is dispatched to the Head Office or straight to the customer. The customer and the sales owner are told, " +
+        "and the request ends with the customer's feedback. Each sample is linked to the deal, so Kan Biosys can see which samples turn into orders. " +
+        "Sample management was described as not in use today (to confirm), so this is built from a clean start. " +
+        "Farmer samples and demo plots are lighter and are marked (to confirm). Stage names, approval limits, reminder days and the SAP link are not agreed, so they are our proposal.",
+
+      ui: {
+        typesTab: "Who uses it",
+        typesTag: "Who uses it",
+        typesTitle: "Six groups, <em>one sample record</em>",
+        typesSub: "Each group works on the same sample request. Groups marked (to confirm) were raised in discussions and are not yet agreed.",
+        typeLabels: ["Who", "What they do", "What they own", "Result"],
+        pathsTitle: "Four journeys, <em>side by side</em>",
+        pathsSub: "Every sample starts the same way, then follows the journey it needs: a customer sample, a sample tied to a shipment, a farmer sample or demo plot, or a sample that is rejected or gets stuck. Steps run top to bottom. Click any step for details.",
+        split: "the kind of sample decides the journey"
+      },
+
+      types: [
+        { id: "req", name: "Sales and business development", color: "#2563eb", icon: "🤝",
+          who: "B2B and export business development staff, and field sales users",
+          source: "Raise sample requests, pick products, address and contact, follow the status, record the customer's feedback",
+          owner: "Their own sample requests",
+          end: "Every sample is on record, and nobody has to ask where it is" },
+        { id: "qc", name: "QC and quality team", color: "#0e7490", icon: "🔬",
+          who: "Quality control staff",
+          source: "Check each product, add the batch number and QC documents, pass or fail the product",
+          owner: "The quality check of every product line",
+          end: "No sample leaves without a recorded check" },
+        { id: "apr", name: "Approvers (to confirm)", color: "#7c3aed", icon: "✅",
+          who: "Sales Head or BD head (to confirm who)",
+          source: "Approve or reject a sample, within limits of quantity or value (to confirm)",
+          owner: "The approval of samples in their limit",
+          end: "No sample goes out without a recorded decision" },
+        { id: "dsp", name: "Head Office and dispatch (to confirm)", color: "#b45309", icon: "📦",
+          who: "The people who hold, pack and send the sample (to confirm who and where)",
+          source: "Send the sample to the Head Office or direct to the customer, enter courier, date, tracking number and expected delivery",
+          owner: "Dispatch details and the samples waiting at the Head Office",
+          end: "The owner and the customer know when the sample left" },
+        { id: "fld", name: "Field, demand generation and agronomy (to confirm)", color: "#15803d", icon: "🌾",
+          who: "Field team, demand generation team and agronomists who give samples to farmers and run demo plots",
+          source: "Give a sample, set up a demo plot, record the result",
+          owner: "Farmer samples and demo plot results",
+          end: "Results are kept for the next season" },
+        { id: "mgt", name: "Management", color: "#475569", icon: "📊",
+          who: "Sales Head, regional managers and leadership",
+          source: "Watch samples by status, product, customer and region, samples waiting to be dispatched, and sample-to-order conversion",
+          owner: "Dashboards by role and reporting line",
+          end: "A clear view of which samples turn into business" }
+      ],
+
+      connects: [
+        { n: "Opportunity Management (Module 06)", d: "A sample is raised from a deal and linked back to it. This is how samples that turn into orders are counted" },
+        { n: "Lead Management (Module 01)", d: "A B2B lead may need a sample before it converts. Technical data and samples follow the NDA (to confirm)" },
+        { n: "Product Management (Module 04)", d: "Product list, product family, unit and customer product history (sampled, ordered, accepted, not yet pitched). Built once, used here" },
+        { n: "Quotation Management (Module 07)", d: "Commercial terms and the quote follow an accepted test" },
+        { n: "Farmer 360 (Module 03)", d: "Farmer samples, demo plots and results are kept on the farmer record (to confirm)" },
+        { n: "Dealer 360 (Module 02) and Dealer Portal (Module 05)", d: "Dealers may ask for samples as marketing support (to confirm). Visit outcome Sample or Demo can start a request" },
+        { n: "SAP", d: "Sample SO number, OBD number, OBD date, batch and plant are SAP values. They are not in the agreed list of SAP interfaces (to confirm)" },
+        { n: "Email and WhatsApp", d: "QC alerts, dispatch emails to the owner and the customer, and reminders" },
+        { n: "Export module (Module 09)", d: "Samples for product registration in a new country, and country rules, come later (to confirm)" }
+      ],
+
+      /* ---------- sub-modules ---------- */
+      subModules: [
+        {
+          id: "sr", no: 1, name: "Sample Request",
+          short: "One request per customer, with many products, the right address and the right contact.",
+          purpose: "A sample request is the starting record. It says who gets the sample, where it goes, who to contact, and which products and quantities. It can start from an Account, Contact, Lead, Opportunity or a Visit.",
+          points: [
+            "Declarative first: a custom Sample Request object and a child Sample Request Line object, with a Record Type if farmer samples need a lighter layout. Standard objects do not cover samples (needs verification).",
+            "Life Sciences Cloud has sample features built for pharma companies. It is a separate paid product and is not assumed here (needs verification).",
+            "The agreed scope lists many fields on the request and on each line. The final field list is to be agreed with the QC and dispatch teams.",
+            "Adding many product lines on a phone is awkward in the standard screen. A guided screen with a product table may be needed for the field team (needs verification)."
+          ],
+          parts: [
+            { n: "1.1 Where a Request Starts", w: "The record the user is on when the request is made.",
+              u: "Clicks New Sample Request on an Account, Contact, Lead, Opportunity or Visit.",
+              s: "Carries the customer, contact and deal into the request. The button on the Account gives customer-wise sample tracking.",
+              r: "A sample on a Lead needs care. Records linked to a lead do not move to the new Account or Opportunity on conversion by themselves (needs verification, SM-03). Starting from a Visit uses the Sample or Demo visit outcome (to confirm, SM-01)." },
+            { n: "1.2 Request Type and Purpose", w: "What kind of request this is, and why.",
+              u: "Picks the request type: Sample, Pre-Shipment, Post-Shipment or Lot COA (other types to confirm). Picks the purpose, for example product test, bioefficacy test, registration or custom formulation trial (our proposal).",
+              s: "The type decides which fields show and which stages apply.",
+              r: "The meaning of each type, and the purposes, are open (SM-02). Samples are also needed during product registration in a new country, where officials test them." },
+            { n: "1.3 Request Details", w: "The facts on every request.",
+              u: "Fills or checks customer, contact, company, plant, sample type, delivery location, required date and remarks.",
+              s: "Fills what it can from the Account. Checks the required date and the mandatory fields before the request goes forward.",
+              r: "Company and plant need a clear meaning (SM-04). The final field list is to be agreed." },
+            { n: "1.4 Address, Contact and Email", w: "Where the sample goes and who is told.",
+              u: "Picks the bill-to, ship-to or notify address, picks the customer contact from the Account, and adds more email IDs for people who should get sample emails.",
+              s: "Fills the address from the Account. Lists only the contacts of that Account. Checks the email format.",
+              r: "An Account holds one billing and one shipping address. More address types need extra design, and the source (SAP or typed in) is open (SM-05). Daily email limits apply (needs verification)." },
+            { n: "1.5 Sample Lines", w: "The products in the request.",
+              u: "Adds one line per product: product, product family, quantity, unit and plant. For shipment-linked requests also adds PO quantity and unit, OBD quantity and unit, SO number, OBD number, OBD date and batch number.",
+              s: "Takes the product family from the product. Checks the quantity rule (a minimum of 1 kg and a maximum of 25 kg per item was mentioned, to confirm). Each line has its own approval and dispatch status.",
+              r: "Quantity limits, units and pack size by plant are open (SM-06). A custom formulation may have no product yet (SM-07). SO, OBD and batch numbers are SAP values, and SAP is not linked for samples in the agreed list (SM-11)." },
+            { n: "1.6 Farmer Samples and Dealer Requests (to confirm)", w: "Samples for farmers, and samples asked for by dealers.",
+              u: "The field team gives a sample to a farmer and records it on the farmer record. A dealer may ask for samples as marketing support.",
+              s: "Uses the same request with a lighter layout: farmer, product, quantity, crop, acreage and date given. No QC or Head Office dispatch unless the business wants it.",
+              r: "Samples were said to go to farmers, not dealers, yet dealers also ask for samples. It is also not clear if farmer samples use this process (SM-08, SM-09)." }
+          ],
+          outcome: "One complete request, with the right address, contact and products.",
+          q: ["SM-01", "SM-02", "SM-03", "SM-04", "SM-05", "SM-06", "SM-07", "SM-08", "SM-09", "SM-10"]
+        },
+        {
+          id: "sp", no: 2, name: "QC, Approval and Dispatch",
+          short: "Check the quality, approve each product, send the sample and tell everyone who needs to know.",
+          purpose: "After the request is made, QC checks each product, an approver decides, and the sample is dispatched to the Head Office or straight to the customer. Everyone who must act, or must know, is told by email or notification.",
+          points: [
+            "Declarative first: a stage field on the request, a status on each line, an approval process on the line, and Flows for alerts and reminders. No code is planned.",
+            "Partial approval and partial dispatch only work if each product line has its own status. The request stage is then worked out from the lines (needs verification).",
+            "QC staff must be licensed Salesforce users to approve or add a batch number in Salesforce. Licences are not yet procured (SM-14).",
+            "The agreed list of SAP interfaces has no sample order, delivery or batch. If SAP must move the sample stock, that is extra integration scope (SM-11)."
+          ],
+          parts: [
+            { n: "2.1 Stage Path", w: "The ten stages of a request.",
+              s: "Created, In Process, Partially Approved, Fully Approved, Partially Dispatched, Fully Dispatched, Delivered, Feedback Received, Rejected and Closed. The stage is worked out from the product lines, and every change is saved in the history.",
+              r: "The list has no QC stage, and In Process is not explained. The order of QC and approval is open (SM-12). A paid trial for unregistered products may add a step (SM-19)." },
+            { n: "2.2 QC Check", w: "The quality check by the QC team.",
+              u: "QC reviews each product line, adds the batch number and QC documents, and passes or fails the line.",
+              s: "Sends the request to a QC queue and tells the QC team when action is needed. Can make the batch number mandatory before the line moves forward, if required.",
+              r: "Whether the batch number is needed on every request is open (SM-15). QC licences are open (SM-14)." },
+            { n: "2.3 Approval", w: "A decision whether to send the sample.",
+              u: "The approver approves or rejects each line, and gives a reason when rejecting.",
+              s: "Uses an approval process on the line, with limits on quantity or value (to confirm). Moves the stage to Partially Approved, Fully Approved or Rejected.",
+              r: "Who approves, and the limits, are open (SM-13)." },
+            { n: "2.4 Dispatch", w: "The sample leaves.",
+              u: "Marks whether it goes to the Head Office or direct to the customer. Enters courier name, dispatch date, tracking number, tracking link, expected delivery date and remarks.",
+              s: "Moves the stage to Partially Dispatched or Fully Dispatched. Builds the tracking link from the courier and tracking number if the rule is known.",
+              r: "Automatic courier tracking would need an integration that is not in the agreed scope (SM-17)." },
+            { n: "2.5 Alerts and Reminders", w: "Who is told, and when.",
+              s: "Tells the QC team when a request or product needs QC action. Tells the sales owner when the sample is dispatched. Emails the customer with dispatch and courier details, tracking link, product details and expected delivery date. Sends a reminder if a sample waits at the Head Office longer than the agreed days.",
+              r: "Days, recipients and email content are open (SM-16, SM-18). Email depends on the sender set-up and has daily limits (needs verification)." },
+            { n: "2.6 Documents", w: "The papers that go with a sample.",
+              u: "Attaches COA, technical documents, product specification sheets, QC documents and dispatch documents.",
+              s: "Keeps the files on the request, tagged by document type, and can attach the right ones to the customer email.",
+              r: "A standard file has no document type. A custom field or a small document record is needed (needs verification). Technical documents may need the NDA first (SM-18)." }
+          ],
+          outcome: "Every product is checked, approved and dispatched on record, and everyone is told.",
+          q: ["SM-11", "SM-12", "SM-13", "SM-14", "SM-15", "SM-16", "SM-17", "SM-18", "SM-19"]
+        },
+        {
+          id: "sf", no: 3, name: "Feedback, Conversion and Reports",
+          short: "Record what the customer found, link the sample to the deal and show what it led to.",
+          purpose: "A sample is useful only if the result is known and used. This sub-module records delivery and the customer's feedback, links each sample to the deal and the customer, and shows whether samples turn into orders.",
+          points: [
+            "Feedback is best kept on each product line, because a customer may accept one product and reject another. The request-level view is then worked out from the lines.",
+            "Account totals (sent, accepted, rejected, pending) have no built-in roll-up when the request is linked by a plain lookup. A report chart on the Account page is the simple answer. Counting fields need a Flow (needs verification).",
+            "Sample-to-order by deal is simple. By product needs extra build, because a report cannot join a sample line to an order line by product on its own (needs verification, SM-21).",
+            "Customer product history (sampled, ordered, accepted, not yet pitched) is the same data as in Product Management. We build it once."
+          ],
+          parts: [
+            { n: "3.1 Delivery and Feedback", w: "What the customer found.",
+              u: "Marks the sample Delivered, then records the feedback for each product: Accepted, Rejected, Retest or No reply (our proposal), with remarks and files.",
+              s: "Moves the stage to Delivered, then Feedback Received. Reminds the owner if no feedback comes after the agreed days (to confirm). Keeps the result for next time.",
+              r: "Who records the feedback, and how, is open (SM-20)." },
+            { n: "3.2 Link to the Deal", w: "Which deal a sample belongs to.",
+              u: "Links the request to the Opportunity, or to the Account when there is no deal.",
+              s: "Shows the samples on the deal. When a sample is accepted, can suggest moving the deal to the quote step (to confirm). Commercial terms follow a good test.",
+              r: "How conversion is counted is open (SM-21)." },
+            { n: "3.3 Account Sample View", w: "All samples of one customer.",
+              s: "Shows on the Account: samples sent, accepted, rejected, pending and dispatched, and the product-wise sample history.",
+              r: "Shares data with the customer product history in the Product module. The counts need a report chart or a Flow (needs verification)." },
+            { n: "3.4 Reports and Dashboards", w: "Samples seen by management.",
+              s: "Reports on sample requests by product, customer, region and status, samples waiting to be dispatched, approved samples, rejected samples and sample-to-order conversion. Part of the Samples, Quotations and Cases dashboard in the agreed scope. A Tableau view is possible if licensed.",
+              r: "The first reports, region and the Tableau licence are open (SM-22)." },
+            { n: "3.5 Farmer Results and Season Record (to confirm)", w: "What a farmer's test showed.",
+              u: "Records the result of a farmer sample or demo plot, for example a test on 1 acre that is later scaled to 10 acres.",
+              s: "Saves the result on the farmer record with the product, crop and season, so last season can be compared with the next. Results may be shared with farmers and nearby dealers.",
+              r: "Who records the result, and whether the agronomist uses Salesforce, is open (SM-08, and Farmer module F-14)." }
+          ],
+          outcome: "The customer's result is on record, linked to the deal, and visible in reports.",
+          q: ["SM-20", "SM-21", "SM-22"]
+        }
+      ],
+
+      /* ---------- journey paths ---------- */
+      flow: {
+        start: {
+          name: "Every sample starts here", color: "#475569",
+          steps: [
+            { id: "zs1", t: "A sample is needed", sub: "sr", q: ["SM-01"], d: "A customer, a lead or the field team wants a sample to test quality or results, or for product registration. Samples are needed early in a relationship and again during registration." },
+            { id: "zs2", t: "Request created", sub: "sr", q: ["SM-01", "SM-02"], d: "Made from an Account, Contact, Lead, Opportunity or Visit. The request type and the purpose are picked." },
+            { id: "zs3", t: "Address and contact picked", sub: "sr", q: ["SM-05"], d: "Bill-to, ship-to and notify addresses are taken from the Account. The customer contact is picked and extra email IDs are added." },
+            { id: "zs4", t: "Products and quantities added", sub: "sr", q: ["SM-06", "SM-07"], d: "One line per product, with quantity, unit and plant. The quantity rule is checked (to confirm)." }
+          ]
+        },
+        lanes: [
+          {
+            id: "cust", name: "Customer sample (B2B and export)", color: "#2563eb", icon: "🧪",
+            outcome: "A delivered sample, the customer's result, and a link to the deal",
+            steps: [
+              { id: "zc1", t: "Request submitted", sub: "sp", q: ["SM-12"], d: "The stage moves from Created to In Process (names to confirm). The QC team is told." },
+              { id: "zc2", t: "Batch number added", sub: "sp", q: ["SM-15"], d: "The batch number is entered. It can be made mandatory before the line moves to QC, if required." },
+              { id: "zc3", t: "QC check", sub: "sp", q: ["SM-14"], d: "QC checks each product line and attaches QC documents. A line that fails is rejected with a reason." },
+              [
+                { id: "zc4", t: "Approval", sub: "sp", q: ["SM-13"], d: "An approver approves or rejects each line, within limits (to confirm). The stage becomes Partially Approved or Fully Approved." },
+                { id: "zc5", t: "Documents attached", sub: "sp", q: ["SM-18"], d: "COA, technical documents, specification sheets and QC documents are attached to the request." }
+              ],
+              { id: "zc6", t: "Head Office or direct", sub: "sp", q: ["SM-16"], d: "The sample goes to the Head Office first, or directly to the customer." },
+              { id: "zc7", t: "Dispatch details entered", sub: "sp", q: ["SM-17"], d: "Courier, dispatch date, tracking number, tracking link, expected delivery date and remarks. The stage becomes Partially Dispatched or Fully Dispatched." },
+              [
+                { id: "zc8", t: "Sales owner told", sub: "sp", d: "The sales owner is notified that the sample is dispatched." },
+                { id: "zc9", t: "Customer emailed", sub: "sp", q: ["SM-18"], d: "An email goes to the contact and the extra email IDs with courier details, tracking link, products and expected delivery date." }
+              ],
+              { id: "zc10", t: "Delivered, feedback recorded", sub: "sf", q: ["SM-20"], d: "The stage becomes Delivered. The customer's result is recorded for each product, and the stage becomes Feedback Received." },
+              { id: "zc11", t: "Linked to the deal, request closed", sub: "sf", q: ["SM-21"], d: "The sample is linked to the Opportunity. The request is Closed and counts in the sample-to-order view." }
+            ]
+          },
+          {
+            id: "ship", name: "Shipment-linked sample (to confirm)", color: "#b45309", icon: "📦",
+            outcome: "A lot sample or COA checked and answered by the buyer",
+            steps: [
+              { id: "zh1", t: "An order or lot exists", sub: "sr", q: ["SM-02", "SM-11"], d: "These types are tied to an order and a batch. We read Pre-Shipment as before the goods leave, Post-Shipment as after, and Lot COA as a certificate for one lot (to confirm)." },
+              { id: "zh2", t: "Request with order details", sub: "sr", q: ["SM-06", "SM-11"], d: "PO quantity, OBD quantity and units, SO number, OBD number, OBD date and batch number are added. Where these values come from is open." },
+              { id: "zh3", t: "QC check of the lot", sub: "sp", q: ["SM-15"], d: "QC checks the lot sample and attaches the COA." },
+              { id: "zh4", t: "Approved and dispatched", sub: "sp", d: "Approval and dispatch follow the same steps as a customer sample." },
+              { id: "zh5", t: "Buyer's answer recorded", sub: "sf", q: ["SM-20"], d: "The buyer's answer is saved on the request. Whether it holds or releases the shipment is open." }
+            ]
+          },
+          {
+            id: "farm", name: "Farmer sample and demo plot (to confirm)", color: "#15803d", icon: "🌾",
+            outcome: "A farmer result kept for the next season",
+            steps: [
+              { id: "zf1", t: "Field team plans it", sub: "sr", q: ["SM-08"], d: "During a farmer visit or a demo, the team decides to give a sample, or to set up a demo plot instead." },
+              { id: "zf2", t: "Light sample record", sub: "sr", q: ["SM-08"], d: "A short request on the farmer record: product, quantity, crop, acreage and date. No Head Office dispatch unless the business wants it." },
+              { id: "zf3", t: "Sample given or plot set up", sub: "sr", d: "The sample is handed over, or the demo plot is started and linked to the visit." },
+              { id: "zf4", t: "Result recorded", sub: "sf", q: ["SM-08"], d: "The result is saved, for example a test on 1 acre. Who records it is open." },
+              { id: "zf5", t: "Season record kept", sub: "sf", d: "Last season's results are compared with the next, to improve results and to scale from 1 acre to 10 acres." },
+              { id: "zf6", t: "Result shared", sub: "sf", q: ["SM-08"], d: "Nearby farmers and dealers may be told the result (to confirm)." }
+            ]
+          },
+          {
+            id: "stop", name: "Sample rejected or stuck", color: "#be123c", icon: "⛔",
+            outcome: "A closed request with a reason, or a retest",
+            steps: [
+              { id: "zn1", t: "QC or approver rejects", sub: "sp", q: ["SM-13"], d: "The line is Rejected with a reason. The owner is told." },
+              { id: "zn2", t: "Sample waits at the Head Office", sub: "sp", q: ["SM-16"], d: "The sample is not sent to the customer within the agreed days." },
+              { id: "zn3", t: "Reminder, then escalation", sub: "sp", q: ["SM-16"], d: "The dispatch person and the owner are reminded by email. Escalation to a manager is our proposal (to confirm)." },
+              { id: "zn4", t: "Delivered, no feedback", sub: "sf", q: ["SM-20"], d: "The owner is reminded after the agreed days. The days are to be agreed." },
+              { id: "zn5", t: "Retest or new request", sub: "sf", d: "If the customer asks for a retest, a new request is made and linked to the first one. Both stay on the history (to confirm)." },
+              { id: "zn6", t: "Request closed with a reason", sub: "sf", d: "The request is Closed. The reason is saved for reports." }
+            ]
+          }
+        ],
+        engine: {
+          name: "Alerts and reminders: run alongside every journey", color: "#b45309",
+          steps: [
+            { id: "ze1", t: "Someone must act", sub: "sp", d: "A QC check, an approval, a dispatch or feedback is due." },
+            { id: "ze2", t: "The person is told", sub: "sp", q: ["SM-18"], d: "An email and a notification go to QC, the approver, the sales owner or the customer, as needed." },
+            { id: "ze3", t: "Reminder, then escalation", sub: "sp", q: ["SM-16", "SM-20"], d: "If nothing happens in the agreed days (a sample waiting at the Head Office, or no feedback), a reminder is sent." },
+            { id: "ze4", t: "Stage updates by itself", sub: "sp", q: ["SM-12"], d: "The product lines decide the stage of the request, and each change is saved in the history." }
+          ]
+        }
+      },
+
+      /* ---------- questions ---------- */
+      questions: [
+        { id: "SM-01", sub: "sr", q: "Who may raise a sample request: business development only, or also field sales, the call centre, agronomy staff and dealers? From which records: Account, Contact, Lead, Opportunity or Visit?", why: "Decides where the New Sample Request button appears, who needs a licence and who sees what. The agreed scope leaves the starting records open." },
+        { id: "SM-02", sub: "sr", q: "What do the request types Sample, Pre-Shipment, Post-Shipment and Lot COA mean for you? Do they follow the same stages and approvals? Is there a purpose to record, such as a product test, a bioefficacy test or registration in a new country?", why: "Pre-Shipment, Post-Shipment and Lot COA look tied to a real order and batch, which a normal sample does not have. One path or two decides the design." },
+        { id: "SM-03", sub: "sr", q: "A B2B lead often needs a sample before it becomes an account. May a sample be raised on a Lead? If yes, should it move to the Account and Opportunity when the lead converts?", why: "Records linked to a lead do not move to the new Account or Opportunity by themselves (needs verification). A Flow can copy the link, or the sample can wait until the Account exists." },
+        { id: "SM-04", sub: "sr", q: "In a sample request, what does Company mean: the Kan Biosys company, or the customer's company? Is Plant the SAP plant that ships the sample?", why: "The agreed scope lists both fields without a meaning. Pack size also changes with the plant." },
+        { id: "SM-05", sub: "sr", q: "Where do bill-to, ship-to and notify addresses come from: SAP, or typed in Salesforce? Does a new B2B or export customer exist in SAP before the first sample? Who gets sample emails besides the contact, and is there a maximum?", why: "An Account holds one billing and one shipping address. More address types need extra design (needs verification). A new customer may have no SAP code yet (Opportunity module, O-19). Email has daily limits (needs verification)." },
+        { id: "SM-06", sub: "sr", q: "What is the sample quantity rule? A minimum of 1 kg and a maximum of 25 kg per item was mentioned. What happens outside those limits: blocked, needs approval, or treated as a trial order? Which unit do you use, and does pack size depend on the plant?", why: "Decides whether it is a validation or an approval. The unit must match the Product module (P-04)." },
+        { id: "SM-07", sub: "sr", q: "Can a sample line be a custom formulation that has no product record yet? When the same product has a different name in another market, which name shows on the sample and its documents?", why: "A custom formulation may not exist as a product (Opportunity module, O-25). Names differ by market, so documents may need the customer's name." },
+        { id: "SM-08", sub: "sr", q: "Are farmer samples and demo plots part of this module or of Farmer 360? Do they need QC, approval and Head Office dispatch, or only a light record? Who records the result, and does the agronomist use Salesforce?", why: "Farmer samples look handed over by the field team, so the full process would slow them down. Same as Farmer F-09 and F-14, Lead Q-11 and Opportunity O-11." },
+        { id: "SM-09", sub: "sr", q: "Samples were said to go to farmers, not dealers, yet dealers also ask for samples as marketing support. Which is right? Can a dealer ask for a sample through the portal?", why: "The two statements conflict. The answer decides whether the Dealer Portal needs a sample request screen." },
+        { id: "SM-10", sub: "sr", q: "How many sample requests do you expect each month, and how many products in each? Is any tool or Excel sheet used for samples today?", why: "Sample management was described as not in use today (to confirm). Volume and any old data decide the screens, reports and migration." },
+        { id: "SM-11", sub: "sp", q: "Is the sample also created in SAP, for example as a free-of-charge order or delivery that moves stock? If yes, who creates it, and should Salesforce receive the SO number, OBD number, OBD date and batch number from SAP, or will users type them?", why: "The agreed SAP interface list has no sample order, delivery or batch. A new interface is extra scope. If users type the numbers, mistakes are likely." },
+        { id: "SM-12", sub: "sp", q: "Please confirm the ten stages and what each one means. The list has no QC stage: is In Process the QC stage? Does QC come first and approval after, or the other way round?", why: "The request path names QC, approval and dispatch, but the stage list shows only approval and dispatch states. We need one exact path." },
+        { id: "SM-13", sub: "sp", q: "Who approves a sample: the QC team, the Sales Head, the BD head, or each in turn? Is approval given for each product line? What limits apply by quantity or value, and how many days does an approver have?", why: "Partially Approved needs approval on each line. Limits are needed to build the chain and the reminders." },
+        { id: "SM-14", sub: "sp", q: "Do QC staff use Salesforce? How many are they, and which licence would they have? If they do not, how should QC take part: by email, or entered by sales?", why: "QC staff must be licensed users to act in Salesforce (needs verification). Licences are not yet procured, so this affects cost." },
+        { id: "SM-15", sub: "sp", q: "Is the batch number needed on every request, or only for some request types or products? Who enters it?", why: "The scope says mandatory before the QC move, if required. The rule must be exact to build the check." },
+        { id: "SM-16", sub: "sp", q: "Why would a sample go to the Head Office first: repacking, labelling, or sending in groups? Who dispatches from there? After how many days should the reminder go out, to whom, and does it repeat?", why: "Needed to build the Head Office reminder and the escalation." },
+        { id: "SM-17", sub: "sp", q: "Which couriers do you use? Do you type the tracking link, or should it be built from the courier and the tracking number? Do you want automatic tracking updates?", why: "A link built from a pattern is simple. Automatic tracking updates need an integration that is not in the agreed scope." },
+        { id: "SM-18", sub: "sp", q: "What must the customer dispatch email contain, and which documents go with it (COA, specification sheet, technical document)? Must the NDA be signed before technical documents are sent?", why: "No pricing or technical data goes to a B2B lead before the NDA (to confirm). Email attachments have size limits (needs verification)." },
+        { id: "SM-19", sub: "sp", q: "Registered products are ordered after testing, but unregistered ones go through a trial and payment review. What is that review? Does it add a payment step or a different stage to the sample?", why: "It could mean a paid sample, which the stage path does not cover today." },
+        { id: "SM-20", sub: "sf", q: "Who records the customer's feedback: the sales owner, the technical team or the customer? Is it given for each product or for the whole request? Which results do you want, such as Accepted, Rejected and Retest, and after how many days should a reminder go out?", why: "Reports on accepted and rejected products need feedback on each line. The days are needed for the reminder." },
+        { id: "SM-21", sub: "sf", q: "How is sample-to-order conversion counted: by deal, by customer or by product? Within how many days after the sample is accepted?", why: "By deal is simple. By product needs extra build (needs verification)." },
+        { id: "SM-22", sub: "sf", q: "Which sample reports do you want first? Should region come from the Account territory? Do you have a Tableau licence?", why: "Decides report design and cost. The agreed scope names a dashboard for samples, quotes and cases." }
+      ]
+    },
+    { id: "exp", no: "09", icon: "🚢", status: "coming", name: "Export",
+      tagline: "Coming after Sample Management", summary: "" }
   ]
 };
 
