@@ -243,7 +243,7 @@ footer{background:var(--p1);color:#cfc3ee;text-align:center;padding:30px 20px;fo
    ===================================================================== */
 window.KB_DOC = {
   company: { name: "Creatique", rest: "Technologies", tagline: "YOU DREAM. WE DELIVER." },
-  project: { client: "Kan Biosys", version: "Draft 0.9", date: "1 Dec 2026" },
+  project: { client: "Kan Biosys", version: "Draft 0.9", date: "2 Dec 2026" },
 
   hero: {
     pill: "Digital Transformation Proposal",
@@ -4169,6 +4169,512 @@ window.KB_DOC = {
         { id: "AG-12", sub: "af", q: "Who is told for each alert: the owner, the account manager, the manager? Should the email to the customer contact go automatically, or after a person checks it? What should it say, and in which language?", why: "Customer emails need approved content. The agreed scope says content and process are still to be finalised. A wrong automatic email to a customer is hard to take back." },
         { id: "AG-13", sub: "rp", q: "Do you want a separate agreement dashboard, or an Agreement section inside the Management Sales Overview dashboard? Which of the reports do you need first?", why: "The eight dashboards in the agreed scope have no agreement dashboard. A new one is extra work." },
         { id: "AG-14", sub: "rp", q: "Do you want a reminder before an agreement expires? If yes, how many days before, and who gets it?", why: "The agreed scope asks for an expiry report, not a reminder. A reminder is small to build, but it is not agreed." }
+      ]
+    },
+
+    /* =================================================================
+       MODULE 12: SAP INTEGRATION
+       "Agreed" = in the agreed scope. "(to confirm)" = raised in discussions, not yet agreed.
+       "(needs verification)" = a Salesforce feature, limit or price we have not confirmed.
+       Structure: Module > 3 sub-modules > parts.
+       This module holds the technical side of every Salesforce and SAP link in one place.
+       The business use of the data stays in the module that uses it (Dealer 360, Product Management,
+       Dealer Portal, Opportunity, Quotation, Agreement).
+       ================================================================= */
+    {
+      id: "sap", no: "12", icon: "🔗", status: "active",
+      name: "SAP Integration",
+      tagline: "How Salesforce and SAP talk to each other: new dealers, master data, orders, credit and billing, with every failure visible",
+      summary:
+        "SAP stays the owner of dealer, product, price, stock, credit, billing and payment data. Salesforce is where field staff, the call centre and dealers work. " +
+        "This module joins the two. Sixteen links are in the agreed list. Two go from Salesforce to SAP: a new dealer and a new order. Fourteen bring data from SAP into Salesforce: dealer, product and price data, stock, " +
+        "the SAP order number, order status, dispatch and delivery, credit, invoices, payments, returns and credit and debit notes. " +
+        "Every call is written to a log, and a failure is shown with its reason so it can be fixed and sent again. " +
+        "The business use of this data is described in the modules that use it. This module holds the technical side in one place: what moves, which way, how often, what happens when SAP is down, and who fixes what. " +
+        "The SAP interface type, the exact fields and the timing are not agreed yet. They are finalised with the SAP team before development, so they are marked (to confirm).",
+
+      ui: {
+        typesTab: "Who is involved",
+        typesTag: "Who is involved",
+        typesTitle: "Five groups, <em>one connection</em>",
+        typesSub: "Two systems and two teams. Each group owns a different part of the link, and nobody works alone.",
+        typeLabels: ["Who", "What they do", "What they own", "Result"],
+        pathsTitle: "Three journeys, <em>side by side</em>",
+        pathsSub: "Every link starts with an agreed connection, then follows the journey it is for: a new dealer, an order, or money data coming back from SAP. Steps run top to bottom. Click any step for details.",
+        split: "what the data is decides the journey"
+      },
+
+      types: [
+        { id: "sapt", name: "Kan Biosys SAP team and SAP partner", color: "#b45309", icon: "🏭",
+          who: "The people who run SAP and open its interfaces",
+          source: "Open and keep the SAP interfaces, set the SAP side of the field mapping, create a dealer code where it is not automatic, and fix SAP-side errors",
+          owner: "SAP data, SAP mapping and SAP business checks",
+          end: "SAP answers every call, or says clearly why it cannot" },
+        { id: "crt", name: "Creatique", color: "#2563eb", icon: "🛠",
+          who: "The team that builds the Salesforce side",
+          source: "Build the calls, the log, the retry, the screens and the reports on the Salesforce side, and test end to end with the SAP team",
+          owner: "Salesforce-side integration, error visibility and the agreed retry",
+          end: "Every failure is visible and can be sent again" },
+        { id: "fin", name: "Sales Coordination, Sales Accounts and Finance", color: "#7c3aed", icon: "🗂️",
+          who: "The back-office teams that approve dealers and watch money",
+          source: "Approve new dealers, check credit data, watch failed orders and correct business data such as credit limit or dealer details",
+          owner: "Business data fixes, together with the SAP team",
+          end: "Business errors are cleared fast" },
+        { id: "usr", name: "Field rep, managers and dealers", color: "#15803d", icon: "📱",
+          who: "MDO, TM, DM, area and regional managers, and dealer users on the portal",
+          source: "See SAP numbers on the dealer screen, place orders and follow their status",
+          owner: "Nothing in SAP. They read it and start orders",
+          end: "No phone call to head office for a number" },
+        { id: "adm", name: "Salesforce admin", color: "#475569", icon: "🧰",
+          who: "The nominated Kan Biosys administrator after handover",
+          source: "Read the integration log, retry failed calls and switch a sync on or off",
+          owner: "The integration log and the retry button",
+          end: "A problem is found in minutes, not after a dealer calls" }
+      ],
+
+      connects: [
+        { n: "Lead Management (Module 01)", d: "A qualified dealer lead becomes a SAP dealer. The duplicate check uses the SAP code" },
+        { n: "Dealer 360 (Module 02)", d: "Onboarding ends with the SAP dealer code. Credit, outstanding, ageing, invoices and orders on the dealer screen come from SAP (sub-modules 2, 6 and 8)" },
+        { n: "Product Management (Module 04)", d: "Product and price sync (sub-module 2) uses the same link and the same log. The business rules stay in Product Management" },
+        { n: "Dealer Portal (Module 05)", d: "Order submit, order status and the credit check use the same live link (DP-08, DP-11)" },
+        { n: "Opportunity and Quotation (Modules 06 and 07)", d: "A won deal or an accepted quote becomes an order in SAP. A new B2B or export customer needs a SAP customer code first (O-19, QT-22)" },
+        { n: "Sample Management (Module 08)", d: "A sample may also create a SAP document. That link is not in the agreed list (SM-11)" },
+        { n: "Sales / Volume Agreement (Module 11)", d: "Actual volume can come from SAP billing lines (AG-08)" },
+        { n: "Agentforce and AI (Module 10)", d: "A WhatsApp order goes to SAP through the same order link" },
+        { n: "Other Integration (Module 13)", d: "Messages such as payment received or order dispatched need news from SAP, and are sent through WhatsApp and Marketing Cloud" }
+      ],
+
+      /* ---------- sub-modules: 3 only, with the detail in the parts ---------- */
+      subModules: [
+        {
+          id: "md", no: 1, name: "Master Data and Dealer Creation",
+          short: "Bring dealer, product, price and stock data from SAP, and send new dealers to SAP.",
+          purpose: "SAP owns the master data. Salesforce receives it, so every user works with the same dealers, products and prices. New dealers go the other way: a qualified prospect is sent to SAP and comes back with a customer code.",
+          points: [
+            "SAP is the owner of dealer, product, price and stock data. Salesforce holds a working copy, and also holds what SAP does not: territory, employee mapping, farmers, dealer levels and visits.",
+            "The SAP customer code is the main outside key for a dealer, and the SAP material code is the key for a product.",
+            "Declarative first: Named Credentials, and Flow or External Services for single calls. Loads of thousands of dealers or products are better as a scheduled job (code) or through middleware. The right choice needs verification once the SAP interface type is known (SI-01).",
+            "Third-party, middleware and connector cost is for Kan Biosys under the agreed assumptions."
+          ],
+          parts: [
+            { n: "1.1 Prospect to SAP Dealer", w: "A qualified prospect becomes a SAP dealer and gets a customer code.",
+              u: "Nothing, once every check is approved. If creation fails, fixes the data and sends it again.",
+              s: "Sends the approved dealer details to SAP and shows Pending SAP Creation. Saves the SAP customer code on the dealer, sets the dealer to Active and tells the rep. A failure shows its reason and can be sent again. Hard copies still on the way do not stop the code (Dealer 360, 2.5).",
+              r: "If SAP has no interface for this, the fallback is a task for the SAP team, who type the code back as they do today. SAP compulsory fields such as payment terms and credit limit must be in the request (SI-02, SI-03)." },
+            { n: "1.2 Dealer and Account Master", w: "Dealer data from SAP: code, name, address and status.",
+              s: "Creates or updates the Account by SAP customer code on the agreed schedule. Active and Blocked follow SAP. Inactive, meaning no orders for a set period, is not a SAP status today, so Salesforce works it out from orders (rule to confirm). SAP never overwrites Salesforce-owned fields.",
+              r: "The first load covers about 2,500 dealers (to confirm). The employee and Taluka mapping for them sits in the current field app, not in SAP (SI-04, SI-05)." },
+            { n: "1.3 Product and Price Master", w: "The product list and the price lists from SAP.",
+              s: "Creates or updates products by SAP material code and price entries by price list. Prices are frozen for the year, so the price load is rare but large. Schemes change in shorter periods and are not list prices (to confirm).",
+              r: "Once a year was said in discussions, while the agreed list says scheduled or API. These differ (P-08, SI-07)." },
+            { n: "1.4 Stock", w: "Kan Biosys warehouse stock, so sales can see what is available.",
+              s: "Receives stock by product and warehouse on a schedule and shows it on the product and order screens. Stock at the dealer counter is not here: dealers' own accounting systems are not connected, and the dealer stock statement is uploaded instead (Dealer 360, 5.2).",
+              r: "Pune is the main warehouse and there are others. Whether stock only shows, or also warns or stops an order, is open and a stop needs a live check (SI-06)." }
+          ],
+          outcome: "Dealers, products, prices and stock match SAP, and a new dealer gets a SAP code without retyping.",
+          q: ["SI-01", "SI-02", "SI-03", "SI-04", "SI-05", "SI-06"]
+        },
+        {
+          id: "od", no: 2, name: "Orders and Money Data",
+          short: "Send orders to SAP, then bring back the order number, status, credit, invoices and payments.",
+          purpose: "An order starts in Salesforce and ends as an official sales order in SAP. After that SAP sends back its number and status, and later the invoices, payments and the credit position.",
+          points: [
+            "Salesforce starts the order. SAP owns the official sales order, invoices, payments, credit and ageing.",
+            "The Salesforce Order ID goes into the agreed SAP sales order reference field with no retyping, so the two systems can be matched automatically.",
+            "Order checks need a live link: dealer status, credit and, if agreed, stock. With no network the rep can only draft the order. What happens when SAP is down is a decision (SI-12).",
+            "Money data is large: thousands of dealers, and many invoice and payment lines. We recommend keeping headers and totals in Salesforce, lines for a short window, and PDF copies as links from SAP (needs verification) (SI-14).",
+            "Salesforce works out as little as possible. SAP records the discounts and credit notes, and Salesforce shows them."
+          ],
+          parts: [
+            { n: "2.1 Check Before the Order", w: "Is this dealer allowed to order, and is there enough credit?",
+              u: "Sees a clear reason if the order cannot go.",
+              s: "Reads the dealer status and available credit from SAP before submit. A blocked dealer or a credit shortfall stops the order with a plain reason. Only orders that pass go to SAP.",
+              r: "Today a blocked dealer can still place an order, but it cannot be billed. The agreed scope says Salesforce stops the order. These differ (SI-09, same as D-28 and DP-08)." },
+            { n: "2.2 Send the Order to SAP", w: "The order becomes an official SAP sales order.",
+              s: "Sends the order and its lines when it is submitted, with the Salesforce Order ID in the SAP reference field. Orders from the rep, the Dealer Portal, WhatsApp and a won deal all use this one link.",
+              r: "A retry must never create a second SAP order (SI-10). If Salesforce and SAP show different prices, which one wins must be decided (SI-11)." },
+            { n: "2.3 SAP Order Number, Status and Dispatch", w: "What happened to the order after it left Salesforce.",
+              s: "Saves the SAP order number on the order when SAP creates it. Then brings in status, dispatch and delivery on the agreed schedule and shows them on the order, the dealer and the portal.",
+              r: "How often: live, every 15 minutes, hourly or daily? Discussions gave different answers (SI-07, same as DP-11)." },
+            { n: "2.4 Credit, Outstanding and Ageing", w: "The dealer's money position.",
+              s: "Receives credit limit, credit status, outstanding and ledger for each dealer. Shows credit and the seven ageing zones on Dealer 360 with the time of the last refresh. The zones drive the alerts.",
+              r: "Two kinds of credit block were mentioned, and the second was not clear to us. SAP should send the ageing totals, not invoice dates for Salesforce to work out (SI-13, same as D-22)." },
+            { n: "2.5 Invoices, Credit Notes, Returns and Payments", w: "The billing and payment records behind the dealer's account.",
+              s: "Receives invoice headers and lines, credit and debit notes, returns, payment receipts and clearing, and payment and ageing by invoice. Shows PDF copies of invoices and credit notes through a link from SAP. Uses this data for net paid purchases and the Dealer Operating Funnel rules.",
+              r: "How many months to show, and whether lines are stored, is open (SI-14, same as D-24 and DP-15). Starting a return from Salesforce would be a new link to SAP that is not in the agreed list (SI-15)." },
+            { n: "2.6 Payment Received Message (to confirm)", w: "Tell the dealer when a payment is posted.",
+              s: "When SAP posts a payment, Salesforce gets the news and sends a message by WhatsApp or email (see Module 13).",
+              r: "Needs SAP to push the news instead of waiting for a schedule. Payments by bank transfer or UPI reach SAP through the dealer's virtual account ID. That is bank and SAP work, and Salesforce only receives the result (SI-08, SI-16)." }
+          ],
+          outcome: "An order reaches SAP once, its status comes back, and the dealer's money position shows without a phone call.",
+          q: ["SI-07", "SI-08", "SI-09", "SI-10", "SI-11", "SI-12", "SI-13", "SI-14", "SI-15", "SI-16"]
+        },
+        {
+          id: "er", no: 3, name: "Errors, Retry and Reconciliation",
+          short: "See every call, fix failures, and prove Salesforce and SAP agree.",
+          purpose: "Every call between the two systems is recorded. A failure is shown with its reason and sorted into the right kind, so the right team fixes it. Salesforce and SAP are compared, so a missing order is found before the dealer calls.",
+          points: [
+            "Creatique builds the Salesforce side: logging, error visibility and the agreed retry. The SAP team owns the SAP interface, the SAP mapping, SAP checks and SAP data issues.",
+            "Field mapping, end-to-end testing, reconciliation and UAT are done together by both teams.",
+            "Declarative first: an Integration Log object, Flow for alerts and retry buttons, and reports and the agreed Orders and SAP Integration Status dashboard. A timed retry may need code (needs verification).",
+            "This is built once and used by every SAP link, including the product and price sync in Product Management (sub-module 2)."
+          ],
+          parts: [
+            { n: "3.1 Integration Log", w: "A record of every call.",
+              u: "The admin opens the log and filters by link, status or record.",
+              s: "Saves link type, direction, the Salesforce record, the SAP document number, the request or correlation ID, status, error message, retry count and last retry date.",
+              r: "How long to keep the log is open, because it grows fast (SI-17)." },
+            { n: "3.2 Two Kinds of Failure", w: "Is it technical, or is it the data?",
+              u: "Sales Coordination or Finance fix a business error at the source. The admin watches the technical ones.",
+              s: "A technical failure (SAP down, timeout, network) is marked as retryable. A business failure (blocked customer, missing material code, wrong data) must be fixed in SAP or Salesforce first, and only then sent again. The record shows plain words, not codes.",
+              r: "SAP error texts need to be turned into plain messages by the SAP team (SI-17)." },
+            { n: "3.3 Retry", w: "Send it again.",
+              u: "The admin or the record owner clicks Retry on a failed record.",
+              s: "Retries technical failures by itself, with a limit on tries and a wait between them, then raises an alert. Business failures are retried by hand after the fix. A retry never creates a duplicate.",
+              r: "Number of tries and the wait are open (SI-17). Duplicate protection needs SAP to recognise a repeat (SI-10)." },
+            { n: "3.4 Reconciliation", w: "Do both systems agree?",
+              s: "Compares Salesforce orders with SAP sales orders using the Salesforce Order ID. Flags orders sent but not found in SAP, orders that differ, and orders stuck in one status. Compares dealer, product and price counts after each load.",
+              r: "How often, what difference is acceptable and who owns it are open (SI-18)." },
+            { n: "3.5 Alerts and Dashboard", w: "Who is told, and where to look.",
+              s: "Tells the admin and Sales Coordination when failures pass a limit. Feeds the Orders and SAP Integration Status dashboard, which is in the agreed scope.",
+              r: "Who gets which alert, and at what level, is open (SI-18)." }
+          ],
+          outcome: "No failure is hidden, the right team fixes it, and both systems are proven to match.",
+          q: ["SI-17", "SI-18"]
+        }
+      ],
+
+      /* ---------- journey paths ---------- */
+      flow: {
+        start: {
+          name: "Every SAP link starts here", color: "#475569",
+          steps: [
+            { id: "sx1", t: "SAP stays the owner", sub: "md", d: "SAP owns dealer, product, price, stock, credit, billing and payment data. Salesforce works from a copy and adds its own fields." },
+            { id: "sx2", t: "Connection agreed with the SAP team", sub: "md", q: ["SI-01"], d: "The interface type, sign-in method, test system, field mapping and response format are agreed before development starts." },
+            { id: "sx3", t: "Each link tested and signed off", sub: "er", d: "Both teams test every link from end to end, then sign it off in UAT." }
+          ]
+        },
+        lanes: [
+          {
+            id: "dealer", name: "Dealer journey", color: "#2563eb", icon: "🏪",
+            outcome: "A dealer with a SAP code, kept up to date from SAP",
+            steps: [
+              { id: "sd1", t: "Prospect approved for SAP", sub: "md", d: "Every digital check is approved in Dealer 360. Hard copies still pending do not stop the code." },
+              { id: "sd2", t: "Dealer request sent to SAP", sub: "md", q: ["SI-02"], d: "The approved dealer details go to SAP. The dealer shows Pending SAP Creation." },
+              [
+                { id: "sd3", t: "SAP creates the dealer", sub: "md", d: "SAP applies its own checks and creates the customer and its code." },
+                { id: "sd4", t: "Salesforce shows the status", sub: "md", d: "The rep and Sales Coordination see the status. If there is no interface, the SAP team gets a task and types the code back." }
+              ],
+              { id: "sd5", t: "SAP code saved on the dealer", sub: "md", q: ["SI-03"], d: "The code is saved on the Account and becomes the main outside key." },
+              { id: "sd6", t: "Dealer set to Active, rep told", sub: "md", d: "The mapped rep is told that the dealer is ready to order." },
+              { id: "sd7", t: "Changes in SAP flow in", sub: "md", q: ["SI-05"], d: "Name, address and status changes arrive on the agreed schedule. Salesforce-owned fields are never overwritten." }
+            ]
+          },
+          {
+            id: "order", name: "Order journey", color: "#15803d", icon: "🛒",
+            outcome: "An official SAP order, with its number and status shown back",
+            steps: [
+              { id: "so1", t: "Order submitted in Salesforce", sub: "od", d: "From the rep, the Dealer Portal, WhatsApp or a won deal. All use one link." },
+              { id: "so2", t: "Live check with SAP", sub: "od", q: ["SI-09", "SI-12"], d: "Dealer status and credit, and stock if agreed. If a check fails, the order stops with a plain reason." },
+              { id: "so3", t: "Order sent with the Salesforce Order ID", sub: "od", q: ["SI-10", "SI-11"], d: "SAP creates the order and keeps the Salesforce Order ID in its reference field. A repeat must not create a second order." },
+              [
+                { id: "so4", t: "SAP order number saved on the order", sub: "od", d: "The number comes back as soon as SAP creates the order." },
+                { id: "so5", t: "Call written to the log", sub: "er", d: "Success or failure, with the reason and the retry count." }
+              ],
+              { id: "so6", t: "Status, dispatch and delivery brought in", sub: "od", q: ["SI-07"], d: "On the agreed schedule. Shown on the order, the dealer and the portal." },
+              { id: "so7", t: "Invoice arrives later", sub: "od", d: "When SAP bills the order, the invoice and its PDF link reach the dealer record." }
+            ]
+          },
+          {
+            id: "money", name: "Money journey", color: "#7c3aed", icon: "💰",
+            outcome: "The dealer's money position and billing records, without a phone call",
+            steps: [
+              { id: "sm1", t: "SAP posts an invoice, payment or credit note", sub: "od", d: "All money records are made in SAP. Salesforce never creates them." },
+              { id: "sm2", t: "Data brought into Salesforce", sub: "od", q: ["SI-07"], d: "On the agreed schedule. Payments may come by event (to confirm)." },
+              [
+                { id: "sm3", t: "Credit, outstanding and ageing updated", sub: "od", q: ["SI-13"], d: "Shown on Dealer 360 with the time of the last refresh, in seven ageing zones." },
+                { id: "sm4", t: "Invoice and credit note copies linked", sub: "od", q: ["SI-14"], d: "PDF copies open from SAP. Salesforce does not work them out." }
+              ],
+              { id: "sm5", t: "Levels and alerts use the data", sub: "od", d: "Net paid purchases, payment speed and returns feed the Dealer Operating Funnel rules, and the alerts and escalations in Dealer 360." },
+              { id: "sm6", t: "Payment received message (to confirm)", sub: "od", q: ["SI-08", "SI-16"], d: "The dealer is told when a payment is posted, by WhatsApp or email." }
+            ]
+          }
+        ],
+        engine: {
+          name: "Log, retry and compare: run behind every step", color: "#b45309",
+          steps: [
+            { id: "se1", t: "Every call written to the log", sub: "er", d: "Link, direction, Salesforce record, SAP document, request ID, status, error and retry count." },
+            { id: "se2", t: "Failure sorted: technical or business", sub: "er", q: ["SI-17"], d: "Technical: SAP down, timeout or network. Business: blocked customer, missing code or wrong data." },
+            { id: "se3", t: "Retry, or fix and send again", sub: "er", d: "Technical failures retry by themselves up to a limit. Business failures are fixed at the source first." },
+            { id: "se4", t: "Salesforce and SAP compared", sub: "er", q: ["SI-18"], d: "Orders sent are matched to SAP sales orders by the Salesforce Order ID. Differences raise an alert." }
+          ]
+        }
+      },
+
+      /* ---------- questions ---------- */
+      questions: [
+        { id: "SI-01", sub: "md", q: "Which SAP system and version do you run? Which interfaces can the SAP team open for us (for example OData services, BAPI, IDoc or file transfer)? Is there middleware between SAP and Salesforce? Is there a SAP test system, and how will the link be secured (for example a VPN or an allowed IP list)?", why: "Everything in this module depends on it. The Salesforce tools, the effort and the cost change with the SAP interface type. A technical talk with the SAP coordinators was planned, and we have no interface details yet. Middleware or connector cost is for Kan Biosys under the agreed assumptions." },
+        { id: "SI-02", sub: "md", q: "Can SAP create a dealer when Salesforce sends the details, or will the SAP team keep creating the code by hand from a form, as today? Which SAP fields are compulsory (for example payment terms, credit limit, sales area), and who gives each value? Where should the rule 'first three orders on cash' be held: SAP, Salesforce, or both?", why: "The SAP team creates codes from an Excel format today. If SAP has no interface for this, the fallback is a task for the SAP team, who type the code back. A request with a missing compulsory field fails." },
+        { id: "SI-03", sub: "md", q: "Is the same request used for B2B and export customers and for sub-dealers? Who creates their SAP code, how long does it take, and can an order be saved before the code exists?", why: "An order cannot reach SAP without a customer code. Dealer 360 (D-04, D-06) and Opportunity (O-19) ask this from other angles. Decide once." },
+        { id: "SI-04", sub: "md", q: "For the first load of existing dealers (about 2,500 today), which sources will be used: the SAP customer master, the current field app, or both? Where does the dealer-to-employee and Taluka mapping come from?", why: "SAP holds the code, name and address. The employee and Taluka mapping is kept in the current field app, not in SAP. A wrong first load puts dealers under the wrong rep. The duplicate check uses SAP code, GST and PAN (D-02)." },
+        { id: "SI-05", sub: "md", q: "Which dealer fields does SAP own, and which does Salesforce own? Can a Salesforce user change a SAP-owned field? Should a SAP update ever overwrite a value changed in Salesforce?", why: "The agreed scope says SAP owns the dealer master. Without a field-by-field list, a sync can overwrite territory, owner or level and cause disputes." },
+        { id: "SI-06", sub: "md", q: "Should SAP stock only be shown, or should it also warn or stop an order when stock is short? Which warehouses count (Pune is the main one), and do you need batch and expiry dates?", why: "Stock visibility depends on SAP data and support (agreed assumption). A stop needs a live SAP check on every order. Near-expiry products carry extra discounts, so batch and expiry may matter. Stock at the dealer counter is not in SAP: dealers send a statement (Dealer 360, 5.2)." },
+        { id: "SI-07", sub: "od", q: "For each link, how fresh must the data be: live, every 15 minutes, hourly, daily or yearly? Please answer for dealer master, product, price, stock, order status, dispatch, credit and outstanding, invoices and payments.", why: "The discussions gave different answers: order status after about an hour, SAP data every 15 minutes, product and price once a year, and credit live before an order. Faster means more SAP calls and more cost. P-08, D-22 and DP-11 ask the same. Decide once." },
+        { id: "SI-08", sub: "od", q: "Can SAP push news when a payment is posted, an order is created or goods are dispatched? If not, is a check every few minutes acceptable for the messages dealers should get?", why: "A message such as payment received needs near-instant news from SAP. A schedule makes it late. A push is not in the agreed list and needs SAP work (needs verification)." },
+        { id: "SI-09", sub: "od", q: "When a dealer is Blocked, what should happen to a new order: stop it in Salesforce, or accept it and let SAP stop the billing? What exactly is a block: outstanding over 120 days, a credit limit, or both?", why: "Today a blocked dealer can still place an order, but it cannot be billed. The agreed scope says Salesforce stops the order. These differ. Dealer 360 (D-28) and the portal (DP-08) ask the same. Decide once." },
+        { id: "SI-10", sub: "od", q: "Which SAP field will hold the Salesforce Order ID? What should SAP do if the same Order ID arrives twice: refuse it, or return the order it already made?", why: "A retry after a timeout must never create a second SAP order, so SAP must be able to recognise a repeat. The Order ID in the SAP reference field also lets both sides be matched automatically." },
+        { id: "SI-11", sub: "od", q: "Who works out the final order value: Salesforce or SAP? If SAP prices the order again and the figure differs, which one wins, and what does the rep see? Do lifting discount, cash discount and credit notes stay in SAP, with Salesforce only showing them?", why: "Prices are frozen for the year, but discounts depend on total litres and on schemes. Two systems working out the same discount will disagree sooner or later. Dealer 360 (D-25) asks where the discount rules live." },
+        { id: "SI-12", sub: "od", q: "If SAP is down or slow, what should happen to an order: wait and send later, or stop? How long may an order wait? What should the rep and the dealer be told? Is there a planned maintenance window?", why: "Live checks and order creation need a connection (agreed assumption). Waiting keeps the field moving but risks old credit data. Stopping is safer but blocks work in the busy season." },
+        { id: "SI-13", sub: "od", q: "Should SAP send the ageing total for each zone, or invoice dates so Salesforce works out the zones? Two kinds of credit block were mentioned in the discussions, and the second was not clear to us. What are they, and which SAP field shows each?", why: "We recommend that SAP sends the totals, because two systems working out ageing will disagree. The agreed scope also uses payment data for dealer level rules, which may need invoice-level data." },
+        { id: "SI-14", sub: "od", q: "How many orders a day do you expect once all dealers are live (the discussions said about 400 to 500 orders a month today)? How many invoices and payment lines a month? How many months of invoice lines must Salesforce show, and can invoice and credit note copies come as PDF links from SAP?", why: "Storing all invoice lines for thousands of dealers is heavy and costs storage (needs verification). We recommend headers and totals in Salesforce, lines for a short window, and PDFs as links. D-24 and DP-15 ask the same. Daily call limits also depend on the edition and licences (needs verification)." },
+        { id: "SI-15", sub: "od", q: "Should a sales return be started in Salesforce and sent to SAP, or only be shown in Salesforce after SAP records it? Who approves, and what are the rules for damaged goods, expired goods and the retention charge?", why: "The agreed list only brings returns from SAP into Salesforce. Starting a return in Salesforce would be a new link and may need a change request. The discussions said returns must be started only through the system. The return rate feeds dealer levels. Same as DP-16 and AI-14." },
+        { id: "SI-16", sub: "od", q: "How do dealer payments reach SAP today: bank transfer, UPI or cheque, through a virtual account ID? Who posts a collection that a rep records in the field? Who should tell the dealer that a payment was received: SAP, Salesforce or the bank?", why: "The discussions said a virtual ID for each dealer maps bank payments into SAP, and that dealers should be told when a payment is posted. That is bank and SAP work, and Salesforce only receives the result. A rep's recovery entry still needs someone to post it (D-23)." },
+        { id: "SI-17", sub: "er", q: "Who reads and fixes each kind of failure? Can the SAP team turn SAP error texts into plain messages? How many automatic retries, with what wait between them, and how long should the log be kept?", why: "The agreed split: Creatique owns the Salesforce side, logging and the agreed retry. The SAP team owns the interface, SAP mapping, SAP checks and SAP data issues. Business errors must be fixed at the source before a retry. The log grows fast, so a keep period is needed." },
+        { id: "SI-18", sub: "er", q: "How often should Salesforce and SAP be compared: daily or weekly? What difference is acceptable, who owns each difference, and who gets the alert: the admin, Sales Coordination or Finance?", why: "Reconciliation is part of the agreed work and is done by both teams. A missing order is cheaper to find the same day than when the dealer calls. The Orders and SAP Integration Status dashboard is in the agreed scope." }
+      ]
+    },
+
+    /* =================================================================
+       MODULE 13: OTHER INTEGRATION
+       Every link that is not SAP.
+       "Agreed" = in the agreed scope: Marketing Cloud, Outlook email and calendar, WhatsApp for Agentforce, Tableau Cloud.
+       "(to confirm)" = raised in discussions, not yet agreed: GST check, licence check, credit check, satellite farm portal, loyalty tool.
+       "(needs verification)" = a Salesforce feature, limit or price we have not confirmed.
+       Structure: Module > 3 sub-modules > parts.
+       ================================================================= */
+    {
+      id: "other", no: "13", icon: "🔌", status: "active",
+      name: "Other Integration",
+      tagline: "Every connection that is not SAP: GST and licence checks, the satellite farm portal, WhatsApp, Marketing Cloud, Outlook, Tableau and the tools already in use",
+      summary:
+        "This module covers every outside link except SAP. Only four are in the agreed scope: Marketing Cloud (three journeys, with SMS, WhatsApp and email), Outlook email and calendar, WhatsApp for the AI agent, and Tableau Cloud. " +
+        "Three others came up in discussions and are not agreed yet, so they are marked (to confirm): the Indian GST portal check for new dealers, the satellite farm portal that gives farmer farm and crop data, and a loyalty and cashback tool. " +
+        "Licence and credit checks for dealers were also raised. The module groups them into three sub-modules: dealer checks, farm data and satellite portal, and messaging, marketing and other tools. " +
+        "The simplest link comes first: a button that opens the official site, or a file upload. A live link follows only when the provider offers a usable interface and the cost is agreed. " +
+        "Third-party and provider cost is for Kan Biosys under the agreed assumptions, and anything not in the agreed scope may need a separate estimate.",
+
+      ui: {
+        typesTab: "Who is involved",
+        typesTag: "Who is involved",
+        typesTitle: "Five groups, <em>many small links</em>",
+        typesSub: "Each outside tool has a different owner. The link is only useful if that owner is named and agrees.",
+        typeLabels: ["Who", "What they do", "What they own", "Result"],
+        pathsTitle: "Three journeys, <em>side by side</em>",
+        pathsSub: "Dealer checks before SAP, farm data from the satellite portal, and messages out to dealers and farmers. Steps run top to bottom. Click any step for details.",
+        split: "what the link is for decides the journey"
+      },
+
+      types: [
+        { id: "bo", name: "Sales Coordination, Licensing, Finance and the credit partner", color: "#7c3aed", icon: "🗂️",
+          who: "The teams that approve new dealers and check their papers and credit",
+          source: "Run the GST, licence and credit checks and keep the proof",
+          owner: "The decision to approve or reject a dealer",
+          end: "A dealer is checked once, with proof saved" },
+        { id: "agr", name: "Agronomy and demand generation", color: "#15803d", icon: "🌱",
+          who: "The team that advises farmers and watches crops",
+          source: "Use farm and crop results to advise, and own the farm data rules",
+          owner: "Farm data meaning and advice",
+          end: "Advice is based on real farm data" },
+        { id: "mkt", name: "Marketing and call centre", color: "#2563eb", icon: "📣",
+          who: "The people who message dealers and farmers",
+          source: "Choose message content, run the three Marketing Cloud journeys and answer replies",
+          owner: "Message templates and consent",
+          end: "The right message reaches the right person once" },
+        { id: "prov", name: "Outside providers", color: "#b45309", icon: "🌐",
+          who: "The GST service, satellite portal company, WhatsApp provider, SMS provider and the loyalty tool vendor",
+          source: "Give an interface, keys, a test account and a price",
+          owner: "Their own system and its limits",
+          end: "A stable interface that Kan Biosys agrees to pay for" },
+        { id: "adm", name: "Salesforce admin", color: "#475569", icon: "🧰",
+          who: "The nominated Kan Biosys administrator after handover",
+          source: "Watch the integration log, renew keys and switch a link on or off",
+          owner: "Keys, the log and the on and off switch",
+          end: "A broken link is found early" }
+      ],
+
+      connects: [
+        { n: "Lead Management (Module 01)", d: "A lead from a website form or a campaign enters Salesforce through these links (Q-10)" },
+        { n: "Dealer 360 (Module 02)", d: "GST, licence and credit checks happen during dealer onboarding. Proof is saved on the dealer" },
+        { n: "Farmer 360 (Module 03)", d: "Farm and crop data from the satellite portal shows on farmer, plot and visit screens (sub-module 6, F-08)" },
+        { n: "Dealer Portal (Module 05)", d: "The website chatbot and website forms feed Salesforce through these links (DP-04)" },
+        { n: "Sample Management (Module 08)", d: "A courier link may be typed in or connected. The module asks how far to go (SM-17)" },
+        { n: "Agentforce and AI (Module 10)", d: "The AI agent uses WhatsApp and, if agreed, the weather source and the satellite portal (AI-01, AI-31)" },
+        { n: "SAP Integration (Module 12)", d: "Messages about payments or dispatch need news from SAP. This module only sends the message" }
+      ],
+
+      subModules: [
+        {
+          id: "gv", no: 1, name: "Dealer Checks: GST, Licences and Credit",
+          short: "Check a new dealer's GST number, licences and credit before it goes to SAP.",
+          purpose: "Today these checks are done by hand on outside sites. This sub-module puts them inside the onboarding steps, keeps the result and proof on the dealer, and decides how far to automate.",
+          points: [
+            "None of these three checks is in the agreed scope. They were raised in discussions, so all are (to confirm).",
+            "Start with the simplest version: a button that opens the official site, and a place to save the result and proof. A live check is added only when an official or paid interface exists (needs verification).",
+            "A government website built for people is not a stable interface. Using it by script can break without notice, so we do not recommend it.",
+            "A paid GST service has a cost per check or per month. Under the agreed assumptions, third-party cost is for Kan Biosys."
+          ],
+          parts: [
+            { n: "1.1 GST Check", w: "Confirm the dealer's GST number is real and active.",
+              u: "Enters the GST number. Sees the legal name and status, or opens the official site and saves the result.",
+              s: "Saves the GST number, the check result, the date and the proof on the dealer. A mismatch with the name given raises a flag. The result feeds the duplicate check that already uses GST and PAN.",
+              r: "Phase one: a button and a saved result, with no cost. Phase two: a paid API from a provider, with a monthly or per-check price (to confirm). The public portal is made for people, not for systems (OI-01)." },
+            { n: "1.2 Licence Check", w: "Confirm the fertiliser and insecticide licences are valid.",
+              u: "Enters the licence numbers and uploads the copies, or opens the state site and saves the result.",
+              s: "Saves licence type, number, state, expiry date and proof. Warns before expiry so Licensing can act.",
+              r: "Licences are issued by state authorities, and the sites differ by state and may have no usable interface (needs verification). A manual check with proof is likely to be the realistic version (OI-02)." },
+            { n: "1.3 Credit Check", w: "Check the dealer's credit standing before approval.",
+              u: "Opens the credit partner's page and saves the result.",
+              s: "Saves the credit result, the date and the proof. Feeds the approval step in Dealer 360.",
+              r: "The credit partner is Rubix (named in discussions). If they only give Kan Biosys a login, that is not an integration, and the link stays a manual step. An API needs their agreement and a price (to confirm) (OI-03)." }
+          ],
+          outcome: "A dealer is checked once, the proof is saved, and only then is it sent to SAP.",
+          q: ["OI-01", "OI-02", "OI-03"]
+        },
+        {
+          id: "sp", no: 2, name: "Farm Data and Satellite Portal (to confirm)",
+          short: "Bring farm, plot and crop results from the satellite portal into Farmer 360.",
+          purpose: "A satellite portal watches farms and gives results such as soil moisture, plant height and crop stress. Salesforce sends the plot and receives the results, so the rep and the AI agent can use real data.",
+          points: [
+            "The satellite portal is not in the agreed scope. It was raised in discussions as a way to get farmer farms and crop data. The whole sub-module is (to confirm).",
+            "We do not know which portal it is, who runs it, or whether it has an API (OI-04). Everything else depends on this.",
+            "Send as little as possible. A plot ID, a location, a crop and an area are enough. Do not send a farmer's name or mobile number (OI-08).",
+            "Start with a link that opens the portal from the plot. A live feed is a second step, and needs an API, keys and a price (needs verification)."
+          ],
+          parts: [
+            { n: "2.1 Farms and Plots", w: "Which farms are watched.",
+              u: "Marks a plot on the farmer record, or sees plots already in the portal.",
+              s: "Sends a plot ID, location, crop and area to the portal. Matches farms already in the portal with farmers in Salesforce, so the same farm is not created twice. A farm with no match goes to a review list.",
+              r: "Which side holds the master farm data, how farms are matched, and how many farms there are, are open (OI-05, same as F-05)." },
+            { n: "2.2 Results on Farmer, Plot and Visit", w: "What the portal found.",
+              u: "The rep sees the latest result before a farm visit.",
+              s: "Shows soil moisture, plant height, crop stress and a heat map on the farmer, plot and visit screens. Phase one is a link to the portal. Phase two brings key values into Salesforce, with the time of the last refresh.",
+              r: "Heat maps are pictures, so they stay in the portal and Salesforce links to them. How often results refresh is open, and every call costs (OI-06)." },
+            { n: "2.3 Weather and Disease Alerts (to confirm)", w: "Warn the farmer when conditions are risky.",
+              s: "Uses weather and satellite results with rules to raise an alert, and passes it to the rep or to the AI agent for advice.",
+              r: "Needs a weather source and clear rules from Agronomy. Wrong advice has a real cost for the farmer, so the first version tells the rep and does not message the farmer (OI-07, same as AI-18)." }
+          ],
+          outcome: "A farm is seen once, and the rep and the AI agent use real crop data.",
+          q: ["OI-04", "OI-05", "OI-06", "OI-07", "OI-08"]
+        },
+        {
+          id: "mt", no: 3, name: "Messaging, Marketing and Other Tools",
+          short: "WhatsApp, Marketing Cloud, Outlook, Tableau, loyalty and the tools already in use.",
+          purpose: "Everything else around Salesforce: how messages go out, how email and calendar join, how reports are shown, and what to do with the tools Kan Biosys already uses.",
+          points: [
+            "In the agreed scope: Marketing Cloud with three journeys (SMS, WhatsApp, email), Outlook email and calendar, WhatsApp for the AI agent, and Tableau Cloud.",
+            "Not agreed yet: a loyalty and cashback tool, a website chatbot and e-commerce events, and any link to the tools already in use. All are (to confirm).",
+            "WhatsApp, SMS and email providers charge per message. Cost depends on volume and is for Kan Biosys under the agreed assumptions (OI-15).",
+            "SAP data should reach messages through the SAP link in Module 12. Sending SAP data through Marketing Cloud on a timer was mentioned, and we do not recommend two paths for the same data (OI-10)."
+          ],
+          parts: [
+            { n: "3.1 WhatsApp", w: "Two-way messages with dealers and farmers.",
+              u: "Dealers and farmers send and receive messages. Staff see the thread on the record.",
+              s: "Sends template messages and logs each message and reply on the dealer or farmer. Passes dealer orders and farmer questions to the AI agent. Uses an approved provider (needs verification).",
+              r: "WhatsApp needs approved templates and opt-in. Which messages go first, and who owns the templates, are open (OI-09)." },
+            { n: "3.2 Marketing Cloud, SMS and Website", w: "Campaigns and the three agreed journeys.",
+              u: "Marketing builds the journeys. Contacts get SMS, WhatsApp or email.",
+              s: "Sends contact lists and events from Salesforce to Marketing Cloud, and takes opens, clicks and replies back. Website forms create leads. A chatbot and e-commerce events are possible later (to confirm).",
+              r: "A move from Mailchimp is to be evaluated. Marketing Cloud is paid and priced by contacts and sends (needs verification). SMS in India needs approved sender names and templates (OI-10, OI-16)." },
+            { n: "3.3 Outlook, Calendar and Email", w: "Email and meetings next to the record.",
+              u: "A rep sees emails and meetings on the dealer, farmer or deal, and books a visit from the calendar.",
+              s: "Joins Outlook email and calendar with Salesforce, so mails and events show on the record. A mail from a new address may create a lead (to confirm).",
+              r: "Gmail or Google Calendar users need a separate setup (needs verification). Which mail system each team really uses is open (OI-11)." },
+            { n: "3.4 Tableau Cloud", w: "Dashboards beyond what Salesforce shows.",
+              u: "Managers open Tableau dashboards from Salesforce.",
+              s: "Connects Tableau Cloud to Salesforce data so dashboards show dealer, order and sample trends. Shows the dashboard inside Salesforce.",
+              r: "Tableau needs its own licences and a plan for who builds dashboards. Which reports need Tableau, and which are fine as Salesforce reports, is open (OI-12)." },
+            { n: "3.5 Loyalty, Cashback and QR (to confirm)", w: "Rewards for dealers or farmers.",
+              s: "Receives points or cashback from a loyalty tool, and shows the balance on the dealer or farmer. QR scans can feed back as events.",
+              r: "The tool was written in the notes with a name we could not confirm. It is not in the agreed scope. Who owns the points and who pays for the tool are open (OI-13)." },
+            { n: "3.6 Existing Systems Around Salesforce", w: "What to do with the tools already in use.",
+              s: "The current field app runs next to Salesforce during the changeover, and then it is switched off. Dealer stock statements from the dealers' accounting tool are uploaded, not connected. Attendance and leave stay where they are unless agreed. A courier link is typed in or connected. Export items come with the later Export module.",
+              r: "Each extra link is extra work and extra cost. Mapping that sits only in the current field app must move before it is switched off (OI-14, same as Q-14)." }
+          ],
+          outcome: "Messages go out once through one channel, the tools agree, and nothing runs in two places.",
+          q: ["OI-09", "OI-10", "OI-11", "OI-12", "OI-13", "OI-14", "OI-15", "OI-16"]
+        }
+      ],
+
+      flow: {
+        start: {
+          name: "Every outside link starts here", color: "#475569",
+          steps: [
+            { id: "ox1", t: "Simplest link first", sub: "gv", d: "A button that opens the official site, or a file upload. A live link comes only if it is worth the cost." },
+            { id: "ox2", t: "Provider, keys and cost agreed", sub: "mt", q: ["OI-15"], d: "The provider gives an interface, keys and a test account. Kan Biosys agrees the price before development." },
+            { id: "ox3", t: "Only needed data leaves Salesforce", sub: "sp", q: ["OI-08"], d: "No name or mobile number goes out unless it is needed and the person has agreed." }
+          ]
+        },
+        lanes: [
+          {
+            id: "check", name: "Dealer check journey", color: "#2563eb", icon: "🏛️",
+            outcome: "A checked dealer, with proof saved, ready for SAP",
+            steps: [
+              { id: "oc1", t: "Prospect reaches the approval step", sub: "gv", d: "The dealer is qualified in Dealer 360 and ready for checks." },
+              { id: "oc2", t: "GST number checked", sub: "gv", q: ["OI-01"], d: "Phase one is a button and a saved result. A paid interface comes later (to confirm)." },
+              { id: "oc3", t: "Credit checked", sub: "gv", q: ["OI-03"], d: "The credit partner's result is saved with its date and proof." },
+              { id: "oc4", t: "Licences checked", sub: "gv", q: ["OI-02"], d: "Fertiliser and insecticide licences, with numbers, expiry dates and copies." },
+              { id: "oc5", t: "Result and proof saved", sub: "gv", d: "All results sit on the dealer. A failed check stops the dealer with a plain reason." },
+              { id: "oc6", t: "Approved, then sent to SAP", sub: "gv", d: "The SAP request and code come from the SAP Integration module (Module 12)." }
+            ]
+          },
+          {
+            id: "farm", name: "Farm data journey (to confirm)", color: "#15803d", icon: "🛰️",
+            outcome: "Real farm and crop data on the farmer, plot and visit screens",
+            steps: [
+              { id: "of1", t: "Plot saved on the farmer", sub: "sp", d: "Location, crop and area are saved in Farmer 360." },
+              { id: "of2", t: "Plot sent to the portal", sub: "sp", q: ["OI-05"], d: "Only a plot ID, location, crop and area. No name or mobile number." },
+              [
+                { id: "of3", t: "Portal watches the plot", sub: "sp", q: ["OI-04"], d: "The portal collects satellite results for the plot." },
+                { id: "of4", t: "Existing farms come in", sub: "sp", d: "Farms already in the portal are matched to farmers. Unmatched farms go to a review list." }
+              ],
+              { id: "of5", t: "Results come back", sub: "sp", q: ["OI-06"], d: "Soil moisture, plant height and crop stress. Heat maps stay in the portal and open from a link." },
+              { id: "of6", t: "Shown on farmer, plot and visit", sub: "sp", d: "The rep sees the latest result and its date before a visit." },
+              { id: "of7", t: "Alert and advice (to confirm)", sub: "sp", q: ["OI-07"], d: "Risky weather or crop stress raises an alert to the rep. The AI agent can pass on advice later." }
+            ]
+          },
+          {
+            id: "msg", name: "Message journey", color: "#7c3aed", icon: "💬",
+            outcome: "The right message, on the right channel, sent once",
+            steps: [
+              { id: "om1", t: "Event happens in Salesforce or SAP", sub: "mt", d: "A new lead, an order status, a payment, a visit or a campaign." },
+              { id: "om2", t: "Rule picks the channel and template", sub: "mt", q: ["OI-09"], d: "WhatsApp, SMS or email, with an approved template and the person's consent." },
+              [
+                { id: "om3", t: "Sent through the provider", sub: "mt", q: ["OI-16"], d: "WhatsApp provider, SMS provider or Marketing Cloud." },
+                { id: "om4", t: "Copy saved on the record", sub: "mt", d: "The message and its time are saved on the dealer, farmer or lead." }
+              ],
+              { id: "om5", t: "Reply or click comes back", sub: "mt", q: ["OI-10"], d: "Opens, clicks and replies update the record. A WhatsApp reply can go to the AI agent." },
+              { id: "om6", t: "Follow-up", sub: "mt", d: "A task for the rep, a next message, or the AI agent answers." }
+            ]
+          }
+        ],
+        engine: {
+          name: "Keys, consent, log and cost: run behind every step", color: "#b45309",
+          steps: [
+            { id: "oe1", t: "Keys kept safe", sub: "mt", d: "Sign-in details sit in Named Credentials, not in code or on screen (needs verification for each provider)." },
+            { id: "oe2", t: "Consent checked", sub: "sp", q: ["OI-08"], d: "No message or data leaves unless consent exists. Opt-outs are respected." },
+            { id: "oe3", t: "Call logged", sub: "mt", d: "Every outside call goes to the same Integration Log as SAP (Module 12), with its status and reason." },
+            { id: "oe4", t: "Cost and limits watched", sub: "mt", q: ["OI-15"], d: "Message counts, API calls and provider fees are reviewed so no bill comes as a surprise." }
+          ]
+        }
+      },
+
+      questions: [
+        { id: "OI-01", sub: "gv", q: "For the GST check, is a button that opens the official site and saves the result enough to start? Or do you want a live check inside Salesforce, which needs a paid provider and has a monthly or per-check cost?", why: "The public GST portal is built for people, not for systems, so using it by script can break. A paid provider is stable but costs money, and it is not in the agreed scope. Starting with a button costs nothing and can be upgraded." },
+        { id: "OI-02", sub: "gv", q: "Which licences must be checked for each dealer (fertiliser, insecticide, others)? In which states do your dealers work? Does each state give an online check, or is it a manual check with a copy of the licence?", why: "Licences are issued by state authorities and the sites differ by state. Many have no usable interface (needs verification). If a live check is not possible, the realistic version is saved numbers, expiry dates and uploaded copies, with an expiry warning." },
+        { id: "OI-03", sub: "gv", q: "Does the credit partner give an API, or only a login for Kan Biosys staff? What does a check cost? Is a credit check needed for every new dealer, or only above a limit?", why: "A login for staff is not an integration. An API needs the partner's agreement and a price. The same partner is linked to B2B credit in the Opportunity module (O-10). Decide once." },
+        { id: "OI-04", sub: "sp", q: "Which satellite portal do you use or plan to use? Who runs it: Kan Biosys, a partner or a vendor? Does it have an API? Can we get a test account?", why: "We do not know the portal, so we cannot say if a link is possible or what it costs. Without an API, the first version is a link from the plot to the portal. Farmer 360 (F-08) and the AI agent (AI-31) ask the same." },
+        { id: "OI-05", sub: "sp", q: "Which system holds the master farm data: Salesforce or the portal? How do we match a farm in the portal to a farmer in Salesforce? How many farms and plots are expected?", why: "Without a rule, the same farm gets created twice. A wrong match shows one farmer another farmer's data. The number of plots decides cost and how often results can refresh. Same as F-05." },
+        { id: "OI-06", sub: "sp", q: "Which results does the rep need to see: soil moisture, plant height, crop stress, heat map? How fresh must they be: daily, weekly, or only when asked? Is a link to the portal enough for the heat map?", why: "Every refresh is a call, and calls can cost money and use daily limits (needs verification). A heat map is a picture and is best opened from a link. Showing only key values and a date keeps the screen simple." },
+        { id: "OI-07", sub: "sp", q: "Where will weather and disease alerts come from: the satellite portal, a weather service or both? Who writes the rules? Should the first version tell only the rep, or also the farmer?", why: "Wrong advice has a real cost for the farmer. We recommend that the first version tells the rep and the AI agent gives advice only for rules Agronomy has approved. Same as AI-18." },
+        { id: "OI-08", sub: "sp", q: "What farmer or dealer data may be sent to the portal or any other provider? Is there consent for it, and is a farmer's name or mobile number needed at all?", why: "Sending only a plot ID, a location, a crop and an area keeps risk low. Personal data sent to a provider needs consent and a clear reason. Farmer 360 (F-12) and the AI agent (AI-35) ask the same." },
+        { id: "OI-09", sub: "mt", q: "Which WhatsApp messages come first: order status, payment received, visit reminders, sample updates or campaigns? Who owns and approves the templates? Do dealers and farmers give opt-in at the start?", why: "WhatsApp only allows approved templates and needs opt-in. Starting with two or three messages keeps the first release small. Lead (Q-07), Dealer 360 (D-35) and the AI agent (AI-01) ask the same." },
+        { id: "OI-10", sub: "mt", q: "Which Marketing Cloud version is planned, and who will run it? Should SAP data reach messages through the SAP link in Module 12 or through Marketing Cloud? How fast must it be? Do you move away from Mailchimp, and when?", why: "SAP data every 15 minutes through Marketing Cloud was mentioned. Two paths for the same data means two places to fix. We recommend one path from SAP into Salesforce, and then to Marketing Cloud. Marketing Cloud is priced by contacts and sends (needs verification)." },
+        { id: "OI-11", sub: "mt", q: "Which email and calendar tools do each team use: Outlook, Gmail, Google Calendar or a mix? Should a mail from a new address create a lead on its own?", why: "Outlook is in the agreed scope. Gmail and Google Calendar need a separate setup (needs verification). A lead from every mail creates a lot of noise. Opportunity (O-20) asks the same." },
+        { id: "OI-12", sub: "mt", q: "Which reports must be in Tableau, and which are fine as Salesforce reports and dashboards? Who builds and looks after the Tableau dashboards? Do all managers need a Tableau licence?", why: "Tableau Cloud is in the agreed scope and needs its own licences. Most daily numbers can be Salesforce reports at no extra cost. Dealer 360 (D-33), Opportunity (O-24), Quotation (QT-23) and Sample (SM-22) ask which reports go where." },
+        { id: "OI-13", sub: "mt", q: "Which loyalty, cashback or QR tool is planned? Who runs it and gives an API? Who owns the points and the rules, and who pays for the tool?", why: "A loyalty tool was mentioned in the notes under a name we could not confirm. It is not in the agreed scope. A link needs the vendor's interface and a price. Without a named tool, we cannot design it." },
+        { id: "OI-14", sub: "mt", q: "When is the current field app switched off? Who moves the dealer-to-employee and Taluka mapping out of it? Where are attendance and leave managed, and do they need a link?", why: "The mapping sits only in the current field app, so switching it off too early loses it. Attendance and leave links are not in the agreed scope. Each extra link is extra work and cost. Same as Q-14." },
+        { id: "OI-15", sub: "mt", q: "For each outside provider (GST service, satellite portal, WhatsApp, SMS, Marketing Cloud, loyalty tool, Tableau), who signs the contract, who pays, and who watches usage?", why: "Under the agreed assumptions, third-party, middleware and provider cost is for Kan Biosys. Message and call volume can rise fast in the busy season. Someone must own each bill." },
+        { id: "OI-16", sub: "mt", q: "Which website forms should create leads? Is a website chatbot or e-commerce link planned? Which SMS provider do you use, and are sender names and templates already approved?", why: "A website form is a simple, low-cost link. A chatbot and e-commerce events are not in the agreed scope. SMS in India needs approved sender names and templates, and that can take time. The Dealer Portal (DP-04) asks the same." }
       ]
     }
   ]
