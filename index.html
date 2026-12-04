@@ -243,7 +243,7 @@ footer{background:var(--p1);color:#cfc3ee;text-align:center;padding:30px 20px;fo
    ===================================================================== */
 window.KB_DOC = {
   company: { name: "Creatique", rest: "Technologies", tagline: "YOU DREAM. WE DELIVER." },
-  project: { client: "Kan Biosys", version: "Draft 0.9", date: "2 Dec 2026" },
+  project: { client: "Kan Biosys", version: "Draft 0.9", date: "4 Dec 2026" },
 
   hero: {
     pill: "Digital Transformation Proposal",
@@ -1651,7 +1651,7 @@ window.KB_DOC = {
           purpose: "Export clients may register the same formulation under their own brand, and may get a custom formulation. About 70% of export products are existing and 30% are new.",
           points: [
             "Registration in a new country takes 6 months to 2.5 years (to confirm).",
-            "Export is its own module later. This part only sets the product side."
+            "Export registration tracking is not part of this document. This part only sets the product side."
           ],
           parts: [
             { n: "9.1 Brand Variants", w: "One formulation, more than one brand name.",
@@ -1812,7 +1812,7 @@ window.KB_DOC = {
         { n: "Product Management (Module 04)", d: "Product list, price and lifting discount on the order. Price requests (P-11) are decided once, there" },
         { n: "Quotation Management (Module 07)", d: "Quotes the dealer views are made in the Quotation module. The portal shows them view only (QT-24, DP-10)" },
         { n: "Order Management", d: "Orders the dealer creates. This is a later module" },
-        { n: "Case Management", d: "Cases the dealer raises. This is a later module" },
+        { n: "Case Management (Module 09)", d: "Cases the dealer raises are worked there. Case types, owners and times are decided there (CM-07, CM-11)" },
         { n: "WhatsApp", d: "The second order channel. It must follow the same rules as the portal" }
       ],
 
@@ -1885,7 +1885,7 @@ window.KB_DOC = {
             { n: "2.5 Service Cases", w: "Complaints and support requests from the dealer.",
               u: "Raises a case, picks a type, adds a description and photos, follows the status and adds comments.",
               s: "Creates the Case on the Dealer Account, routes it to the service team, shows status and replies to the dealer, and shows the result when closed.",
-              r: "Case types, owners and response times are not defined (DP-12). Portal user management also needs clear grievance handling, with a team hierarchy from user up to manager (to confirm). Case Management is a later module." },
+              r: "Case types, owners and response times are not defined (DP-12). Portal user management also needs clear grievance handling, with a team hierarchy from user up to manager (to confirm). Case Management is Module 09." },
             { n: "2.6 Documents", w: "Files the dealer can see or upload.",
               u: "Downloads shared documents and uploads own files.",
               s: "Shows only documents shared with this dealer. Keeps uploads on the Dealer Account with who uploaded and when.",
@@ -2092,7 +2092,7 @@ window.KB_DOC = {
         { n: "Quotation Management (Module 07)", d: "The full quote process, from lines and approvals to PDF, versions and order, is built in Module 07. This module only holds the deal that the quote belongs to" },
         { n: "Sample Management (Module 08) and Sales / Volume Agreement (Module 11)", d: "A sample is a child record of the Opportunity and is built in Module 08. A volume agreement is built in Module 11 and can be linked back to the deal" },
         { n: "Email and calendar", d: "Outlook or Gmail logging, so emails and meetings reach the deal" },
-        { n: "Export module (Module 09)", d: "Country registration, import permits and shipping come later. This module only holds the deal" }
+        { n: "Export registration and shipping", d: "Country registration, import permits and shipping are not part of this document. This module only holds the deal" }
       ],
 
       /* ---------- sub-modules ---------- */
@@ -2475,7 +2475,7 @@ window.KB_DOC = {
             outcome: "An export deal with the right country, currency and terms",
             steps: [
               { id: "ex1", t: "Export lead converted", sub: "oc", q: ["O-25"], d: "An export lead becomes an Opportunity of the Export type. The country is saved." },
-              { id: "ex2", t: "Country and registration check", sub: "ne", q: ["O-25"], d: "Registration in a new country can take 6 months to 2.5 years (to confirm). The full tracking belongs to the Export module." },
+              { id: "ex2", t: "Country and registration check", sub: "ne", q: ["O-25"], d: "Registration in a new country can take 6 months to 2.5 years (to confirm). Full registration tracking is not part of this document." },
               { id: "ex3", t: "Price in the customer's currency", sub: "ne", q: ["O-08"], d: "The price shows in the customer's currency. Multiple currencies must be switched on in the org (needs verification)." },
               { id: "ex4", t: "Sample and testing", sub: "sm", q: ["O-11"], d: "Samples go through the same request, approval and test result steps." },
               { id: "ex5", t: "Quote with export terms", sub: "qt", q: ["O-14"], d: "The quote carries the currency, language and shipping terms the customer needs." },
@@ -2530,7 +2530,7 @@ window.KB_DOC = {
         { id: "O-22", sub: "fc", q: "Should the forecast be by amount, by quantity, or both? For which periods: month, quarter, year?", why: "A forecast needs one agreed measure." },
         { id: "O-23", sub: "fc", q: "Do you want targets per sales person and a forecast tool, or only pipeline reports?", why: "Collaborative Forecasts needs verification of fit and licence. Reports alone cost less." },
         { id: "O-24", sub: "rp", q: "Which dashboards do you want first: pipeline, funnel, win and loss, sample to order, quote and order? Do you have a Tableau licence?", why: "Decides report design and cost." },
-        { id: "O-25", sub: "ne", q: "Do export deals need their own fields: country, registration status, import permit, shipping terms? Or should these wait for the Export module?", why: "Registration tracking is not in the agreed scope. It could be a large piece of work." },
+        { id: "O-25", sub: "ne", q: "Do export deals need their own fields: country, registration status, import permit, shipping terms? Or should they be left out for now?", why: "Registration tracking is not in the agreed scope. It could be a large piece of work." },
         { id: "O-26", sub: "oc", q: "How many people will work on Opportunities, and which Salesforce licences are procured (Sales Cloud, Service Cloud, Experience Cloud)?", why: "Licences are not yet procured. Features and cost depend on them." },
         { id: "O-27", sub: "st", q: "What are the lost reasons, and after how many months should a lost deal be re-opened for contact?", why: "Lost reasons feed the win and loss reports, and the re-engage list needs a date rule." }
       ]
@@ -2603,7 +2603,7 @@ window.KB_DOC = {
         { n: "Dealer Portal (Module 05)", d: "The dealer can view quotes made for it. View only (to confirm)" },
         { n: "Dealer 360 (Module 02)", d: "Dealer level, status and credit can guide a dealer quote (to confirm)" },
         { n: "Email and calendar", d: "Quote PDF is sent by Salesforce email. Replies and follow-ups are logged on the quote and the deal" },
-        { n: "Export module (Module 09)", d: "Country rules, currency and shipping come later. This module holds the offer only" }
+        { n: "Export rules and shipping", d: "Country rules, currency and shipping are not part of this document. This module holds the offer only" }
       ],
 
       /* ---------- sub-modules ---------- */
@@ -2695,7 +2695,7 @@ window.KB_DOC = {
             { n: "3.3 Import Terms (export)", w: "The terms the importer needs.",
               u: "Picks the shipping and import terms and enters the destination country.",
               s: "Shows these fields only on an Export quote.",
-              r: "The list of terms is open (QT-10). Country rules belong to the Export module." },
+              r: "The list of terms is open (QT-10). Country rules are not part of this document." },
             { n: "3.4 Validity and Expiry Date", w: "How long the offer stands.",
               u: "Accepts the default validity or changes it within the allowed range.",
               s: "Sets the expiry date from the quote date plus the validity days.",
@@ -3034,7 +3034,7 @@ window.KB_DOC = {
               { id: "ex1", t: "NDA confirmed", sub: "qa", q: ["QT-15"], d: "The quote cannot be sent until the NDA is signed. This is checked before any price is shown." },
               { id: "ex2", t: "New-client pricing approved", sub: "qa", q: ["QT-14"], d: "A client with no earlier orders needs approval from sales accounts first (to confirm)." },
               { id: "ex3", t: "Price in the customer's currency", sub: "ql", q: ["QT-09"], d: "Multiple currencies must be switched on in the org and cannot be undone (needs verification). The exchange rate used is saved on the quote." },
-              { id: "ex4", t: "Import and shipping terms added", sub: "qtm", q: ["QT-10"], d: "Shipping terms, destination country and import terms are added. Country rules stay with the Export module." },
+              { id: "ex4", t: "Import and shipping terms added", sub: "qtm", q: ["QT-10"], d: "Shipping terms, destination country and import terms are added. Country rules are not part of this document." },
               { id: "ex5", t: "Approval", sub: "qa", q: ["QT-13"], d: "Price and terms are approved, with the credit view where needed." },
               { id: "ex6", t: "Export PDF", sub: "qd", q: ["QT-17"], d: "The export template carries the currency, language and terms block the buyer needs (to confirm)." },
               { id: "ex7", t: "Sent and followed up", sub: "qs", d: "The quote is emailed. Replies are logged. The reply may lead to a revision or an order." }
@@ -3163,7 +3163,7 @@ window.KB_DOC = {
         { n: "Dealer 360 (Module 02) and Dealer Portal (Module 05)", d: "Dealers may ask for samples as marketing support (to confirm). Visit outcome Sample or Demo can start a request" },
         { n: "SAP", d: "Sample SO number, OBD number, OBD date, batch and plant are SAP values. They are not in the agreed list of SAP interfaces (to confirm)" },
         { n: "Email and WhatsApp", d: "QC alerts, dispatch emails to the owner and the customer, and reminders" },
-        { n: "Export module (Module 09)", d: "Samples for product registration in a new country, and country rules, come later (to confirm)" }
+        { n: "Export registration samples", d: "Samples for product registration in a new country, and country rules, are not part of this document (to confirm)" }
       ],
 
       /* ---------- sub-modules ---------- */
@@ -3385,8 +3385,423 @@ window.KB_DOC = {
         { id: "SM-22", sub: "sf", q: "Which sample reports do you want first? Should region come from the Account territory? Do you have a Tableau licence?", why: "Decides report design and cost. The agreed scope names a dashboard for samples, quotes and cases." }
       ]
     },
-    { id: "exp", no: "09", icon: "🚢", status: "coming", name: "Export",
-      tagline: "Coming after Sample Management", summary: "" },
+    /* =================================================================
+       MODULE 09: CASE MANAGEMENT
+       "Agreed" = in the agreed scope. "(to confirm)" = raised in discussions, not yet agreed.
+       "(needs verification)" = a Salesforce feature, limit or price we have not confirmed.
+       Structure: Module > 8 sub-modules > parts.
+       Agreed: case record and types, channels (manual, email, web form, portal, staff), routing, stages,
+       the four times, optional SLA tracking, files, notifications and seven reports.
+       Raised only: WhatsApp and visit-based cases, farmer cases, grievances about service delivery,
+       and returns. Not in this module: the return itself, credit notes and stock (SAP).
+       ================================================================= */
+    {
+      id: "case", no: "09", icon: "🎫", status: "active",
+      name: "Case Management",
+      tagline: "Complaints, service requests and quality issues: one record, one number, one owner, a clock, and a clear result",
+      summary:
+        "A case is one problem or request from a customer: a damaged pack, a quality worry, a late delivery, a missing document, or a question that needs a person. " +
+        "Today complaints are handled informally and by hand, with no case number, no named owner and no record of how long they took. " +
+        "This module gives every case one record with a number, an owner, a stage and a clock. Cases can arrive from the Dealer Portal, email, a website form, the call centre, a field visit or, if agreed, WhatsApp. " +
+        "Salesforce sends each case to the right team, records when it was logged, assigned, answered and solved, warns people when time runs out, and reports on open, late and repeated problems. " +
+        "Salesforce does not do the money and stock side of a return. SAP stays the owner of returns, credit notes and stock. " +
+        "Case types, response times, owners and the return rules are not defined yet, so the details marked (to confirm) are our proposal.",
+
+      ui: {
+        typesTab: "Who is involved",
+        typesTag: "Who is involved",
+        typesTitle: "Five groups, <em>one case record</em>",
+        typesSub: "Customers raise the problem. The front line logs it. Resolver teams fix it. Managers watch the clock.",
+        typeLabels: ["Who", "What they do", "What they own", "Result"],
+        pathsTitle: "Three journeys, <em>side by side</em>",
+        pathsSub: "Every case starts the same way, then follows the journey it needs: a product, quality or delivery problem, a service request, or a case that runs late or comes back. Steps run top to bottom. Click any step for details.",
+        split: "what the case is about decides the journey"
+      },
+
+      types: [
+        { id: "dl", name: "Dealers", color: "#2563eb", icon: "🏪",
+          who: "Dealers and sub-dealers who buy from Kan Biosys",
+          source: "Raise a case in the Dealer Portal, tell the field team, or (to confirm) send it on WhatsApp",
+          owner: "Their own cases and the replies they get",
+          end: "A case number at once, and a result they can see" },
+        { id: "fm", name: "Farmers (to confirm)", color: "#15803d", icon: "🌾",
+          who: "Farmers who buy through dealers",
+          source: "Call the call centre or message on WhatsApp. They do not log in",
+          owner: "Nothing in Salesforce. The call centre logs the case for them",
+          end: "An answer or a visit, without having to chase" },
+        { id: "bx", name: "B2B and export customers", color: "#7c3aed", icon: "🌍",
+          who: "Distributors and importing companies",
+          source: "Tell their account owner by email or phone: quality, delivery and document problems",
+          owner: "The relationship with Kan Biosys",
+          end: "Quality and paperwork problems are on record and followed up" },
+        { id: "fl", name: "Field team and call centre", color: "#0e7490", icon: "🎧",
+          who: "Territory managers, market development officers, managers and the call centre",
+          source: "Log a case for a customer from a visit or a call, and give the first reply",
+          owner: "The first response",
+          end: "Nothing heard in the field is lost" },
+        { id: "rs", name: "Resolver teams and managers", color: "#475569", icon: "🛠️",
+          who: "Quality, dispatch, accounts, sales coordination, marketing and the managers above them",
+          source: "Work the case, decide the fix and take escalations",
+          owner: "The fix and the time it takes",
+          end: "Cases closed on time with a clear result" }
+      ],
+
+      connects: [
+        { n: "Dealer 360 (Module 02)", d: "Every case shows on the dealer's record, next to the visits and orders. The return rate is used for dealer levels (AI-14)" },
+        { n: "Farmer 360 (Module 03)", d: "A farmer's complaint can show on the farmer record, if farmer cases are agreed (CM-05)" },
+        { n: "Dealer Portal (Module 05)", d: "Dealers raise and follow cases here. The portal asks for case types, owners and times (DP-12). This module holds the answer" },
+        { n: "Product Management (Module 04) and Sample Management (Module 08)", d: "Product, pack size and batch on the case. A complaint about a sample links to the sample request" },
+        { n: "Agentforce and AI (Module 10)", d: "The WhatsApp assistant creates cases and hands over to a person (AI-04, AI-14). This module is where those cases land" },
+        { n: "SAP Integration (Module 12)", d: "Invoice, delivery and batch data for the case. SAP owns returns, credit notes and stock" },
+        { n: "Other Integration (Module 13)", d: "Support mailboxes, WhatsApp and Tableau dashboards that include cases (OI-09, OI-12)" },
+        { n: "Campaign Management (Module 15)", d: "Dealer requests for collateral or demo plots may be handled as requests, not cases (CP-24)" },
+        { n: "Reports and dashboards", d: "Seven case reports. Cases also sit in the agreed management dashboard for samples, quotations and cases" }
+      ],
+
+      /* ---------- sub-modules ---------- */
+      subModules: [
+        {
+          id: "ci", no: 1, name: "Case Intake",
+          short: "Every way a case can arrive, all ending up in one place.",
+          purpose: "A case can start in many places. All of them must end up as the same kind of record, with the same fields, so nothing is lost and nothing is typed twice.",
+          points: [
+            "Declarative first: the standard Case object. Manual entry, email-to-case and web-to-case are standard features. Daily limits apply to web and email cases (needs verification).",
+            "The agreed scope names five ways in: manual, email-to-case, web-to-case, the Dealer Portal and internal users. WhatsApp and visit-based cases were raised in discussions and are not agreed.",
+            "Email-to-case turns every mail to the support address into a case, including spam and out-of-office replies. A clear mailbox list and a way to deal with spam are needed (CM-04).",
+            "The Dealer Portal runs on Experience Cloud with Partner licences. A dealer sees only its own cases (needs verification of the licence). Farmers do not log in.",
+            "A case from a visit or from the WhatsApp assistant is created by a Flow, so it carries the dealer, the visit or the chat."
+          ],
+          parts: [
+            { n: "1.1 Entry by Staff", w: "A person logs a case for a customer.",
+              u: "Picks the customer and contact, enters the problem and adds a photo or file.",
+              s: "Creates the case, gives it a number and links it to the customer's record.",
+              r: "Which staff may create cases, and for which customers, is open (CM-03)." },
+            { n: "1.2 Dealer Portal", w: "The dealer logs a case.",
+              u: "Picks a type, writes the problem, attaches photos and files, and submits.",
+              s: "Creates the case on the Dealer Account with the portal user and the time. The dealer sees the case number and the status.",
+              r: "This is the same as the service cases part of the Dealer Portal (DP-12)." },
+            { n: "1.3 Email and Website Form", w: "Cases from email and the website.",
+              s: "A mail to the support address, or a website form, creates a case. Links it to the customer when the sender is known (to confirm). Keeps the mail on the case.",
+              r: "Which mailboxes and forms are used, and how spam is handled, is open (CM-04). A mail from an unknown sender needs a person to match it." },
+            { n: "1.4 WhatsApp and Call Centre (to confirm)", w: "A problem told by chat or phone.",
+              u: "The call centre logs the case during the call. Or the dealer sends a photo, the batch number and the quantity in chat.",
+              s: "Creates the case from the call or the chat and saves the chat on it. Hands over to a person when the assistant cannot help.",
+              r: "The WhatsApp provider and who answers are open (AI-01, AI-04). Farmer cases are open (CM-05)." },
+            { n: "1.5 From a Visit (to confirm)", w: "A problem found during a field visit.",
+              u: "Picks Complaint or Service Issue as the visit outcome.",
+              s: "Creates a linked case from the visit, with the dealer and the visit notes.",
+              r: "The visit outcome value is in the agreed scope. Whether it must create a case is open (CM-06)." }
+          ],
+          outcome: "Every problem, from any door, becomes one case with a number.",
+          q: ["CM-01", "CM-02", "CM-03", "CM-04", "CM-05", "CM-06"]
+        },
+        {
+          id: "cr", no: 2, name: "Case Record and Types",
+          short: "The fields, the case types and the proof (photos and files) kept on every case.",
+          purpose: "The case record holds what happened, to whom, about which product, and what was decided. A clear type and category make routing, time targets and reports possible.",
+          points: [
+            "Declarative first: the standard Case with a Case Type pick list and an Issue Category pick list. Record Types are used only if types need different fields or page layouts.",
+            "The agreed scope lists seven kinds of case: complaint, service request, quality concern, product issue, delivery issue, documentation issue and other. Which are separate types and which are only categories is open (CM-07).",
+            "A product complaint is of little use without a batch number, a quantity and a photo. These fields can be made compulsory for product and quality cases only.",
+            "Photos and files use Salesforce Files. Storage is limited by the edition (needs verification). A rule on photo size and number may be needed.",
+            "Salesforce makes the case number. A format with the year, region or type needs extra set-up (CM-08)."
+          ],
+          parts: [
+            { n: "2.1 Case Details", w: "What happened.",
+              u: "Enters the customer, contact, product, case type, issue category, priority and description.",
+              s: "Saves the case with its number, the person who created it, the logging time and the channel it came from. Links it to the customer's Account.",
+              r: "The field list is open (CM-07). Priority levels and who sets them are open (CM-10)." },
+            { n: "2.2 Product, Batch and Invoice", w: "The proof for a product or delivery problem.",
+              u: "Picks the product and adds the batch number, the quantity affected, the invoice or delivery number and the delivery date.",
+              s: "Shows these fields on product, quality and delivery cases only. Keeps the invoice or delivery number as a reference to SAP.",
+              r: "Picking a batch from a list needs SAP batch data (Module 12). Typing it is simpler, but mistakes are likely (CM-09)." },
+            { n: "2.3 Photos and Documents", w: "Evidence on the case.",
+              u: "Adds images, documents, reports and other files.",
+              s: "Keeps the files on the case with who added them and when. A dealer sees only the files marked for the dealer.",
+              r: "Photo size and file rules are open (CM-09)." },
+            { n: "2.4 Links to Other Records", w: "Where the case connects.",
+              s: "Links the case to the Account and contact and, where they apply, the product, the order or SAP invoice, the sample request, the visit and a related case.",
+              r: "How an order or invoice is tied to a case depends on the SAP billing link in Module 12." }
+          ],
+          outcome: "Every case has a type, a category, a priority, the product proof and its files.",
+          q: ["CM-07", "CM-08", "CM-09", "CM-10"]
+        },
+        {
+          id: "ro", no: 3, name: "Routing, Ownership and Access",
+          short: "Send each case to the right team, and show it only to the right people.",
+          purpose: "A case is only useful if the right person gets it quickly. Routing sends it to a team by product, region, type or priority. Access rules decide who may see it.",
+          points: [
+            "Declarative first: Queues with Case Assignment Rules. A record-triggered Flow is used only if the rules need more than the standard rule can do. No code is needed.",
+            "The agreed scope routes by product, region, case type, priority or other agreed rules. Region should come from the Account's territory, so the territory set-up must be ready first.",
+            "Sessions asked that the team line is clear from the user up to the manager and above. The Salesforce role hierarchy gives managers sight of their team's cases. Escalation to the next level is in sub-module 5.",
+            "Sharing: dealers see only their own cases, field staff see the cases of their territory, and the quality team sees all product cases. Sharing rules are needed. Many special rules slow reports (needs verification).",
+            "Omni-Channel and live agent features are not needed at the likely volume and add licence cost."
+          ],
+          parts: [
+            { n: "3.1 Queues and Teams", w: "Who works which cases.",
+              s: "Creates a queue for each team, for example Quality, Dispatch, Accounts, Sales Coordination, Marketing and Call Centre. Any member can take a case from the queue.",
+              r: "The teams and who is in each are open (CM-11)." },
+            { n: "3.2 Assignment Rules", w: "Which case goes where.",
+              s: "Sends a case to a queue by product, region, case type and priority. A case that matches no rule goes to a default queue, so none is lost.",
+              r: "The rule table is open (CM-11). One named owner for each type, or a team, is open." },
+            { n: "3.3 Reassign and Hand Over", w: "Moving a case.",
+              u: "The owner passes the case to another person or team, with a note.",
+              s: "Saves who passed it, when and why. Keeps the full history. Tells the new owner." },
+            { n: "3.4 Who Sees What", w: "Access rules.",
+              s: "Dealers see only their own cases and the replies marked for them. Field staff see the cases of their territory. Managers see their reporting line. Internal notes stay hidden from dealers.",
+              r: "Whether a manager sees other regions, and whether any case is confidential, is open (CM-12)." }
+          ],
+          outcome: "Every case lands with a team at once, and is seen only by the people who should see it.",
+          q: ["CM-11", "CM-12"]
+        },
+        {
+          id: "st", no: 4, name: "Stages and Resolution",
+          short: "Move a case from New to Closed, record the fix, and reopen it if needed.",
+          purpose: "The stage tells everyone where a case stands. The resolution says what was done, so the same problem can be counted and learned from.",
+          points: [
+            "Declarative first: a Status pick list shown as a Path, and a Flow for the automatic changes. Validation rules stop a case from being resolved without a resolution.",
+            "The agreed scope names seven stages: New, Assigned, In Progress, Waiting for Customer, Resolved, Closed and Reopened. What each one means, and who moves it, is open (CM-13).",
+            "Resolution types are not defined. We suggest a short list such as Information given, Replacement sent, Credit note raised, Return accepted, Visit done and Not accepted (names to confirm).",
+            "A decision that costs money, such as a replacement or a credit note, may need an approval. An approval matrix was mentioned in the sessions but none was given for cases (CM-14). Salesforce records the decision. SAP raises the credit note and moves the stock.",
+            "A customer reply, or the dealer in the portal, can reopen a closed case. A time window stops endless reopening (CM-15)."
+          ],
+          parts: [
+            { n: "4.1 Stages", w: "Where the case stands.",
+              u: "Moves the case through New, Assigned, In Progress and Waiting for Customer.",
+              s: "Shows the stage on a Path. Saves the date and time of each change. Allows only sensible moves.",
+              r: "The meaning of each stage and who moves it is open (CM-13)." },
+            { n: "4.2 Waiting for Customer", w: "The next move is the customer's.",
+              u: "Sets the case to Waiting for Customer and asks a question.",
+              s: "Pauses the response clock if agreed. Reminds the customer after a set number of days. Closes the case after a longer wait with no reply (to confirm).",
+              r: "Whether the clock pauses, and the number of days, are open (CM-16)." },
+            { n: "4.3 Resolution and Root Cause", w: "What was done and why it happened.",
+              u: "Picks the resolution type, writes a short note and picks the root cause.",
+              s: "Will not let the case be Resolved without them. Shows the resolution to the dealer in the portal.",
+              r: "The resolution and root cause lists are open (CM-14)." },
+            { n: "4.4 Customer Confirmation and Closing", w: "Is the customer satisfied.",
+              u: "Closes the case once the customer accepts. The dealer may answer Yes or No in the portal or in chat (to confirm).",
+              s: "Closes the case after Resolved if the customer says yes, or after a set number of days. A No sends it back to the owner.",
+              r: "A Yes or No answer was raised for visits. Whether it is used for cases is open (CM-15)." },
+            { n: "4.5 Reopen", w: "The problem is not fixed.",
+              u: "The customer replies on a closed case, or the owner reopens it.",
+              s: "Moves the case to Reopened, tells the last owner and keeps one history. Counts the reopen in the reports.",
+              r: "The reopen window is open (CM-15)." }
+          ],
+          outcome: "Every case has a clear stage, and every closed case has a resolution and a root cause.",
+          q: ["CM-13", "CM-14", "CM-15"]
+        },
+        {
+          id: "sl", no: 5, name: "Time Tracking, SLA and Escalation",
+          short: "Four times on every case, time targets, and warnings when time runs out.",
+          purpose: "Customers care how fast they get an answer and a fix. The agreed scope asks for four times on every case, and for time targets if required.",
+          points: [
+            "Declarative first: date and time fields stamped by a record-triggered Flow, a scheduled Flow for warnings, and formula fields for the hours between times. Standard escalation rules are an alternative.",
+            "The four times are in the agreed scope: complaint logged, assigned, first response and resolved.",
+            "SLA targets are 'if required' in the agreed scope. Salesforce has a standard feature for this, called Entitlements and Milestones. It needs a Service Cloud licence and more set-up (needs verification). We suggest the simple Flow version first, and the licensed version only if the targets become complex.",
+            "Working hours and holidays matter. A case logged on Saturday evening should not be late on Sunday. Business hours are a standard setting, but each team's working week must be defined (CM-17).",
+            "Escalation follows the team line: owner, manager, then the head (names to confirm, CM-18)."
+          ],
+          parts: [
+            { n: "5.1 The Four Times", w: "When each step happened.",
+              s: "Stamps the logging time, assignment time, first response time and resolution time on the case. Works out the hours between them. Stops the clock while the case waits for the customer, if agreed.",
+              r: "What counts as the first response is open (CM-17)." },
+            { n: "5.2 Time Targets", w: "How long each kind of case may take.",
+              s: "Sets a response target and a resolution target for each case type and priority. Shows the time left and flags the case Due Soon or Overdue.",
+              r: "The targets are not defined (CM-18)." },
+            { n: "5.3 Warnings and Escalation", w: "Telling the next level.",
+              s: "Warns the owner before a target is reached. At the target, tells the manager. If the case is still open after that, tells the next level. Marks the case SLA Breached, and keeps the mark even after the case is fixed.",
+              r: "The levels and the times are open (CM-18)." },
+            { n: "5.4 Service Delivery and Grievances (to confirm)", w: "Complaints about Kan Biosys service itself.",
+              s: "For a complaint about a late or missed visit, shows the dealer's visit history on the case, so the manager sees the facts before replying.",
+              r: "Sessions said complaints and grievances are related, especially for delayed visits. Whether these are cases, or are handled by sales or HR, is open (CM-19)." }
+          ],
+          outcome: "Every case has four times on record, and a late case reaches a manager before the customer has to chase.",
+          q: ["CM-16", "CM-17", "CM-18", "CM-19"]
+        },
+        {
+          id: "cn", no: 6, name: "Communication and Notifications",
+          short: "Tell the team when a case arrives, and the customer when it moves.",
+          purpose: "People need to know when something happens: the team when a case arrives, the customer when it moves. Replies and files stay on the case.",
+          points: [
+            "Declarative first: email alerts, custom notifications and Flow. Email templates are used for every customer message.",
+            "The agreed scope sends notifications to internal teams and to customers 'where applicable'. Which events tell whom is open (CM-20).",
+            "Customer emails need approved wording, a verified sender address and email delivery set-up (needs verification). Daily email limits apply to alerts (needs verification).",
+            "Dealers mostly use WhatsApp. WhatsApp case updates need approved templates and the dealer's opt-in. They follow the provider choice in Other Integration (OI-09).",
+            "Internal notes and customer replies must be kept apart. A wrong note shown to a dealer is hard to take back."
+          ],
+          parts: [
+            { n: "6.1 Internal Notifications", w: "Telling the team.",
+              s: "Tells the queue when a case arrives, the owner when a case is assigned or the customer replies, and the manager when a case is overdue or escalated.",
+              r: "The list of events is open (CM-20)." },
+            { n: "6.2 Customer Updates", w: "Telling the customer.",
+              s: "Sends the case number when the case is logged, and an update when it moves to Waiting for Customer, Resolved or Closed. Sent by email and in the portal, and by WhatsApp if agreed.",
+              r: "Channels, wording and language are open (CM-20, CM-21)." },
+            { n: "6.3 Replies and Notes", w: "The conversation on the case.",
+              u: "Writes a reply for the customer, or an internal note.",
+              s: "Keeps both on the case. Shows only customer replies in the portal. Saves emails sent and received on the case." },
+            { n: "6.4 Templates and Languages", w: "Standard wording.",
+              s: "Uses one approved template for each message and language.",
+              r: "Languages and who approves the wording are open (CM-21)." }
+          ],
+          outcome: "The team knows at once, the customer is kept informed, and the whole conversation is on the case.",
+          q: ["CM-20", "CM-21"]
+        },
+        {
+          id: "rt", no: 7, name: "Returns and Damaged Goods (to confirm)",
+          short: "Start a return from a case, get it approved, and hand it to SAP.",
+          purpose: "Dealers return damaged, wrong or expired goods. Today there is no structured way to start a return. Sessions asked that a return start only through the system. Returns are not listed under Case Management in the agreed scope, so this part is our proposal.",
+          points: [
+            "Declarative first: a Return Request as a case type, or as a child record on the case, with an approval step. The case holds the request, the proof and the decision.",
+            "SAP stays the owner of the return itself: the goods movement, the credit note and the stock. A return in Salesforce that does not match SAP gives two versions of the truth. We do not recommend building return accounting in Salesforce.",
+            "Rules were mentioned in the sessions: damaged packs within a month may be free of charge, and expired goods may carry a retention charge based on time and use. None of this is written down (CM-22).",
+            "The return rate is used for dealer levels (for example under 3 percent, to confirm). It must be read from SAP returns, not counted from cases, so that the numbers agree (AI-14).",
+            "If returns need a build of their own, it is a change to the agreed scope."
+          ],
+          parts: [
+            { n: "7.1 Return Request", w: "A dealer asks to return goods.",
+              u: "Raises a return request from the case, with the product, batch, quantity, reason and photo.",
+              s: "Checks the request against the return rules, such as the time since delivery. Sends it for approval.",
+              r: "The return rules are open (CM-22)." },
+            { n: "7.2 Approval", w: "Who decides.",
+              u: "The approver accepts or rejects the request, with a reason.",
+              s: "Saves who decided, when and why. Tells the dealer and the owner.",
+              r: "The approval chain and value limits are open (CM-14)." },
+            { n: "7.3 Link to SAP", w: "The official return.",
+              s: "Passes the approved request to the team that raises the return in SAP, by hand or through the SAP link if agreed. Shows the SAP return or credit note number on the case when it comes back.",
+              r: "By hand or by integration is open (CM-23)." },
+            { n: "7.4 Return Rate for Dealer Levels", w: "Using returns to judge a dealer.",
+              s: "Reads the return rate from SAP data and shows it on Dealer 360.",
+              r: "The thresholds are open. They belong to the Dealer Operating Funnel rules." }
+          ],
+          outcome: "A return starts in one place, is approved by the right person and is matched to SAP.",
+          q: ["CM-22", "CM-23"]
+        },
+        {
+          id: "rp", no: 8, name: "Reports and Dashboards",
+          short: "The seven reports named in the agreed scope, and a view of repeat problems.",
+          purpose: "Managers need to see which cases are open, which are late and which problems keep coming back.",
+          points: [
+            "Declarative first: standard reports and dashboards on the Case object. Product-wise and region-wise reports need the product and region on every case, so those fields must be filled in.",
+            "The agreed scope lists seven case reports. One of the eight management dashboards is 'Samples, Quotations and Cases', and the case numbers can sit inside it.",
+            "Sessions asked to find common complaints, such as missing collateral or low demand. This works only if every case has a clean issue category and root cause. Free text cannot be counted.",
+            "Dealer-wise and farmer-wise case reports are part of the Dealer 360 and Farmer 360 reports.",
+            "Tableau Cloud dashboards include cases. A licence is needed, and the refresh time is set in the Tableau scope (Module 13)."
+          ],
+          parts: [
+            { n: "8.1 Open, Overdue and Aging Cases", w: "What is still waiting.",
+              s: "Lists open cases, overdue cases and the age of each open case, by team, owner, region and priority." },
+            { n: "8.2 Product-wise and Region-wise Complaints", w: "Where problems come from.",
+              s: "Counts complaints by product, batch, region and issue category, so a bad batch or a weak area shows early." },
+            { n: "8.3 SLA Breach and Resolved Cases", w: "How well the teams do.",
+              s: "Shows cases that missed a target, cases resolved on time, and the average time to respond and to resolve.",
+              r: "Needs the time targets from CM-18." },
+            { n: "8.4 Repeat Problems and Root Causes", w: "What keeps coming back.",
+              s: "Shows the most frequent issue categories and root causes over time, and cases that were reopened.",
+              r: "Needs clean root cause lists (CM-14, CM-25)." },
+            { n: "8.5 Dashboard Section for Cases", w: "The view for management.",
+              s: "A cases section inside the agreed Samples, Quotations and Cases dashboard, filtered by region and product.",
+              r: "Which report goes first, and who sees which, is open (CM-24)." }
+          ],
+          outcome: "Management sees every open and late case, and the problems that repeat.",
+          q: ["CM-24", "CM-25"]
+        }
+      ],
+
+      /* ---------- journey paths ---------- */
+      flow: {
+        start: {
+          name: "Every case starts here", color: "#475569",
+          steps: [
+            { id: "cs1", t: "A customer has a problem or a request", sub: "ci", q: ["CM-01", "CM-02"], d: "A dealer, a farmer or a business customer has a damaged pack, a quality worry, a late delivery, a missing document or a question that needs a person." },
+            { id: "cs2", t: "Case created through a channel", sub: "ci", q: ["CM-02", "CM-04"], d: "Dealer Portal, email, website form, a staff member, the call centre, a visit outcome or, if agreed, WhatsApp." },
+            { id: "cs3", t: "Case number given, customer linked", sub: "cr", d: "The case gets its number and is linked to the Account and contact and, where they apply, the product, batch, invoice and visit. The customer is told the number." },
+            { id: "cs4", t: "Type, category and priority set", sub: "cr", q: ["CM-07", "CM-10"], d: "The case type, issue category and priority are chosen. They decide the route and the time target." },
+            { id: "cs5", t: "Routed to a team", sub: "ro", q: ["CM-11"], d: "A rule sends the case to the queue for that product, region and type, and the queue is told. A case that matches no rule goes to a default queue." },
+            { id: "cs6", t: "Owner takes it and sends the first reply", sub: "sl", q: ["CM-17"], d: "A person takes the case. The first reply stops the response clock and the case moves to Assigned or In Progress." }
+          ]
+        },
+        lanes: [
+          {
+            id: "prod", name: "Product, quality or delivery problem", color: "#b45309", icon: "📦",
+            outcome: "A decision on the problem, the proof on record and the customer told",
+            steps: [
+              { id: "cp1", t: "Proof collected", sub: "cr", q: ["CM-09"], d: "Photo, batch number, quantity and the invoice or delivery number are added. A product case cannot move on without them (to confirm)." },
+              { id: "cp2", t: "Quality or dispatch team checks", sub: "st", q: ["CM-13"], d: "The team checks the proof and may ask the customer for more. The case waits for the customer while the customer replies." },
+              { id: "cp3", t: "Decision made", sub: "st", q: ["CM-14"], d: "Replacement, credit note, return, visit or not accepted. A decision that costs money may need an approval." },
+              { id: "cp4", t: "Return approved (to confirm)", sub: "rt", q: ["CM-22"], d: "If goods come back, a return request is checked against the return rules and approved." },
+              { id: "cp5", t: "Return or credit note raised in SAP", sub: "rt", q: ["CM-23"], d: "SAP does the goods movement and the credit note. The SAP number comes back to the case." },
+              [
+                { id: "cp6", t: "Customer told the result", sub: "cn", q: ["CM-20"], d: "The customer gets the decision by email, in the portal, or on WhatsApp if agreed." },
+                { id: "cp7", t: "Resolution and root cause saved", sub: "st", q: ["CM-14"], d: "The resolution type and root cause are saved. The case cannot be resolved without them." }
+              ],
+              { id: "cp8", t: "Customer confirms, case closed", sub: "st", q: ["CM-15"], d: "The customer agrees, or the case closes after the agreed days. The return rate is read from SAP for dealer levels." }
+            ]
+          },
+          {
+            id: "svc", name: "Service request, information or documents", color: "#2563eb", icon: "🎧",
+            outcome: "A reply or a fix within the promised time",
+            steps: [
+              { id: "cv1", t: "Owner reads the request", sub: "st", q: ["CM-13"], d: "The owner works out what is needed: an answer, a document or a visit." },
+              { id: "cv2", t: "Visit history checked (to confirm)", sub: "sl", q: ["CM-19"], d: "For a complaint about a late or missed visit, the dealer's visit history shows on the case." },
+              { id: "cv3", t: "Answer, document or visit arranged", sub: "st", d: "The owner sends the answer or document, or asks the territory manager to visit. A visit is saved on the dealer record and linked to the case." },
+              { id: "cv4", t: "Customer replied to", sub: "cn", q: ["CM-20"], d: "A reply goes to the customer in the agreed channel and language. The reply stops the response clock." },
+              { id: "cv5", t: "Resolved with a short note", sub: "st", q: ["CM-14"], d: "The resolution and root cause are saved." },
+              { id: "cv6", t: "Customer confirms, case closed", sub: "st", q: ["CM-15"], d: "The customer agrees, or the case closes after the agreed days." }
+            ]
+          },
+          {
+            id: "late", name: "Case runs late or comes back", color: "#7c3aed", icon: "⏰",
+            outcome: "A late or returning case reaches a manager and is not lost",
+            steps: [
+              { id: "cl1", t: "Time target nears", sub: "sl", q: ["CM-18"], d: "The owner is warned before the response or resolution target is reached." },
+              { id: "cl2", t: "Target missed: manager told", sub: "sl", q: ["CM-18"], d: "The case is marked Overdue and the manager is told. The SLA Breached mark stays even after the case is fixed." },
+              { id: "cl3", t: "Still open: next level told", sub: "sl", q: ["CM-18"], d: "If the case is still open after the agreed time, the next level above the manager is told." },
+              { id: "cl4", t: "Customer does not reply", sub: "st", q: ["CM-16"], d: "A reminder goes to the customer after the agreed days. The case closes after a longer wait (to confirm)." },
+              { id: "cl5", t: "Customer says it is not solved", sub: "st", q: ["CM-15"], d: "A reply on a closed case, or a No answer, moves the case to Reopened and tells the last owner." },
+              { id: "cl6", t: "Counted in the reports", sub: "rp", d: "Overdue, breached and reopened cases show in the reports and in the dashboard." }
+            ]
+          }
+        ],
+        engine: {
+          name: "Checks that run on their own: alongside every journey", color: "#b45309",
+          steps: [
+            { id: "cz1", t: "Times stamped", sub: "sl", d: "The logging, assignment, response and resolution times are saved when each step happens." },
+            { id: "cz2", t: "Open cases checked on a schedule", sub: "sl", q: ["CM-17"], d: "A scheduled Flow compares open cases with their targets, for example every hour (to confirm)." },
+            { id: "cz3", t: "People told", sub: "cn", q: ["CM-20"], d: "Teams, managers and, where agreed, customers are told by notification, email or WhatsApp." },
+            { id: "cz4", t: "Reports updated", sub: "rp", d: "The case reports and the dashboard read the same records." }
+          ]
+        }
+      },
+
+      /* ---------- questions ---------- */
+      questions: [
+        { id: "CM-01", sub: "ci", q: "Please share the complaint SOP that the team agreed to write. How many cases do you expect each month, and where are cases kept today? Should old cases be loaded?", why: "Sessions said an internal complaint SOP would be prepared. We have not received it. The volume decides limits and any data load." },
+        { id: "CM-02", sub: "ci", q: "Which channels do you want for cases in the first release: staff entry, Dealer Portal, email, website form, call centre, a visit outcome and WhatsApp?", why: "The agreed scope names manual, email-to-case, web-to-case, the portal and internal users. WhatsApp and visit-based cases were raised in discussions. Each channel adds set-up and test work." },
+        { id: "CM-03", sub: "ci", q: "Which staff may create a case for a customer, and for which customers? May a field employee create a case for a dealer outside his or her territory?", why: "Decides the permissions. Open creation is simple, but it can create duplicate cases." },
+        { id: "CM-04", sub: "ci", q: "Which mailboxes and website forms should create cases? Who checks mail from unknown senders? Should the system try to match the sender to a dealer by email address or mobile number?", why: "Email-to-case makes a case from every mail, including spam. Unknown senders need a person. A match by mobile number needs clean data in Dealer 360." },
+        { id: "CM-05", sub: "ci", q: "Should farmers' complaints be logged as cases? If yes, who logs them (call centre, dealer or field team), through which channel, and how is the farmer stored: as a contact or as a lead?", why: "Farmers do not log in. A case needs an account or a contact to link to. The sessions asked for efficient complaint handling for farmers, but it is not in the agreed scope." },
+        { id: "CM-06", sub: "ci", q: "When a visit outcome is Complaint or Service Issue, must a case be created before check-out, or is it optional?", why: "A compulsory case means no complaint is lost. It can also slow a visit and produce half-filled cases." },
+        { id: "CM-07", sub: "cr", q: "Please share the case types and issue categories you use. Which of complaint, service request, quality concern, product issue, delivery issue and documentation issue are separate types, and which are only categories? What fields does each need?", why: "The agreed scope lists the kinds of case but not their structure. This decides record types, page layouts, routing and reports. DP-12 and AI-14 ask the same. Marketing support requests are asked in CP-24." },
+        { id: "CM-08", sub: "cr", q: "Do you need a particular case number format, for example with the year, region or type?", why: "Standard case numbers are plain running numbers. A different format needs extra set-up. Sessions asked for a unique number on every complaint." },
+        { id: "CM-09", sub: "cr", q: "For product and quality cases, which details are compulsory: photo, batch number, quantity, invoice number, delivery date? Can the batch be picked from SAP data, or is it typed? Is there a limit on photo size and number?", why: "Without batch and photo, a quality case cannot be checked. Picking a batch needs SAP batch data (Module 12). Files use Salesforce storage (needs verification)." },
+        { id: "CM-10", sub: "cr", q: "What priority levels do you want, and who sets them? Which cases are always high priority, for example a quality problem on a batch already sold to many dealers?", why: "Priority drives routing and time targets. Without a rule, every case is marked urgent." },
+        { id: "CM-11", sub: "ro", q: "Which teams handle cases (Quality, Dispatch, Accounts, Sales Coordination, Marketing, Call Centre)? For each case type and region, who is the owner? Is there a default team for cases that match no rule?", why: "Routing cannot be built without this. Sessions also asked for a clear line from the user up to the manager and above, so the reporting line is needed too." },
+        { id: "CM-12", sub: "ro", q: "Who may see which cases? Does a manager see the cases of other regions? Are any cases confidential, for example a legal or licence matter?", why: "Sets the sharing rules. Many special rules cause slow reports and are hard to maintain (needs verification)." },
+        { id: "CM-13", sub: "st", q: "What does each stage mean (New, Assigned, In Progress, Waiting for Customer, Resolved, Closed, Reopened), and who moves a case from one stage to the next?", why: "The stage names are in the agreed scope. Their meaning and the rules are not." },
+        { id: "CM-14", sub: "st", q: "Which resolution types and root causes do you want? Which decisions need an approval (replacement, credit note, return)? Who approves each, and up to what value?", why: "Sessions mentioned an approval matrix, but none was given for cases. Clean lists make the repeat-problem report possible. A money decision without approval is a risk." },
+        { id: "CM-15", sub: "st", q: "Does the customer confirm that the problem is solved? Should a case close by itself after some days if the customer says nothing? For how many days after closing may it be reopened?", why: "Without a rule, cases stay Resolved for ever or are closed too early. A reopen window stops endless reopening. A Yes or No answer from the dealer was raised for visits." },
+        { id: "CM-16", sub: "sl", q: "Should the response clock stop while a case is Waiting for Customer? After how many days do we remind the customer, and after how many do we close the case?", why: "Needed to build the clock and the reminders. Stopping the clock is fairer to the team but needs more set-up." },
+        { id: "CM-17", sub: "sl", q: "What counts as the first response: any reply, or a reply that gives the next step? What are the working days and hours of each team, and the holidays?", why: "The response time is one of the four times in the agreed scope. Working hours decide when a case is late." },
+        { id: "CM-18", sub: "sl", q: "What are the response time and the resolution time for each case type and priority? Who is told when the time is missed, and after how long does it go to the next level?", why: "The agreed scope says SLA tracking 'if required'. No times are defined. Without times there is nothing to measure against." },
+        { id: "CM-19", sub: "sl", q: "Should complaints about Kan Biosys service, such as a late or missed visit, be handled as cases? Should the dealer's visit history show on the case? Who handles grievances about portal users?", why: "Sessions said complaints and grievances are related, especially for delayed visits. How sales, service and HR share this is not defined." },
+        { id: "CM-20", sub: "cn", q: "Who should be told at each step, inside Kan Biosys and outside: when a case is logged, assigned, answered, resolved and overdue? By which channel: email, portal or WhatsApp?", why: "The agreed scope says notifications to teams and customers 'where applicable'. Too many alerts are ignored. Customer messages need approved wording." },
+        { id: "CM-21", sub: "cn", q: "In which languages should customer messages go? Who writes and approves the standard wording?", why: "Content is mainly Hindi and Marathi, with a few other languages. Each language needs its own template. WhatsApp templates also need approval (OI-09)." },
+        { id: "CM-22", sub: "rt", q: "Please share the return rules: the time allowed after delivery, who pays for damaged packs, the retention charge on expired goods, and when a return is refused. Is a return part of Case Management?", why: "Sessions mentioned a free window for damaged packs and a retention charge, but nothing is written down. Returns are not listed under Case Management in the agreed scope. A separate return build would be a change to the scope." },
+        { id: "CM-23", sub: "rt", q: "After a return is approved, who raises it in SAP, and how: by hand or through an automatic link? Should the SAP return or credit note number come back to the case?", why: "SAP owns returns and credit notes. A link is extra integration work. By hand is simple but depends on someone remembering." },
+        { id: "CM-24", sub: "rp", q: "Which of the seven agreed case reports do you need first, and which view should each role get? Should the case numbers sit inside the Samples, Quotations and Cases dashboard?", why: "Decides report design and where cases appear. The eight management dashboards are fixed in the agreed scope." },
+        { id: "CM-25", sub: "rp", q: "Do you want a report on repeat complaints? By which cut: product, batch, dealer, region or root cause?", why: "Sessions said common complaints such as missing collateral or low demand need analysis. This only works with clean categories and root causes on every case." }
+      ]
+    },
 
     /* =================================================================
        MODULE 10: AGENTFORCE AND AI
@@ -3459,7 +3874,7 @@ window.KB_DOC = {
         { n: "SAP", d: "Dealer status, credit check, order submit, order status, dispatch, ledger and invoices" },
         { n: "Marketing Cloud and WhatsApp provider", d: "Campaign messages, templates and the WhatsApp number. One provider should serve every module" },
         { n: "Call centre", d: "First contact for farmers, and the person who takes over a farmer chat" },
-        { n: "Order Management and Case Management", d: "Later modules. The assistant creates orders and cases that they will manage" },
+        { n: "Order Management and Case Management (Module 09)", d: "The assistant creates orders and cases. Cases are managed in Module 09. Order Management is a later module" },
         { n: "Tableau", d: "Forecast and chat dashboards, if the licence is in place" }
       ],
 
@@ -3566,7 +3981,7 @@ window.KB_DOC = {
             { n: "3.3 Complaints and Damaged Goods", w: "A problem with a product or a delivery.",
               u: "Describes the problem and sends a photo, the batch number and the quantity.",
               s: "Creates a Case on the dealer record with the photo and details, gives the dealer the case number, and routes it to the service team. The dealer can ask for the status later.",
-              r: "Case types, owners and response times are open (AI-14, same as DP-12). Returns follow the return rules, and the return rate feeds the dealer levels. Case Management is a later module." },
+              r: "Case types, owners and response times are open (AI-14, same as DP-12). Returns follow the return rules, and the return rate feeds the dealer levels. Case Management is Module 09." },
             { n: "3.4 Scheme and Reminder Replies (to confirm)", w: "Yes and No answers to company messages.",
               u: "Replies Yes or No to a scheme message or a reminder.",
               s: "Saves the reply against the dealer, so participation is counted without phone calls.",
@@ -4498,6 +4913,7 @@ window.KB_DOC = {
         { n: "Farmer 360 (Module 03)", d: "Farm and crop data from the satellite portal shows on farmer, plot and visit screens (sub-module 6, F-08)" },
         { n: "Dealer Portal (Module 05)", d: "The website chatbot and website forms feed Salesforce through these links (DP-04)" },
         { n: "Sample Management (Module 08)", d: "A courier link may be typed in or connected. The module asks how far to go (SM-17)" },
+        { n: "Campaign Management (Module 15)", d: "The business side of campaigns: audiences, journeys, events and results. This module holds the provider, licence and template choices (CP-01, CP-12)" },
         { n: "Agentforce and AI (Module 10)", d: "The AI agent uses WhatsApp and, if agreed, the weather source and the satellite portal (AI-01, AI-31)" },
         { n: "SAP Integration (Module 12)", d: "Messages about payments or dispatch need news from SAP. This module only sends the message" }
       ],
@@ -4587,7 +5003,7 @@ window.KB_DOC = {
               s: "Receives points or cashback from a loyalty tool, and shows the balance on the dealer or farmer. QR scans can feed back as events.",
               r: "The tool was written in the notes with a name we could not confirm. It is not in the agreed scope. Who owns the points and who pays for the tool are open (OI-13)." },
             { n: "3.6 Existing Systems Around Salesforce", w: "What to do with the tools already in use.",
-              s: "The current field app runs next to Salesforce during the changeover, and then it is switched off. Dealer stock statements from the dealers' accounting tool are uploaded, not connected. Attendance and leave stay where they are unless agreed. A courier link is typed in or connected. Export items come with the later Export module.",
+              s: "The current field app runs next to Salesforce during the changeover, and then it is switched off. Dealer stock statements from the dealers' accounting tool are uploaded, not connected. Attendance and leave stay where they are unless agreed. A courier link is typed in or connected. Export items are not part of this document.",
               r: "Each extra link is extra work and extra cost. Mapping that sits only in the current field app must move before it is switched off (OI-14, same as Q-14)." }
           ],
           outcome: "Messages go out once through one channel, the tools agree, and nothing runs in two places.",
@@ -4738,7 +5154,7 @@ window.KB_DOC = {
         { n: "Sales and Volume Agreement (Module 11)", d: "An agreement is a promise by one customer. It is not a rep target, but it can inform one" },
         { n: "SAP Integration (Module 12)", d: "Invoices, payments, returns, credit notes, ageing and order status come from here. This module only reads them (TA-40)" },
         { n: "Other Integration (Module 13)", d: "Tableau Cloud dashboards, and WhatsApp and email alerts (OI-12, OI-09)" },
-        { n: "Export (Module 09, coming)", d: "Export and B2B targets and event results are not covered here. They follow with the Export module" }
+        { n: "Campaign Management (Module 15)", d: "Event results and campaign activity can feed KPIs for teams that do not sell (TA-23). Export and B2B targets are not covered here" }
       ],
 
       subModules: [
@@ -4901,7 +5317,7 @@ window.KB_DOC = {
               s: "New dealer prospects, qualified prospects, first orders, dealers waiting for a SAP code, new active dealers, repeat dealers, stage-wise conversion and ageing, dormant dealers and revivals, overdue follow-ups and the active dealer count. These are the dealer acquisition numbers in the agreed scope.",
               r: "Today active includes dealers that do and do not order, and a dealer with no order for a set time is non-transacting. The number of days is open (D-05, D-13)." },
             { n: "5.5 Teams That Do Not Sell (to confirm)", w: "KPIs for other teams.",
-              s: "Demand generation, advisory and call centre teams do not carry sales targets. Activity KPIs could be used instead, for example Non-User farmer leads actioned within 48 hours. Event and B2B lead results follow with the Export module.",
+              s: "Demand generation, advisory and call centre teams do not carry sales targets. Activity KPIs could be used instead, for example Non-User farmer leads actioned within 48 hours. Event results are held in Campaign Management (Module 15).",
               r: "Whether these teams get KPIs in Salesforce at all is open (TA-23)." }
           ],
           outcome: "Field effort and results are counted from the same visit records, with productive visits shown beside the number of visits.",
@@ -5197,6 +5613,460 @@ window.KB_DOC = {
         { id: "TA-40", sub: "cn", q: "How fresh must achievement be: live, hourly or daily? Is a daily total enough for targets and the monthly card?", why: "The agreed list says a scheduled or API-based sync, with no time. A daily total is simple and cheap. A live link is much more work and rarely changes a target decision." },
         { id: "TA-41", sub: "cn", q: "Who else needs target or KPI data: HR, finance, the payroll team, the Sales Head's office? In what form and how often?", why: "The monthly year-to-date report is shared with HR today. Each extra output is extra work and needs an owner." },
         { id: "TA-42", sub: "cn", q: "Can you share the current target and KPI sheets, including the monthly KPI report card and the daily trackers? For how many months can the old sheets run next to Salesforce before they stop?", why: "Existing formats and reports on target and achievement were mentioned but we have not seen them. A one or two month side by side run lets us explain every difference before the old sheets are stopped." }
+      ]
+    },
+
+    /* =================================================================
+       MODULE 15: CAMPAIGN MANAGEMENT
+       "Agreed" = in the agreed scope. "(to confirm)" = raised in discussions, not yet agreed.
+       "(needs verification)" = a Salesforce feature, limit or price we have not confirmed.
+       Structure: Module > 8 sub-modules > parts.
+       Agreed: campaign-based marketing, segmentation, WhatsApp, SMS and email campaigns, reusable templates,
+       forms and landing pages, three journeys (new dealer nurturing, dormant dealer reactivation,
+       existing dealer cross-sell), scoring and grading, engagement tracking and marketing reports.
+       Raised only: field events, farmer campaigns, expenses and ROI, vendor lists, push messages.
+       The technical link, provider and licence choices stay in Other Integration (Module 13).
+       ================================================================= */
+    {
+      id: "campaign", no: "15", icon: "📢", status: "active",
+      name: "Campaign Management",
+      tagline: "Plan campaigns, pick the audience, send by WhatsApp, SMS and email, run field events, and see what each campaign gave back",
+      summary:
+        "Kan Biosys reaches a few thousand dealers, a large number of farmers and a few big business customers, in seven states and several languages. " +
+        "Today most messages go out by hand on WhatsApp groups, events run on paper and spreadsheets, and nobody can say which message or event gave leads or sales. " +
+        "This module puts the plan, the audience, the message, the response and the result into one campaign record. " +
+        "Three journeys are in the agreed scope: nurturing a new dealer or prospect, reactivating a dormant dealer, and selling more products to an active dealer. " +
+        "Field events such as exhibitions, van campaigns and farmer meetings are planned and counted too, but they were raised in discussions and are not agreed. " +
+        "Messages are sent through the marketing tool chosen in Other Integration (Module 13). Salesforce keeps the campaign, the people reached and their response. " +
+        "Which marketing product and licence will be used is not confirmed, and it changes what can be built. Everything marked (to confirm) is our proposal.",
+
+      ui: {
+        typesTab: "Who is involved",
+        typesTag: "Who is involved",
+        typesTitle: "Five groups, <em>one campaign record</em>",
+        typesSub: "Marketing plans it. The field team runs events. The call centre follows up. Recipients never log in. Management decides what to repeat.",
+        typeLabels: ["Who", "What they do", "What they own", "Result"],
+        pathsTitle: "Four journeys, <em>side by side</em>",
+        pathsSub: "Every campaign starts the same way, then follows the journey it is on: the three agreed journeys for dealers and prospects, and field events. Steps run top to bottom. Click any step for details.",
+        split: "who we want to reach decides the journey"
+      },
+
+      types: [
+        { id: "mk", name: "Marketing team", color: "#2563eb", icon: "📣",
+          who: "The people who plan campaigns and write the content",
+          source: "Plan campaigns, pick audiences, prepare messages and check results",
+          owner: "Campaign plans, content and templates",
+          end: "Every campaign has a goal, an audience and a result on record" },
+        { id: "dg", name: "Demand generation and field teams", color: "#15803d", icon: "🚐",
+          who: "The seasonal demand generation team, territory managers and market development officers",
+          source: "Run farmer meetings, van campaigns and field days, and record who came",
+          owner: "The event on the ground",
+          end: "Everyone met at an event is on record with a follow-up" },
+        { id: "cc", name: "Call centre and sales", color: "#0e7490", icon: "🎧",
+          who: "Call centre agents, business development and dealer-facing sales staff",
+          source: "Follow up the leads and replies that campaigns create",
+          owner: "The follow-up",
+          end: "A reply or a registration is never left waiting" },
+        { id: "rc", name: "Recipients", color: "#b45309", icon: "👥",
+          who: "Dealers, prospects, farmers and business customers",
+          source: "Get messages, reply, register for events and ask for material. They do not log in",
+          owner: "Their permission to be contacted",
+          end: "The right message, once, in their language" },
+        { id: "mg", name: "Management and finance", color: "#475569", icon: "📊",
+          who: "Sales Head, regional managers, the marketing head and finance",
+          source: "Approve budgets, watch results and decide which events to repeat or stop",
+          owner: "The budget and the decision to continue",
+          end: "Money goes to the campaigns and events that work" }
+      ],
+
+      connects: [
+        { n: "Lead Management (Module 01)", d: "A campaign is a lead source. Responses and registrations become leads, and the lead keeps its campaign" },
+        { n: "Dealer 360 (Module 02)", d: "Dealer level, dormant status and territory pick the audience. The dealer record shows the campaigns received (D-13)" },
+        { n: "Farmer 360 (Module 03)", d: "Crop, location, language, linked dealer and consent pick the farmer audience" },
+        { n: "Product Management (Module 04)", d: "Focus products and crops for each dealer pick the cross-sell audience" },
+        { n: "Dealer Portal (Module 05)", d: "Upcoming activities in the dealer's area can show on the portal (to confirm, CP-23)" },
+        { n: "Case Management (Module 09)", d: "A dealer with an open complaint can be left out of a campaign. Requests for collateral or demo plots may be handled as requests, not cases (CP-24)" },
+        { n: "Agentforce and AI (Module 10)", d: "Yes or No replies to scheme messages are saved against the campaign (AI-15). Farmer alerts are asked in AI-18" },
+        { n: "SAP Integration (Module 12)", d: "Last order date, dormant status, stock and near-expiry data come through the SAP link. This module only reads them" },
+        { n: "Other Integration (Module 13)", d: "The WhatsApp provider, Marketing Cloud version, SMS provider, templates, the move from Mailchimp and Tableau are decided there (OI-09, OI-10, OI-16). This module holds the business side" },
+        { n: "Targets and KPIs (Module 14)", d: "Event results can feed activity KPIs for teams that do not sell (TA-23)" }
+      ],
+
+      /* ---------- sub-modules ---------- */
+      subModules: [
+        {
+          id: "cp", no: 1, name: "Campaign Planning",
+          short: "One record for each campaign: goal, dates, owner, audience, channel and result.",
+          purpose: "Every campaign, online or on the ground, starts as one campaign record. It says why we are doing it, for whom, when, who owns it and how much it may cost.",
+          points: [
+            "Declarative first: the standard Campaign object, with Campaign Members for the people reached. Parent and child campaigns, for example a festival season with a van campaign under it, are standard. Record Types can separate Digital from Field campaigns.",
+            "Creating campaigns needs the Marketing User setting on the user (needs verification of how many users need it).",
+            "The agreed scope says to create and manage campaigns and to support campaign-based marketing. It gives no campaign types. A short list is needed (CP-02).",
+            "A Campaign Member can only be a Lead or a Contact, not an Account. A dealer is an Account, so its main contact is the member. This needs a clean contact on every dealer (needs verification).",
+            "Sessions asked for a process and content list for domestic campaigns in India. This module holds the campaign plan. The content itself is kept in the marketing tool."
+          ],
+          parts: [
+            { n: "1.1 Campaign Record", w: "The plan.",
+              u: "Enters the name, type, goal, start and end dates, owner, region or territory, products and channels.",
+              s: "Saves the campaign with a status (names to confirm, such as Planned, Active, Completed and Cancelled). Shows the members, leads and results on one page.",
+              r: "The campaign types and the status list are open (CP-02)." },
+            { n: "1.2 Goal and Success Measure", w: "What a good result looks like.",
+              u: "Picks a goal such as leads, registrations, replies, reactivated dealers or orders, and sets a target.",
+              s: "Saves the target and compares it with the real result when the campaign ends.",
+              r: "What counts as a conversion is open (CP-04). A farmer buys at the dealer's own system, which Salesforce does not see." },
+            { n: "1.3 Season and Theme Grouping (to confirm)", w: "A season with several campaigns.",
+              s: "Groups campaigns under a parent, such as a season or a product push, and adds up members and results.",
+              r: "Whether a parent level is needed is open (CP-02)." },
+            { n: "1.4 Approval before Launch (to confirm)", w: "A check before anything is sent.",
+              u: "Submits the campaign for approval.",
+              s: "Sends it to the approver. Allows the first send only after approval.",
+              r: "Who approves, and whether it depends on budget or audience size, is open (CP-03)." },
+            { n: "1.5 Campaign Calendar", w: "What is planned, and when.",
+              s: "Shows planned campaigns by region and channel, so the same dealer is not reached by many campaigns in the same week.",
+              r: "A calendar view of campaigns may need extra set-up (needs verification)." }
+          ],
+          outcome: "Every campaign has a goal, an owner, dates and a target on one record.",
+          q: ["CP-01", "CP-02", "CP-03", "CP-04"]
+        },
+        {
+          id: "au", no: 2, name: "Audience and Segments",
+          short: "Who gets each campaign: dealers, prospects, farmers and business customers.",
+          purpose: "Sending the right message to the right people is the whole point. This sub-module says who is in each audience, who is left out, and who has agreed to be contacted.",
+          points: [
+            "Declarative first: segments are built from Salesforce fields such as state, territory, dealer level, last order date, dormant status, crop, linked dealer and product interest. The marketing tool reads them. No code is needed for simple rules.",
+            "The agreed scope says dealers and customers can be segmented. Farmer and B2B segments were raised in discussions (to confirm).",
+            "Sessions spoke of 15 to 20 km and 50 km circles around a dealer or an event. A distance rule needs a location on every farmer and dealer (needs verification of data quality).",
+            "A dealer's level comes from the Dealer Operating Funnel. A campaign score is not a second dealer level (see 4.4).",
+            "Consent: WhatsApp, SMS and email need the recipient's permission. Consent must be saved with when and how it was given, and an opt-out must stop every send on that channel. Data protection rules apply (needs verification).",
+            "Marketing Cloud is priced by contacts (needs verification). A few thousand dealers plus a large farmer list can change the cost a lot (CP-05)."
+          ],
+          parts: [
+            { n: "2.1 Dealer and Prospect Audiences", w: "Who among the dealers.",
+              s: "Builds lists such as dealers in a state or territory, dealers at a level, new prospects who have not ordered, dormant dealers, and dealers who bought one product but not another.",
+              r: "The filters you want first are open (CP-06). Dormant means no purchase for an agreed number of days (D-13)." },
+            { n: "2.2 Farmer Audiences (to confirm)", w: "Who among the farmers.",
+              s: "Builds lists by crop, village or distance from a dealer or event, language, and the dealer they are linked to.",
+              r: "How many farmers are held, which fields are filled and whether they agreed to be contacted are open (CP-07)." },
+            { n: "2.3 B2B and Export Audiences (to confirm)", w: "Who among the business customers.",
+              s: "Builds lists by country, product interest and lead stage, including cold leads that need to be brought back.",
+              r: "Whether B2B uses the same tool as dealers is open (CP-08)." },
+            { n: "2.4 Consent and Opt-out", w: "Permission to contact.",
+              u: "The recipient replies STOP or clicks unsubscribe.",
+              s: "Saves consent and opt-out against the person, with the date and channel. Stops all later sends on that channel. Checks consent before every send.",
+              r: "Existing Mailchimp lists need proof of consent before they move (CP-09)." },
+            { n: "2.5 Exclusions and Message Limits", w: "Do not over-message.",
+              s: "Leaves out people who opted out, who got a message recently, who are blocked dealers, or who have an open complaint. Limits the number of messages per person in a period (to confirm).",
+              r: "Which exclusions and limits apply is open (CP-10). Leaving out people with an open complaint needs Case Management (Module 09)." }
+          ],
+          outcome: "Each campaign has a clear audience, with consent checked and over-messaging avoided.",
+          q: ["CP-05", "CP-06", "CP-07", "CP-08", "CP-09", "CP-10"]
+        },
+        {
+          id: "ct", no: 3, name: "Content, Templates and Channels",
+          short: "The messages: email, WhatsApp, SMS and push, in the right language and brand.",
+          purpose: "Each campaign needs approved content in the right channel and language. Reusable templates keep the brand the same everywhere and save time.",
+          points: [
+            "Declarative first: templates are built once in the marketing tool and reused. Salesforce keeps which template a campaign used. The agreed scope includes reusable templates, basic forms and landing pages.",
+            "Email: HTML templates that follow the brand guidelines. Sessions said the guidelines and templates are a one-time effort that takes time. Sender set-up is needed so mails reach the inbox (needs verification).",
+            "WhatsApp: only approved templates can start a conversation, and the recipient must have opted in. Prices and rules depend on the provider (needs verification, OI-09).",
+            "SMS: in India, sender names and templates must be registered before use (needs verification, OI-16). This can take weeks.",
+            "Push messages were raised for domestic business. Push needs a mobile app that the recipient has installed. The Dealer Portal is a website, so push may not be possible without an app (needs verification).",
+            "Languages: content is mainly Hindi and Marathi, with a few others. Every template exists once for each language."
+          ],
+          parts: [
+            { n: "3.1 Email Templates", w: "Standard emails.",
+              u: "Marketing picks a template, fills the fields and previews it.",
+              s: "Uses the approved HTML template in the Kan Biosys brand. Fills the name and product from Salesforce.",
+              r: "Who builds the templates, your team or us, is open (CP-11)." },
+            { n: "3.2 WhatsApp Messages", w: "Messages that dealers and farmers read.",
+              s: "Sends approved templates, with buttons where allowed, to people who opted in. Saves replies on the person.",
+              r: "Provider and number are open (AI-01, OI-09). Sessions asked to replace the dealer WhatsApp groups with a company channel. A group cannot be copied one for one (CP-12)." },
+            { n: "3.3 SMS and Push (to confirm)", w: "Short messages.",
+              s: "Sends a registered SMS. Sends push only if a mobile app exists.",
+              r: "Sender names, templates and the app question are open (CP-12)." },
+            { n: "3.4 Forms and Landing Pages", w: "Where people sign up or ask.",
+              u: "A person registers for an event, or asks for a brochure, on a web page.",
+              s: "Saves the response as a campaign member and creates a lead if the person is new.",
+              r: "Basic forms and landing pages are in the agreed scope. How many, and which, is open (CP-11)." },
+            { n: "3.5 Content Register and Approval", w: "Which content is approved.",
+              s: "Keeps a list of content by product, crop, language and status, and who approved it. Only approved content can be used in a campaign. Brochures and other marketing material sit here too.",
+              r: "Who approves product and disease content, and in which languages, is open (CP-03, CP-13)." }
+          ],
+          outcome: "Every message is approved, in the right channel and language, and built from a reusable template.",
+          q: ["CP-11", "CP-12", "CP-13"]
+        },
+        {
+          id: "jy", no: 4, name: "Journeys and Automation",
+          short: "The three agreed journeys, plus scoring, grading and stop rules.",
+          purpose: "A journey sends the right message at the right time without a person pressing send. The agreed scope has three journeys: New Dealer or Prospect Nurturing, Dormant Dealer Reactivation, and Existing Dealer Product or Cross-sell.",
+          points: [
+            "The agreed scope names the three journeys. Audience, entry and exit rules, content, channel and timing are 'finalised during solution design'. We propose a starting shape and ask for the rules.",
+            "A product question comes first. The agreed scope talks about Marketing Cloud Engagement journeys, but prospect, scoring, grading and completion actions are terms of Account Engagement, a different product with a separate licence (needs verification, CP-01). This must be settled before design.",
+            "Declarative first: journeys and automations are built in the marketing tool with clicks. Salesforce starts a journey from a field change, such as a stage or a status. No code is needed for the basic cases.",
+            "A journey that starts from an event (a new lead, an order, a payment) needs the event to reach the tool quickly. Sessions mentioned a 15-minute update. We recommend one path from SAP to Salesforce and on to the marketing tool (OI-10).",
+            "Scoring and grading need criteria from you. A score helps sales pick who to call. It must not become a second dealer level. The agreed scope says the Dealer Operating Funnel is the only commercial level (CP-14)."
+          ],
+          parts: [
+            { n: "4.1 New Dealer or Prospect Nurturing", w: "Warm up a new dealer prospect.",
+              s: "Starts when a dealer prospect is created or qualified. Sends a welcome, company and product information, and invites to training or a webinar. Stops at the first order, or when the prospect is lost.",
+              r: "Entry, exit, steps and timing are open (CP-15)." },
+            { n: "4.2 Dormant Dealer Reactivation", w: "Bring back dealers who stopped buying.",
+              s: "Starts when a dealer is flagged dormant. Sends a message, then a follow-up task for the field team, then an offer if agreed. Stops when the dealer orders.",
+              r: "The dormant days (D-13) and what an offer may include are open (CP-16)." },
+            { n: "4.3 Existing Dealer Product and Cross-sell", w: "Sell more to active dealers.",
+              s: "Starts for dealers who buy some products but not the focus products for their crops. Sends product information, schemes and offers. Stops on an order or an opt-out.",
+              r: "The rule for a focus product, and whether stock or near-expiry data starts a message, are open (CP-17)." },
+            { n: "4.4 Scoring and Grading", w: "Who is most engaged, and who fits best.",
+              s: "Adds points for clicks, replies and registrations. Grades the fit by criteria such as shop size or crops. Passes hot prospects to sales.",
+              r: "The criteria are open (CP-14). It is not a second dealer level." },
+            { n: "4.5 Stop Rules and Frequency", w: "Do not repeat or annoy.",
+              s: "Takes a person out of a journey when the goal is met, on opt-out, when a complaint is open, or when the person is already in another journey. Limits how often a person is messaged.",
+              r: "The limits are open (CP-10)." }
+          ],
+          outcome: "The three agreed journeys run on their own, with clear start and stop rules.",
+          q: ["CP-14", "CP-15", "CP-16", "CP-17"]
+        },
+        {
+          id: "ev", no: 5, name: "Events and Field Campaigns (to confirm)",
+          short: "Exhibitions, conferences, van campaigns, farmer meetings and webinars: plan, register, attend, follow up.",
+          purpose: "Much of the marketing happens on the ground: exhibitions, conferences, van campaigns, farmer meetings, field days and dealer meetings. Today the plan and the data live on paper and in spreadsheets. This part brings them into the campaign record.",
+          points: [
+            "Raised in discussions, not in the agreed scope. It is a large area. We suggest the first release covers planning, attendance and follow-up only.",
+            "Declarative first: a Field campaign record type, campaign members for those who came, and a mobile form to add them. A Flow creates a lead for each new person.",
+            "Capturing many people fast is the pain point: about 200 farmers at a meeting, with very little time for each. A QR registration form or a short mobile form is faster than typing. Scanning visiting cards from a photo needs an extra tool and is not standard (needs verification, CP-19).",
+            "Farmer demand from an event should be linked to the dealer near the farmer, so the dealer can follow up.",
+            "Online registration for events by territory is a form on a web page that creates a campaign member.",
+            "The demand generation team works for about six months a year. Seasonal users need licences and training each season (needs verification)."
+          ],
+          parts: [
+            { n: "5.1 Plan an Event", w: "Date, place, owner and purpose.",
+              u: "Creates a field campaign with the type (exhibition, conference, van campaign, farmer meeting, field day, dealer meeting or webinar), place, territory, date and owner.",
+              s: "Saves it on the calendar and links the territory and the nearby dealers.",
+              r: "The event types are open (CP-18)." },
+            { n: "5.2 Register People", w: "Who is coming.",
+              u: "A person registers online, or the field team adds them.",
+              s: "Saves each person as a campaign member with the status Registered." },
+            { n: "5.3 Record Who Attended", w: "Who came.",
+              u: "Scans a QR code, fills a short form, or adds a person from a visiting card.",
+              s: "Saves each person as attended. Creates a lead for a new person, after a duplicate check.",
+              r: "How visiting cards are scanned is open (CP-19). Farmer data needs consent (CP-07)." },
+            { n: "5.4 Follow-up after the Event", w: "Do not let leads go cold.",
+              s: "Creates follow-up tasks for the owner or the call centre with a due date. Reminds when a task is late. Links the nearest dealer for farmer leads.",
+              r: "How fast follow-up must happen, and who owns it, is open (CP-20)." },
+            { n: "5.5 Vendors and Local Partners (to confirm)", w: "The outside people who run field campaigns.",
+              s: "Keeps a short list of local vendors with the agreed rate, and which campaign each one served.",
+              r: "Manual tracking of vendor rates across seven states was raised. It is not in the agreed scope and would be a small separate build (CP-21)." },
+            { n: "5.6 Webinars and Training (to confirm)", w: "Dealer training and webinars.",
+              s: "Saves registration and attendance, and shows who completed training on the dealer's record.",
+              r: "Dealer capability and certification are in the agreed scope under Dealer 360. Whether webinar attendance feeds them is open (CP-18)." }
+          ],
+          outcome: "Everyone met at an event is on record, linked to a dealer where it applies, and followed up.",
+          q: ["CP-18", "CP-19", "CP-20", "CP-21"]
+        },
+        {
+          id: "rs", no: 6, name: "Responses, Leads and Follow-up",
+          short: "What people do after a message: reply, register, ask, buy. And who follows up.",
+          purpose: "A campaign only works if responses reach a person. This part saves every response against the campaign and the person, and passes the ones that need action to the right team.",
+          points: [
+            "Declarative first: a Campaign Member Status (names to confirm, such as Sent, Opened, Clicked, Replied, Registered, Attended and Converted) and a Flow that creates a lead or a task.",
+            "Opens and clicks come back from the marketing tool. Opens are not reliable, because some mail apps load images by themselves. Replies and registrations are more useful (needs verification).",
+            "A reply on WhatsApp should reach the call centre or the dealer's owner within hours. A chat that nobody answers is worse than no campaign (AI-04).",
+            "Lead reminders and inactive-lead alerts are already in Lead Management. This module reuses them.",
+            "Sessions asked that sales visits refer to past and upcoming marketing activity. Campaign history on Dealer 360 and in the visit brief does that. Showing upcoming activities on the Dealer Portal was raised (to confirm)."
+          ],
+          parts: [
+            { n: "6.1 Response Tracking", w: "What happened to each message.",
+              s: "Saves sent, delivered, opened, clicked, replied, registered, attended and converted against the person and the campaign." },
+            { n: "6.2 Replies and Yes or No Answers", w: "Answers to scheme and reminder messages.",
+              u: "The recipient replies Yes or No, or asks a question.",
+              s: "Saves a Yes or No as the campaign member status. Sends a question to the call centre or the owner.",
+              r: "Same as AI-15. Who answers a reply is open (CP-22)." },
+            { n: "6.3 Leads from Campaigns", w: "New people become leads.",
+              s: "Creates a lead when a new person registers or replies, with the campaign as the source. Checks for duplicates. Routes it with the Lead Management rules.",
+              r: "Duplicate and routing rules sit in Lead Management (Module 01)." },
+            { n: "6.4 Follow-up and Reminders", w: "Someone must act.",
+              s: "Creates a task for the owner with a due date. Reminds the owner and the manager if it is late.",
+              r: "Who answers, and within what time, is open (CP-22)." },
+            { n: "6.5 History on Dealer 360, Visits and Portal", w: "See what the dealer has already received.",
+              s: "Shows the campaigns received and answered on the dealer record and in the pre-visit view. Lists upcoming activities for the dealer's area, in the portal if agreed.",
+              r: "Portal display was raised and is not in the agreed portal list (CP-23)." },
+            { n: "6.6 Requests for Material and Support (to confirm)", w: "Dealers ask for brochures, samples or demo plots.",
+              u: "The dealer or the field team asks for collateral, samples or a demo plot.",
+              s: "Saves the request with an owner and a due date, and shows it on the dealer record.",
+              r: "Whether this is a case, a task or a request form is open (CP-24)." }
+          ],
+          outcome: "Every response reaches a person, and every new person becomes a lead with a follow-up.",
+          q: ["CP-22", "CP-23", "CP-24"]
+        },
+        {
+          id: "bd", no: 7, name: "Budget, Cost and ROI (to confirm)",
+          short: "What each campaign and event cost, and what it gave back.",
+          purpose: "Management wants to know what each campaign and event cost and what it gave back, so money can move from weak events to strong ones. Sessions raised campaign expenses, including travel and activities.",
+          points: [
+            "Raised in discussions. The agreed scope has campaign performance tracking, but not expense tracking.",
+            "Declarative first: Budgeted Cost and Actual Cost are standard fields on the Campaign. Cost per lead and cost per attendee are formula fields.",
+            "Line-by-line expenses such as travel and vendor bills need a child record. Finance and SAP own expenses and payments. We do not recommend copying bills into Salesforce (CP-25).",
+            "ROI needs revenue linked to the campaign. A dealer's order after a campaign does not prove the campaign caused it. We can show orders placed within an agreed number of days by dealers who were reached, as an indication only (CP-26).",
+            "Sessions said event results should decide which events to repeat. That needs cost and lead numbers from the same campaign for at least a season."
+          ],
+          parts: [
+            { n: "7.1 Budget and Actual Cost", w: "Money planned and money spent.",
+              u: "Enters the budget at planning, and the actual cost when it is known.",
+              s: "Shows cost against budget and warns when the budget is passed.",
+              r: "Who enters the actual cost, and from which source, is open (CP-25)." },
+            { n: "7.2 Cost per Result", w: "What each lead or attendee cost.",
+              s: "Works out the cost per lead, per attendee and per registration.",
+              r: "What counts as a result is open (CP-04)." },
+            { n: "7.3 Event Comparison", w: "Which events to repeat.",
+              s: "Lists events side by side by cost, leads, converted leads and linked orders, by year.",
+              r: "How to judge an event is open (CP-26)." },
+            { n: "7.4 Expense Lines (to confirm)", w: "The detail of spending.",
+              s: "Keeps expense lines such as travel, vendor and material against a campaign, only if finance wants the detail in Salesforce.",
+              r: "Open (CP-25)." }
+          ],
+          outcome: "Management can compare what campaigns and events cost with what they gave back.",
+          q: ["CP-25", "CP-26"]
+        },
+        {
+          id: "rp", no: 8, name: "Reports and Dashboards",
+          short: "Campaign performance, lead engagement and event results.",
+          purpose: "The agreed scope asks for campaign performance tracking, lead engagement visibility and marketing reports. The Tableau dashboards in the agreed scope include campaigns.",
+          points: [
+            "Declarative first: standard campaign reports and dashboards. Engagement numbers from the marketing tool (sent, opened, clicked) must be copied into Salesforce to appear in Salesforce reports (needs verification).",
+            "Tableau Cloud dashboards include campaigns (agreed). The licence and refresh time are set in Other Integration (Module 13).",
+            "Dormant dealers and reactivations are in the agreed Dealer 360 reports. This module adds which campaign brought them back.",
+            "Sessions asked to analyse what dealers keep asking for, such as collateral. That is a case report (CM-25) if the requests are raised as cases."
+          ],
+          parts: [
+            { n: "8.1 Campaign Performance", w: "How each campaign did.",
+              s: "Shows sent, delivered, opened, clicked, replied, registered, attended and converted, by campaign, channel, region and product." },
+            { n: "8.2 Lead Engagement", w: "How engaged each lead is.",
+              s: "Shows engagement and score for each lead, the hot prospects, and the score trend.",
+              r: "Needs the scoring rules (CP-14)." },
+            { n: "8.3 Journey Results", w: "How the three journeys do.",
+              s: "Shows how many entered, finished and converted in each journey, and how many dormant dealers were reactivated." },
+            { n: "8.4 Event Results and ROI", w: "What events gave back.",
+              s: "Shows cost, leads and linked orders by event.",
+              r: "Needs cost and result rules (CP-25, CP-26)." },
+            { n: "8.5 Opt-outs and Delivery Health", w: "Are messages reaching people.",
+              s: "Shows opt-out rate, bounces and failed messages by channel." },
+            { n: "8.6 Management Dashboard", w: "The view for management.",
+              s: "A campaign dashboard in Tableau Cloud, filtered by region, product and period.",
+              r: "Which reports and dashboards go first, and who sees which, is open (CP-27)." }
+          ],
+          outcome: "Management sees which campaigns, channels and events work, and which do not.",
+          q: ["CP-27"]
+        }
+      ],
+
+      /* ---------- journey paths ---------- */
+      flow: {
+        start: {
+          name: "Every campaign starts here", color: "#475569",
+          steps: [
+            { id: "cg1", t: "A business goal", sub: "cp", q: ["CP-02"], d: "Marketing, sales or management wants to reach people: to find new dealers, wake up dormant ones, sell more to active ones, or fill an event." },
+            { id: "cg2", t: "Campaign record created", sub: "cp", q: ["CP-02", "CP-04"], d: "Name, type, goal, dates, owner, region and products are entered, and a target is set." },
+            { id: "cg3", t: "Audience picked", sub: "au", q: ["CP-06"], d: "Segments are built from Salesforce data. People who opted out, are blocked or were messaged recently are left out." },
+            { id: "cg4", t: "Content and channel chosen", sub: "ct", q: ["CP-11", "CP-12"], d: "An approved template in the right language, sent by WhatsApp, SMS or email." },
+            { id: "cg5", t: "Approved to go", sub: "cp", q: ["CP-03"], d: "A check before the first send (to confirm)." }
+          ]
+        },
+        lanes: [
+          {
+            id: "nurture", name: "New dealer or prospect (agreed)", color: "#2563eb", icon: "🌱",
+            outcome: "A prospect who knows the company and places a first order",
+            steps: [
+              { id: "cn1", t: "Prospect created or qualified", sub: "jy", q: ["CP-15"], d: "A new dealer prospect comes in through Lead Management. This starts the journey." },
+              { id: "cn2", t: "Welcome and company information", sub: "jy", q: ["CP-15"], d: "A first message that says who Kan Biosys is and what it offers." },
+              { id: "cn3", t: "Product and training invite", sub: "jy", q: ["CP-15"], d: "Product information, and an invite to a webinar or a dealer meeting." },
+              [
+                { id: "cn4", t: "Engagement scored", sub: "jy", q: ["CP-14"], d: "Clicks, replies and registrations add points. Fit is graded by your criteria." },
+                { id: "cn5", t: "Replies sent to a person", sub: "rs", q: ["CP-22"], d: "A reply or a question goes to the call centre or the owner within the agreed time." }
+              ],
+              { id: "cn6", t: "First order, or no response", sub: "jy", q: ["CP-15"], d: "The journey ends at the first order. If nothing happens, the prospect goes to the cold list for later re-engagement." }
+            ]
+          },
+          {
+            id: "dorm", name: "Dormant dealer (agreed)", color: "#b45309", icon: "⏰",
+            outcome: "A dormant dealer back to buying, or confirmed lost",
+            steps: [
+              { id: "dr1", t: "Dealer flagged dormant", sub: "jy", q: ["CP-16"], d: "No purchase for the agreed number of days. The data comes from SAP orders." },
+              { id: "dr2", t: "Message sent", sub: "jy", q: ["CP-16"], d: "A WhatsApp or SMS message in the dealer's language (to confirm)." },
+              { id: "dr3", t: "Field follow-up task", sub: "rs", q: ["CP-16"], d: "If there is no reply, a task goes to the territory manager and shows in the next visit." },
+              { id: "dr4", t: "Offer, if agreed", sub: "jy", q: ["CP-16"], d: "A scheme or special offer. What it may include is open." },
+              { id: "dr5", t: "Dealer orders, or manager review", sub: "jy", d: "An order ends the journey and counts as a reactivation. No order after the last step goes to a manager review." }
+            ]
+          },
+          {
+            id: "cross", name: "Existing dealer: product and cross-sell (agreed)", color: "#15803d", icon: "🛒",
+            outcome: "An active dealer who tries more of the right products",
+            steps: [
+              { id: "xs1", t: "Dealer and focus product matched", sub: "jy", q: ["CP-17"], d: "Dealers who buy some products but not the focus products for their crops." },
+              { id: "xs2", t: "Product message sent", sub: "ct", q: ["CP-13"], d: "Product information in the dealer's language, from the approved content list." },
+              { id: "xs3", t: "Scheme or offer shown", sub: "ct", d: "A scheme or offer that applies to this dealer only." },
+              [
+                { id: "xs4", t: "Replies and Yes or No saved", sub: "rs", q: ["CP-22"], d: "The reply is saved on the campaign member and on the dealer record." },
+                { id: "xs5", t: "Visit brief shows the campaign", sub: "rs", q: ["CP-23"], d: "The territory manager sees what the dealer was sent before the next visit." }
+              ],
+              { id: "xs6", t: "Order, or no order", sub: "jy", q: ["CP-04"], d: "An order after the campaign is counted as a conversion, as an indication. It is not proof the message caused it." }
+            ]
+          },
+          {
+            id: "field", name: "Event or field campaign (to confirm)", color: "#7c3aed", icon: "🎪",
+            outcome: "Everyone met on the ground is on record and followed up",
+            steps: [
+              { id: "fe1", t: "Event planned", sub: "ev", q: ["CP-18"], d: "Type, place, territory, date, owner and budget are saved on a field campaign." },
+              { id: "fe2", t: "Invites and registrations", sub: "ev", d: "Dealers and farmers in the area are invited. Registration is online or by the field team." },
+              { id: "fe3", t: "Attendance recorded", sub: "ev", q: ["CP-19"], d: "A QR code, a short form or a visiting card adds each person as attended." },
+              [
+                { id: "fe4", t: "New people become leads", sub: "rs", q: ["CP-07"], d: "A lead is created for each new person, after a duplicate check, with the event as the source." },
+                { id: "fe5", t: "Nearby dealer linked", sub: "ev", d: "A farmer lead is linked to the dealer near the farmer." }
+              ],
+              { id: "fe6", t: "Follow-up tasks", sub: "ev", q: ["CP-20"], d: "Each lead gets an owner and a due date. A late task reminds the owner and the manager." },
+              { id: "fe7", t: "Cost and results compared", sub: "bd", q: ["CP-25", "CP-26"], d: "Cost, leads and linked orders are shown by event, so management can decide which events to repeat." }
+            ]
+          }
+        ],
+        engine: {
+          name: "Always running: behind every journey", color: "#b45309",
+          steps: [
+            { id: "cz1", t: "Consent checked before every send", sub: "au", q: ["CP-09"], d: "A person who opted out, or never agreed, is not messaged on that channel." },
+            { id: "cz2", t: "Message sent through the provider", sub: "ct", q: ["CP-12"], d: "WhatsApp provider, SMS provider or Marketing Cloud, using the approved template." },
+            { id: "cz3", t: "Replies, clicks and opt-outs come back", sub: "rs", d: "Each response is saved against the person and the campaign." },
+            { id: "cz4", t: "Results saved on the campaign", sub: "rp", q: ["CP-27"], d: "Reports and dashboards read the same campaign records." }
+          ]
+        }
+      },
+
+      /* ---------- questions ---------- */
+      questions: [
+        { id: "CP-01", sub: "cp", q: "Which marketing product and licence do you have or plan to buy: Marketing Cloud Engagement, Account Engagement, or both? Is the WhatsApp channel included? Who will run it after handover?", why: "The agreed scope mixes journey terms (Marketing Cloud Engagement) with prospect, scoring and grading terms (Account Engagement). These are different products with separate licences (needs verification). The licences are not yet bought. The choice decides what can be built and what it costs. Q-16 and OI-10 ask the same." },
+        { id: "CP-02", sub: "cp", q: "Which campaign types do you run (digital campaign, scheme, exhibition, conference, van campaign, farmer meeting, field day, dealer meeting, webinar)? Which statuses does a campaign pass through? Do you need a season or theme above single campaigns?", why: "The agreed scope says to create and manage campaigns but gives no types. Types decide record types, fields and reports." },
+        { id: "CP-03", sub: "cp", q: "Who approves a campaign before the first send, and does it depend on audience size or budget? Who approves product and disease content?", why: "A message to thousands of dealers cannot be called back. Approval is not in the agreed scope." },
+        { id: "CP-04", sub: "cp", q: "What is a conversion for each audience? For dealers it may be an order. For farmers it may be a reply, a visit to a dealer, or a cashback claim with proof. Which of these can you really measure?", why: "A 4 percent WhatsApp conversion for farmers was mentioned. A farmer buys on the dealer's own system, not in Salesforce, so a purchase cannot be seen without proof of purchase or dealer data." },
+        { id: "CP-05", sub: "au", q: "How many contacts will be in the marketing tool at the start and in 2 to 3 years: dealers, prospects, farmers and business customers? How many messages a month on each channel?", why: "Marketing Cloud and WhatsApp are priced by contacts and messages (needs verification). A farmer list can be far larger than the dealer list." },
+        { id: "CP-06", sub: "au", q: "Which dealer filters do you need first: state, territory, dealer level, last order date, dormant status, product bought, focus crop? Is each one in Salesforce or in SAP?", why: "Filters need clean fields on every dealer. Fields that are only in SAP must come through the SAP link first." },
+        { id: "CP-07", sub: "au", q: "Do you want farmer campaigns in the first release? How many farmers are in the database, which fields (crop, village, location, language) are filled, and have farmers agreed to be contacted?", why: "Farmer data was described as delayed and scattered. A distance rule needs a location on each farmer. Messaging without consent is a legal and brand risk." },
+        { id: "CP-08", sub: "au", q: "Should B2B and export customers be reached through the same tool, and with which content (technology, ROI, events)? Do you want campaigns to bring cold leads back?", why: "The B2B team uses email, unpaid LinkedIn posts and events. Cold leads are brought back by greetings and campaigns today." },
+        { id: "CP-09", sub: "au", q: "Can you prove consent for the contacts in Mailchimp and other lists? How should opt-outs be recorded, and who checks them?", why: "A move from Mailchimp is to be evaluated. Lists without proof of consent should not move." },
+        { id: "CP-10", sub: "au", q: "How many messages may one person get in a week or a month? Should a dealer with an open complaint or a block be left out?", why: "Too many messages cause opt-outs. Leaving out people with a complaint needs Case Management (Module 09)." },
+        { id: "CP-11", sub: "ct", q: "Who writes the content and builds the email templates: your content team, or us? Do brand guidelines exist, and in what form? Which forms and landing pages do you need first?", why: "Sessions said content writers and the social media team create the content, and that templates are built once. Building templates takes time." },
+        { id: "CP-12", sub: "ct", q: "Which channels do you want first: WhatsApp, SMS, email, push? Should a company WhatsApp channel replace the dealer WhatsApp groups, and who answers the replies?", why: "A group cannot be copied one for one. WhatsApp needs approved templates and opt-in. SMS in India needs registered sender names. Push needs a mobile app (needs verification)." },
+        { id: "CP-13", sub: "ct", q: "Which languages are needed, and who translates and approves them? Is there one master content list for domestic campaigns?", why: "Content is mainly Hindi and Marathi, with a few more. Each language is a separate template, and WhatsApp templates are approved one by one." },
+        { id: "CP-14", sub: "jy", q: "How do you want to score and grade? Which actions earn points (open, click, reply, registration)? Which facts decide the grade (shop size, crops, state)? What score passes a prospect to sales?", why: "The agreed scope asks for scoring and grading on your criteria, and none are given. A score must not turn into a second dealer level." },
+        { id: "CP-15", sub: "jy", q: "New Dealer or Prospect Nurturing: who enters the journey and when? Which messages, how many days apart, and on which channel? What ends it?", why: "The agreed scope names this journey but leaves audience, entry, exit, content and timing to design." },
+        { id: "CP-16", sub: "jy", q: "Dormant Dealer Reactivation: after how many days without a purchase is a dealer dormant? Which messages, and what may the offer include? Who follows up, and when?", why: "Same as D-13. An offer with no rule can go to the wrong dealer. Sessions said a revival can include credit or a goodwill gesture." },
+        { id: "CP-17", sub: "jy", q: "Existing Dealer Product and Cross-sell: how is a focus product decided for a dealer (focus crops, region, stock gap)? Should low stock or near-expiry stock start an offer?", why: "Dealers manage 3 to 5 focus crops. Stock data comes from dealer statements that are uploaded, not live, so a stock trigger can be wrong." },
+        { id: "CP-18", sub: "ev", q: "Which field events must the first release cover: exhibitions, conferences, van campaigns, farmer meetings, field days, dealer meetings, webinars? Does attending a webinar or training count on the dealer's capability record?", why: "Field events were raised in discussions and are not in the agreed scope. A smaller first release is safer." },
+        { id: "CP-19", sub: "ev", q: "At a meeting with many people and little time, how should data be captured: QR registration, a short mobile form, or a photo of a visiting card? Do you accept an extra tool for card scanning?", why: "Typing 200 people is not realistic. Card scanning is not standard (needs verification) and needs a paid tool or AI extraction." },
+        { id: "CP-20", sub: "ev", q: "How fast must follow-up happen after an event, and who owns it: the event owner, the call centre or the nearest dealer?", why: "Forgetting to follow up was named as a major pain point. A due date and an owner on every task fix this." },
+        { id: "CP-21", sub: "ev", q: "Do you need a vendor list with agreed rates for van campaigns and local events? Who keeps it, and how many vendors are there?", why: "Manual tracking of vendor rates across seven states was raised. It is not in the agreed scope and is a small separate build." },
+        { id: "CP-22", sub: "rs", q: "Who answers replies and registrations: the call centre, the dealer's field owner or marketing? Within what time? Should a Yes or No reply to a scheme message be saved against the dealer?", why: "Same as AI-04 and AI-15. A reply nobody answers is worse than no campaign." },
+        { id: "CP-23", sub: "rs", q: "Should the dealer's visit brief show campaigns sent and coming? Should the Dealer Portal show upcoming activities for the dealer's area?", why: "Sessions asked that marketing activity be shown to dealers and referred to in visits. Portal display is not in the agreed portal list." },
+        { id: "CP-24", sub: "rs", q: "When dealers ask for collateral, samples or demo plots, should the request be a case, a task, or a request form to marketing?", why: "Marketing support requests were raised. Case Management covers service problems. A request is not a complaint, but it still needs an owner and a due date." },
+        { id: "CP-25", sub: "bd", q: "Do you want budget and actual cost on each campaign? Should expense lines such as travel and vendor bills sit in Salesforce, or stay with finance? Who enters the actual cost?", why: "Expenses were raised in discussions. Finance and SAP own payments. Copying bills creates two versions of the truth." },
+        { id: "CP-26", sub: "bd", q: "How should an event be judged: leads, qualified leads, orders within a number of days, or cost per lead? Over how long? Who decides to stop an event?", why: "Sessions asked to move effort from weak events to strong ones. Orders after an event show a link, not proof of cause." },
+        { id: "CP-27", sub: "rp", q: "Which campaign reports and Tableau dashboards do you want first, and who sees which? Should sent, opened and clicked numbers be stored in Salesforce, or stay in the marketing tool?", why: "Storing every message in Salesforce uses data storage (needs verification). The agreed scope includes campaign dashboards in Tableau. Their number and refresh time are set in requirement gathering." }
       ]
     }
   ]
