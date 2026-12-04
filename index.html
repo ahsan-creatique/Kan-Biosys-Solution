@@ -4676,6 +4676,528 @@ window.KB_DOC = {
         { id: "OI-15", sub: "mt", q: "For each outside provider (GST service, satellite portal, WhatsApp, SMS, Marketing Cloud, loyalty tool, Tableau), who signs the contract, who pays, and who watches usage?", why: "Under the agreed assumptions, third-party, middleware and provider cost is for Kan Biosys. Message and call volume can rise fast in the busy season. Someone must own each bill." },
         { id: "OI-16", sub: "mt", q: "Which website forms should create leads? Is a website chatbot or e-commerce link planned? Which SMS provider do you use, and are sender names and templates already approved?", why: "A website form is a simple, low-cost link. A chatbot and e-commerce events are not in the agreed scope. SMS in India needs approved sender names and templates, and that can take time. The Dealer Portal (DP-04) asks the same." }
       ]
+    },
+    {
+      id: "target", no: "14", icon: "📊", status: "active",
+      name: "Target vs Achievement and KPIs",
+      tagline: "Set targets once, count achievement from SAP and field records, and see who is ahead or behind, every month",
+      summary:
+        "This module replaces the yearly target sheets, the monthly year-to-date sales file and the hand-made KPI report card with one live view. " +
+        "Management sets the targets. Salesforce splits them down to region, territory, rep and product, keeps every revision, and compares them with what was really achieved. " +
+        "Sales, payments, returns and credit notes come from SAP. Visits, farmer visits, plans, quotes and opportunities come from Salesforce. " +
+        "The agreed scope covers targets by period, region, product and segment, five target types (revenue, volume, opportunity, quote and order), achievement %, manager views, monthly, quarterly and yearly dashboards, and finding high and low performers. " +
+        "Recovery targets, return rates, plan adherence, stock at the dealer counter and the monthly rep score are used today or were raised in discussions, but are not named in the agreed target list, so they are marked (to confirm). " +
+        "The biggest decision is one plain question: what counts as a sale? Until it is answered, two people can show two different achievement numbers for the same month. " +
+        "The module has ten sub-modules: target setting, approval and revision, where the actual numbers come from, sales and recovery KPIs, visit and dealer growth KPIs, the scorecard, exceptions, alerts and shortfall action, reports, and the connection to your systems.",
+
+      ui: {
+        typesTab: "Who is involved",
+        typesTag: "Who is involved",
+        typesTitle: "Five groups, <em>one number</em>",
+        typesSub: "A target only works if everyone counts the same way. Each group owns a different part of the number.",
+        typeLabels: ["Who", "What they do", "What they own", "Result"],
+        pathsTitle: "Three journeys, <em>side by side</em>",
+        pathsSub: "Every target starts the same way. Then sales and recovery, field activity, and the monthly review run side by side. Steps run top to bottom. Click any step for details.",
+        split: "the kind of number decides the journey"
+      },
+
+      types: [
+        { id: "mg", name: "Sales Head and top management", color: "#7c3aed", icon: "🏛️",
+          who: "The people who decide the yearly targets and review results",
+          source: "Set targets from the business potential of each territory and crop, approve revisions, and review top and low performers",
+          owner: "The target numbers and the rules for changing them",
+          end: "One approved target that everyone works to" },
+        { id: "mgr", name: "Regional, area and district managers", color: "#2563eb", icon: "👥",
+          who: "Managers who split targets and follow their team",
+          source: "Split the target to territories and reps, approve plans and changes, and hold the monthly review",
+          owner: "The split for their team and the monthly review",
+          end: "A team that knows its number and is followed every month" },
+        { id: "rep", name: "Field reps (territory managers and market development officers)", color: "#15803d", icon: "🧭",
+          who: "The reps who carry a target",
+          source: "See their own target and card, do dealer and farmer visits, collect money, and explain a miss",
+          owner: "Their own field records",
+          end: "A fair view of their own results" },
+        { id: "sco", name: "Sales Coordination and Sales Accounts", color: "#b45309", icon: "📋",
+          who: "The teams that build the monthly figures by hand today",
+          source: "Check the SAP numbers, run the month-end close, and answer questions on dealer accounts",
+          owner: "The month-end close and the accuracy of the figures",
+          end: "Monthly reports without manual Excel work" },
+        { id: "sys", name: "SAP team and Salesforce admin", color: "#475569", icon: "🧰",
+          who: "The SAP team (the data source) and the nominated Kan Biosys admin",
+          source: "SAP gives sales, payment, return and credit note data on a schedule. The admin looks after the settings, weights, bands and the nightly totals",
+          owner: "SAP data quality, and the settings table",
+          end: "Numbers arrive on time and can be traced back" }
+      ],
+
+      connects: [
+        { n: "Dealer 360 (Module 02)", d: "Dealer levels use the same sales, payment and return numbers. The dealer-to-rep and territory mapping decides who gets credit. Visit records feed the visit KPIs (TA-12, TA-17)" },
+        { n: "Farmer 360 (Module 03)", d: "Farmer visit records feed the farmer KPIs. A farmer visited by two reps is counted once (TA-30)" },
+        { n: "Product Management (Module 04)", d: "Product family, category and group, material code and the pack-to-litre rule are needed for product targets (P-04)" },
+        { n: "Dealer Portal (Module 05)", d: "A dealer forecast by product and month, if the portal collects it, can sit beside the dealer target (TA-06)" },
+        { n: "Opportunity (Module 06) and Quotation (Module 07)", d: "Opportunity targets and quote targets are measured from these records. Same question as O-23 (TA-02)" },
+        { n: "Sales and Volume Agreement (Module 11)", d: "An agreement is a promise by one customer. It is not a rep target, but it can inform one" },
+        { n: "SAP Integration (Module 12)", d: "Invoices, payments, returns, credit notes, ageing and order status come from here. This module only reads them (TA-40)" },
+        { n: "Other Integration (Module 13)", d: "Tableau Cloud dashboards, and WhatsApp and email alerts (OI-12, OI-09)" },
+        { n: "Export (Module 09, coming)", d: "Export and B2B targets and event results are not covered here. They follow with the Export module" }
+      ],
+
+      subModules: [
+        {
+          id: "ts", no: 1, name: "Target Setting",
+          short: "Set the yearly target once, and split it down to region, territory, rep, product and dealer.",
+          purpose: "Today management sets the yearly target from the business potential of each territory and crop, tells the team, and follows it in Excel. This sub-module keeps every target in one place and splits it down from the top.",
+          points: [
+            "Agreed scope: targets by period, region, product family, product category, customer segment and other agreed parameters. A target can be revenue, volume, opportunity, quote or order.",
+            "Management decides the numbers. Salesforce stores them, splits them and checks that the parts add up to the whole. It does not work out the business potential.",
+            "Both rupees and litres were mentioned as target units. Volume in litres needs the pack-to-litre rule from the Product module (P-04).",
+            "The year is taken as April to March, because the current year-to-date report runs from April (to confirm).",
+            "For opportunity targets, Salesforce has a standard forecast feature with quotas. Whether it fits and what licence it needs is open (needs verification, same as O-23). The other target types need a Target record with one line per period, owner and product group.",
+            "A blunt warning on size: a target for every dealer, product group and month grows fast. With 2,500 dealers and, for example, 10 product groups, that is 300,000 target lines a year, and four times more at 10,000 dealers. We recommend targets by rep or territory, product group and month, and a dealer target only as a yearly total or for key products (TA-04)."
+          ],
+          parts: [
+            { n: "1.1 Year, Quarter and Month", w: "The time frame of a target.",
+              u: "Management sees the year split into quarters and months.",
+              s: "Holds the target year, its quarters and months. A month target is entered, or taken as a share of the year.",
+              r: "Year start and any seasonal split are open. Crop seasons make months uneven, so an equal split may be wrong (TA-01)." },
+            { n: "1.2 Target Types", w: "What is being targeted.",
+              s: "Revenue in rupees, volume in litres, orders, quotes and opportunities, as in the agreed list. Each target line has one type, one period and one owner.",
+              r: "Which types you really use, and whether rupees, litres or both, is open (TA-02). Recovery, visit and farmer targets sit in sub-modules 4 and 5 and are (to confirm)." },
+            { n: "1.3 Who or What Carries a Target", w: "The levels of a target.",
+              u: "A manager sees the targets of everyone below. A rep sees only their own.",
+              s: "Company, region, area, district, territory (Taluka) and rep. Each line can also carry a product family, category or group, and a customer segment if used. The reporting line is regional manager, area manager, district manager, then territory manager or market development officer.",
+              r: "Some levels are optional in some places, so the roll-up must skip a missing level. Whether a manager's target is the total of the team or a separate number is open (TA-05)." },
+            { n: "1.4 Split Down", w: "From the top to the rep.",
+              u: "A manager gives each person a share of the target and saves it.",
+              s: "Splits a regional target to areas, districts, territories, reps and product groups by the shares the manager sets. Warns when the parts do not add up to the whole.",
+              r: "Whether a rep may carry more or less than the total of their territories is open (TA-05)." },
+            { n: "1.5 Dealer Plan", w: "A yearly plan for a dealer.",
+              u: "The rep discusses the dealer plan, with a monthly split, with the dealer.",
+              s: "Where used, a dealer plan holds a yearly target and a month split. A dealer forecast by product and month, if the dealer portal collects one (to confirm), can show beside it as a guide.",
+              r: "A dealer target at product level is the heavy option (TA-04). Whether a dealer forecast may change the target, or only guide it, is open (TA-06)." },
+            { n: "1.6 Load by File", w: "Bring in the yearly plan.",
+              u: "The admin loads the yearly plan as an Excel file on a set template.",
+              s: "Checks the file for an unknown product, an unknown territory or parts that do not add up, and loads only a clean file. Errors come back as a list.",
+              r: "A yearly load by file is the simplest start. A screen to edit every number one by one is not needed at first." }
+          ],
+          outcome: "One set of targets, from the company down to each rep and product, with no Excel copies.",
+          q: ["TA-01", "TA-02", "TA-03", "TA-04", "TA-05", "TA-06"]
+        },
+        {
+          id: "ap", no: 2, name: "Approval, Revision and Locking",
+          short: "Approve the targets, lock them, and change them only with approval and a record.",
+          purpose: "Targets are set yearly and told to the team. They can be revised in a month to deal with a shortfall, but only with approval. This sub-module gives the approval and the revision a clear path.",
+          points: [
+            "Today targets are decided by management and communicated. There is no approval record in a system.",
+            "A monthly revision is possible, but needs approval. Who approves is not clear (TA-07).",
+            "Declarative first: an approval step on the target and a locked record after approval. No code is needed (needs verification of the exact set-up).",
+            "Keep the original target and every revision. A revised target must not erase the old one. Otherwise nobody can see how far a rep really was from the first target (TA-08)."
+          ],
+          parts: [
+            { n: "2.1 Approve the Yearly Target", w: "Sign-off before the year starts.",
+              u: "A manager submits the target of the team. The approver approves, or rejects with a remark.",
+              s: "Tells the approver, records who approved and when, and locks the target on approval.",
+              r: "The approver chain and the date by which targets must be final are open (TA-07)." },
+            { n: "2.2 Monthly Revision", w: "Changing a month's target.",
+              u: "A manager asks to change a month target and gives a reason, for example a shortfall.",
+              s: "Creates a revision request and sends it for approval. On approval, saves the new figure as a new version. The old versions stay.",
+              r: "Whether achievement % is shown against the original target, the revised target or both is open. We suggest showing both (TA-08)." },
+            { n: "2.3 Lock and Record", w: "No silent changes.",
+              s: "An approved target cannot be edited directly. Every change is logged with who, when and why." },
+            { n: "2.4 Target Notice", w: "Telling people their number.",
+              u: "The rep sees their own target and progress on the home screen of the app.",
+              s: "Tells the rep and the manager when a target is approved or revised.",
+              r: "The channel (app, email or WhatsApp) is open (TA-09)." }
+          ],
+          outcome: "Everyone works from the same approved target, and every change has a reason and an approver.",
+          q: ["TA-07", "TA-08", "TA-09"]
+        },
+        {
+          id: "ac", no: 3, name: "Achievement: Where the Actual Numbers Come From",
+          short: "Decide what counts as a sale, and count it the same way every time.",
+          purpose: "A target is only useful if achievement is counted in one agreed way. Today sales and recovery are put together by hand from SAP and the daily bank sheet, and then followed in Excel month by month.",
+          points: [
+            "Agreed scope: track actual achievement against the assigned targets and calculate achievement %.",
+            "SAP holds the official sales, payment, return and credit note data. Salesforce holds the orders, quotes, opportunities and visits made by the team. So each target type has its own source.",
+            "The big decision is what counts as a sale: an order booked, an order accepted by SAP, goods dispatched, an invoice raised, or an invoice paid. Each gives a different number for the same month (TA-10). We recommend invoice value, less returns and credit notes, as the sales achievement, with order value shown as an early figure beside it. This needs your decision.",
+            "Do not total many thousands of invoice lines every time a dashboard opens. We recommend a nightly job that saves one total per rep, dealer, product group and month. Saved totals keep dashboards fast and let a closed month stay fixed (needs verification of data volume).",
+            "Salesforce reads SAP numbers. It does not repeat SAP's discount or ageing calculations."
+          ],
+          parts: [
+            { n: "3.1 What Counts as Sales", w: "One source for each target type.",
+              s: "Revenue and volume: SAP invoices. Orders: Salesforce orders that SAP has accepted. Quotes: Salesforce quotes (Module 07). Opportunities: Salesforce opportunities (Module 06). Recovery: SAP payment receipts (sub-module 4).",
+              r: "The sales definition is open (TA-10)." },
+            { n: "3.2 Returns and Credit Notes", w: "Sales that come back.",
+              s: "Brings returns and credit notes from SAP and takes them off the sales figure, either of the month of the original sale or of the month they are posted.",
+              r: "Which rule, and whether a return of expired goods is taken off, are open (TA-11). The return rate also feeds the dealer levels (Module 02), so one return number must be used in both places." },
+            { n: "3.3 Credit to the Right Person", w: "Which rep gets the sale.",
+              s: "Every dealer belongs to a territory and a rep. A sale is credited to the rep who owns the dealer on the invoice date, even if the order came by phone, WhatsApp, the portal or the office. When a vacant territory is covered by a manager, the sale goes to that manager.",
+              r: "The rule for a dealer that moves in the middle of a month, and for vacant territories, is open (TA-12)." },
+            { n: "3.4 Litres and Pack Sizes", w: "One unit for volume.",
+              s: "Converts each pack to litres using the Product module rule, so that different pack sizes add up. Products are matched by material code, not by name. A product with a missing or wrong code goes to a review list, and is never dropped without notice.",
+              r: "The pack-to-litre rule is open in Module 04 (P-04). Different names for one product were seen in the data, so the review list matters." },
+            { n: "3.5 Monthly Close", w: "Fixing a month.",
+              s: "On a set day, the month is closed and its figures are frozen. A late SAP posting after that day shows as an adjustment in the next month, with a note. A closed figure is never changed silently.",
+              r: "The cut-off day, and how adjustments are shown, are open (TA-13)." },
+            { n: "3.6 Achievement %", w: "The score itself.",
+              s: "Achieved divided by target, times 100, by rep, team, region, product and period. Shown month to date, quarter to date and year to date, for the original and the revised target.",
+              r: "Whether over-achievement in one product can cover a shortfall in another, and whether a score is capped at 100%, is open (TA-14)." }
+          ],
+          outcome: "One agreed number for sales, saved per rep, product and month, and a closed month that stays fixed.",
+          q: ["TA-10", "TA-11", "TA-12", "TA-13", "TA-14"]
+        },
+        {
+          id: "sr", no: 4, name: "Sales, Recovery and Returns KPIs (to confirm)",
+          short: "Measure money collected, returns and stock, with the same SAP numbers as the dealer levels.",
+          purpose: "Besides selling, reps are measured on collecting money and on low returns. These are in today's monthly KPI report card and in the dealer rules, but they are not named in the agreed target list.",
+          points: [
+            "Sales targets are in the agreed scope. Recovery, return and stock KPIs were raised in discussions, so all of them are (to confirm).",
+            "Money collected should come from SAP payment receipts, not from the rep's own entry at the visit. The rep's entry is a promise that SAP later confirms (Dealer 360, D-23). We recommend counting only receipts posted in SAP as recovery achieved (TA-15).",
+            "Ageing groups are used today: inside the cash discount window (15, 30 or 45 days), green (45 to 75), orange (75 to 90), red (90 to 105), critical (105 to 120) and blocked (over 120 days). Recovery KPIs can use the same groups.",
+            "A return rate under 3% was mentioned as the good level, and 3% and 30% as thresholds. Their exact meaning is open (TA-17)."
+          ],
+          parts: [
+            { n: "4.1 Sales KPIs", w: "How much was sold.",
+              u: "The rep sees sales value and litres against target, by product group.",
+              s: "Shows the share of target reached so far, sales per dealer, and growth against the same month last year (needs a year of history)." },
+            { n: "4.2 Recovery KPIs", w: "How much money was collected.",
+              u: "The rep sees money to collect and money collected, by dealer, with ageing.",
+              s: "Compares collected amount from SAP receipts with the recovery target. Shows outstanding by ageing group and dealers over 90 days.",
+              r: "Whether recovery % is collected against target or against outstanding, and how a recovery target is set, are open (TA-15, TA-16)." },
+            { n: "4.3 Return KPIs", w: "How much comes back.",
+              s: "Return value divided by sales value, per dealer and per rep, with a flag above the agreed rate.",
+              r: "The return rule and thresholds are open (TA-17). Returns come from SAP records (Module 12, SI-15)." },
+            { n: "4.4 Waiting and Blocked Orders (to confirm)", w: "Orders that are stuck.",
+              s: "Shows orders waiting, orders held for credit, and orders older than 90 days, by dealer and by rep. Old pending orders are cleared, and dues settled, before new demand work starts.",
+              r: "Whether this is a rep KPI or only a manager list is open (TA-18)." },
+            { n: "4.5 Stock at the Dealer Counter (to confirm)", w: "Is stock where the sale will happen.",
+              s: "Compares the stock reported by the dealer with the level agreed for the dealer and product. A level of 100 litres per store for a main product was mentioned, with 70 litres in place at the time.",
+              r: "Stock comes from the dealer's stock statement, not from SAP (Module 02, D-21). The agreed level, and whether it is a KPI, are open (TA-18)." }
+          ],
+          outcome: "A rep sees sales, money collected, returns and stock in one view, built from the same numbers as the dealer levels.",
+          q: ["TA-15", "TA-16", "TA-17", "TA-18"]
+        },
+        {
+          id: "vf", no: 5, name: "Visit, Farmer and Dealer Growth KPIs",
+          short: "Count field effort and dealer growth from the same visit records, and show quality beside quantity.",
+          purpose: "Field discipline is measured today in a monthly KPI report card and in daily trackers. The agreed scope includes visit reports, the Visit Productivity and Commercial Outcomes dashboard and dealer acquisition numbers. This sub-module says what is counted and how.",
+          points: [
+            "Visits are counted from the visit records in Dealer 360 and Farmer 360 (Modules 02 and 03). Nothing is entered twice.",
+            "A dealer visit counts as complete only when stock is entered and a visit outcome is chosen. A visit closed without them is marked incomplete and the manager is told.",
+            "The discussions asked for productive visits, not only frequent ones. A productive visit ends with an order, an expected order, a collection or another agreed result (TA-19).",
+            "Today a plan is only a weekly pop-up, with no approval and no comparison with what happened. The new process asks for a fortnightly plan, manager approval and change requests. The agreed scope has journey planning and route visibility only, so approval and adherence % are (to confirm) (TA-20)."
+          ],
+          parts: [
+            { n: "5.1 Dealer Visit KPIs", w: "Is the field team doing the right visits.",
+              s: "Visits done against planned, missed and cancelled visits, visits above the allowed number for a dealer, visits closed without stock, productive visits, orders per visit, average order value per visit, visit time, market news captured and schemes discussed.",
+              r: "The meaning of productive is open (TA-19). The allowed visits per dealer is open in Dealer 360 (D-18)." },
+            { n: "5.2 Plan Adherence (to confirm)", w: "Did the rep follow the plan.",
+              u: "The rep submits a fortnightly plan for the manager to approve. At check-in, the app shows the planned Taluka for the day.",
+              s: "Compares the approved plan with where the rep checked in. A day counts when the check-in is in the planned Taluka. Adherence % is matching days divided by planned days, times 100. Each mapped Taluka should be visited at least once a month. Leave, holidays and training or review days are left out.",
+              r: "Whether the plan, approval and adherence belong in this project, and the pass mark, are open (TA-20, TA-21)." },
+            { n: "5.3 Farmer Visit KPIs", w: "Is the farmer base growing and visited.",
+              s: "Farmer visits done against the monthly norm, new farmers added, User and Non-User split, coverage by village and dealer, satisfaction trend, and field day attendance against testimonials. A farmer visited by two reps in the same period is counted once.",
+              r: "Farmer visits are called a mandatory part of a rep's KPI. The monthly norm for each role is open (TA-22)." },
+            { n: "5.4 Dealer Growth KPIs", w: "Are there more active, repeating dealers.",
+              s: "New dealer prospects, qualified prospects, first orders, dealers waiting for a SAP code, new active dealers, repeat dealers, stage-wise conversion and ageing, dormant dealers and revivals, overdue follow-ups and the active dealer count. These are the dealer acquisition numbers in the agreed scope.",
+              r: "Today active includes dealers that do and do not order, and a dealer with no order for a set time is non-transacting. The number of days is open (D-05, D-13)." },
+            { n: "5.5 Teams That Do Not Sell (to confirm)", w: "KPIs for other teams.",
+              s: "Demand generation, advisory and call centre teams do not carry sales targets. Activity KPIs could be used instead, for example Non-User farmer leads actioned within 48 hours. Event and B2B lead results follow with the Export module.",
+              r: "Whether these teams get KPIs in Salesforce at all is open (TA-23)." }
+          ],
+          outcome: "Field effort and results are counted from the same visit records, with productive visits shown beside the number of visits.",
+          q: ["TA-19", "TA-20", "TA-21", "TA-22", "TA-23"]
+        },
+        {
+          id: "sc", no: 6, name: "Scorecard, Ratings and Performance Review (to confirm)",
+          short: "A monthly card for every rep, a team view for managers, and a recorded review.",
+          purpose: "Today a monthly KPI report card per field employee covers sales, recovery, dealer visits, farmer visits, new dealer onboarding and dealer activity, and it is built by hand. This sub-module builds it inside Salesforce and uses it to find high and low performers, as the agreed scope asks.",
+          points: [
+            "The agreed scope says to identify underperforming and high-performing reps, but not how. We need KPI weights, score bands and a minimum period (TA-24).",
+            "The card is only as good as its parts. Always show each KPI beside the score. A single score without its reasons hides more than it shows.",
+            "Different roles do different work, so one card for all is a poor fit. Territory managers, district managers, area managers and regional managers need their own cards (TA-25).",
+            "We do not recommend working out incentives or pay in Salesforce. The rules change every year and a mistake becomes a payroll problem. A monthly figure can be exported to the team that does it (TA-26)."
+          ],
+          parts: [
+            { n: "6.1 Monthly Card per Rep", w: "One page of results.",
+              u: "The rep opens the month card on the phone, sees each KPI against its target, with a colour for ahead, on track or behind.",
+              s: "Builds the card from the saved monthly figures: sales, recovery, returns, dealer visits, farmer visits, new dealers, dealer activity and plan adherence (to confirm). Shows month to date, last month and the trend." },
+            { n: "6.2 Weights and Bands", w: "How the score is made.",
+              s: "Each KPI has a weight and the weights add up to 100. Score bands (for example top, good and needs help) are set by management. Both sit in a settings table, so they can change without code.",
+              r: "Weights are open. Weights for returns and recovery were discussed for dealers, not for reps (TA-24)." },
+            { n: "6.3 Manager View", w: "The team at a glance.",
+              u: "The manager sees everyone in the team, sorted by score, and opens any rep's card.",
+              s: "Uses the reporting line, so a manager sees their own team only. Shows a region-wise and team-wise summary.",
+              r: "Who sees which card is open (TA-25)." },
+            { n: "6.4 Top and Low Performers", w: "Who needs praise, who needs help.",
+              s: "Lists top and low performers each month for the Sales Head and Sales Coordination. A low band for two months in a row flags a review.",
+              r: "The bands and the number of months are open (TA-24)." },
+            { n: "6.5 Review Notes", w: "A recorded monthly review.",
+              u: "The manager writes the review notes and the agreed actions on the rep's card.",
+              s: "Saves the notes with the date and creates follow-up tasks. The next card shows if the action was done.",
+              r: "Who reviews whom is open (TA-25)." },
+            { n: "6.6 History", w: "Every month kept.",
+              s: "Keeps the card of each month, so a trend is visible, also after a rep moves to another territory." }
+          ],
+          outcome: "Every rep and manager sees the same monthly card, with its reasons, and the review is recorded.",
+          q: ["TA-24", "TA-25", "TA-26"]
+        },
+        {
+          id: "ex", no: 7, name: "Exceptions and Special Cases",
+          short: "A rule for every special case, so the numbers stay fair and can be explained.",
+          purpose: "Real life breaks simple rules. These cases came up in the working sessions and in the visit and plan rules. Each needs a rule, or the KPIs will feel unfair and people will stop trusting them.",
+          points: [
+            "For each case we say what we suggest. The rule itself is yours to confirm.",
+            "The aim is that no rep is marked down for something the situation caused.",
+            "Every exception needs a reason, and the number of exceptions per rep is itself a report, so an exception cannot turn into a loophole."
+          ],
+          parts: [
+            { n: "7.1 New Joiner, Transfer or Vacant Territory", w: "A person starts, moves or is missing.",
+              s: "A new joiner or transferred rep gets a part-month target in proportion to the days worked. A first plan is due within 3 working days. When a territory has no rep, its dealers are covered by the area or regional manager, and the target and sales stay with that manager until a rep is named.",
+              r: "Part-month or zero target in the first month, and who keeps the history after a move, are open (TA-27)." },
+            { n: "7.2 Leave, Holidays and Training", w: "Days when the rep is not in the field.",
+              s: "Public holidays, company off days, leave, and training or review days are left out of the visit and plan numbers. Leave is marked once, so no change request is needed. A weekly off day other than Sunday is set per employee.",
+              r: "Where leave is recorded today, and whether it needs a link, is open (OI-14). Whether the sales target is also reduced for leave is open (TA-28)." },
+            { n: "7.3 Dealer Not There, Zero Stock, Partial Stock", w: "A visit that cannot go as planned.",
+              s: "Dealer not available: the visit is marked Rescheduled with a reason, with no penalty. Zero stock: stock entry is still needed, with closing stock of zero. Partial check: the rep enters what is possible with a remark, and the manager is told.",
+              r: "Whether a Rescheduled visit counts as done, missed or neither is open (TA-29)." },
+            { n: "7.4 Order Outside a Visit", w: "An urgent order.",
+              s: "An urgent order outside a visit is saved as an off-beat order and the manager is told. It counts as sales of the dealer's rep, and not as a productive visit.",
+              r: "Orders by phone, portal and WhatsApp follow the same credit rule (TA-12)." },
+            { n: "7.5 No Network and Late Sync", w: "The village has no signal.",
+              s: "Visits saved with no network are synced within 24 hours of getting a network. A visit counts in the month it happened, not the month it synced. This works only if offline saving is allowed in the final design.",
+              r: "Offline support on mobile is limited and is decided in design (D-19). The month-end cut-off for late syncs is open (TA-13)." },
+            { n: "7.6 Same Farmer or Dealer Counted Twice", w: "Two people, one visit.",
+              s: "A farmer visited by two reps in the same period is flagged and counted once. A dealer visited more than the allowed number in a month is flagged to the manager, and the extra visits do not count as extra.",
+              r: "Who gets the credit for a double farmer visit is open (TA-30)." },
+            { n: "7.7 Disputed Outstanding and First Cash Orders", w: "Money cases.",
+              s: "If a dealer disputes the outstanding amount, the rep notes the dispute and Sales Coordination follows up. A disputed amount is shown separately. A new dealer's first three orders are paid in cash, so they must not show as overdue.",
+              r: "Whether a disputed amount counts against the rep until it is settled is open (TA-31)." },
+            { n: "7.8 Blocked Dealer", w: "A dealer cannot be billed.",
+              s: "A dealer blocked in SAP (over 120 days outstanding, or over the credit limit) can have an order placed, but it cannot go on to billing. Such an order should not count as sales until it is billed.",
+              r: "Counting sales at invoice solves most of this (TA-10). Whether the target is reduced for a blocked dealer is open (TA-32)." },
+            { n: "7.9 Dealer Moves to Another Rep", w: "Ownership changes in the month.",
+              s: "Sales before the move stay with the old rep. Sales after the move go to the new rep. Both keep their history.",
+              r: "The same rule is asked in TA-12." }
+          ],
+          outcome: "Every special case has a rule, a reason and a record, so numbers are fair and can be explained.",
+          q: ["TA-27", "TA-28", "TA-29", "TA-30", "TA-31", "TA-32"]
+        },
+        {
+          id: "al", no: 8, name: "Alerts, Escalations and Shortfall Action",
+          short: "Tell the right person early, and record the next step when someone falls behind.",
+          purpose: "When a rep or dealer falls behind, the right person should know early and there should be a clear next step. Today a shortfall leads to follow-up with the dealer, and a resolution matrix was discussed to close a gap through demand generation.",
+          points: [
+            "The alerts and escalation days below come from the visit, farmer and plan rules. The days and the people are (to confirm). Dealer 360 asks the same for dealer alerts (D-32). Each alert is built once and used in both places.",
+            "Too many alerts get ignored. We suggest a daily summary to managers, with only the serious ones sent at once (TA-33).",
+            "A shortfall plan is a short list of actions with an owner and a date. We recommend a simple action list on the rep or dealer record, not a new tool (TA-34)."
+          ],
+          parts: [
+            { n: "8.1 Target Alerts", w: "Behind target.",
+              s: "To rep and manager: achievement below an agreed line at set points in the month, recovery above or below target, and a month that ends below target. To regional heads: a summary of low reps.",
+              r: "The lines and the channel are open (TA-33)." },
+            { n: "8.2 Visit and Plan Alerts", w: "Behind on field work.",
+              s: "To rep and manager: a visit is due (48 hours before, then daily), a farmer visit missed for the day, check-in outside the planned Taluka, a plan not submitted after the 2nd, and a plan or change request waiting for approval. To Sales Head: visits done against planned, daily or weekly. To Sales Coordination: a weekly list of reps with no plan." },
+            { n: "8.3 Escalations", w: "Alerts that move up when nothing is done.",
+              s: "Visit missed on the planned date: manager next day. Two missed periods in a row: area or regional manager. Farmer visit missed 1 day: reporting manager. Missed 3 days in a row: area or regional manager. Recovery not collected for 3 visits in a row: regional manager. Outstanding over 90 days: Sales Head. Plan not sent by the 3rd: reporting manager. Not sent by the 5th: area or regional manager. Change request waiting over 24 hours: the manager's superior. Plan adherence under 70% for 2 months in a row: Sales Head review. Three or more unapproved deviations in a month: regional manager. Monthly farmer visit target missed: the monthly review.",
+              r: "The days and the chain are to be confirmed (TA-35)." },
+            { n: "8.4 Shortfall Plan", w: "A way to close the gap.",
+              u: "The manager and rep pick actions for a dealer or product that is behind: a dealer visit, a demand generation activity, product focus, stock placement or a scheme talk.",
+              s: "Creates tasks on the dealer or rep with an owner and a date, linked to the gap, and shows later if the gap closed. Stock is checked first: demand work starts when stock is at the counter.",
+              r: "A resolution matrix was mentioned and has not been shared. We need its rows, or we will propose a simple one (TA-34)." },
+            { n: "8.5 Slow and Dormant Dealers", w: "Dealers that stopped ordering.",
+              s: "Lists dealers with no order for the agreed days, for revival. Dealer levels (Module 02) decide the revival offer.",
+              r: "The number of days is open in Dealer 360 (D-13)." }
+          ],
+          outcome: "A rep or dealer that falls behind is noticed early, the right person is told, and the next step is recorded.",
+          q: ["TA-33", "TA-34", "TA-35"]
+        },
+        {
+          id: "rd", no: 9, name: "Reports and Dashboards",
+          short: "Live views for reps, managers and the Sales Head, in place of Excel files.",
+          purpose: "Replace the monthly year-to-date sales file, the daily trackers and the hand-made report card with live reports. The agreed scope includes dashboards for monthly, quarterly and yearly target achievement, and eight management dashboards in total.",
+          points: [
+            "This module feeds three of the eight agreed management dashboards: Territory and Sales Representative Performance, Visit Productivity and Commercial Outcomes, and Management Sales Overview.",
+            "Declarative first: standard Salesforce reports and dashboards on the saved monthly totals. Tableau Cloud is agreed for advanced views (OI-12).",
+            "Showing each person only their own numbers needs a dashboard that runs as the viewer. Salesforce limits how many of these an org can have, by edition (needs verification). With about 150 reps, this must be checked early (TA-36).",
+            "Demand forecasting is in the agreed scope, subject to data. It needs clean sales history by product and territory (needs verification)."
+          ],
+          parts: [
+            { n: "9.1 Target vs Achievement", w: "The main view.",
+              u: "A rep sees their own. A manager sees the team. The Sales Head sees all.",
+              s: "By rep, manager, team, region (state, district, territory), product family, category and group, for month, quarter and year, and month to date and year to date. Shows target, achieved, gap and achievement %, with a colour for ahead, on track or behind." },
+            { n: "9.2 Rep Performance and Rankings", w: "Who is ahead.",
+              s: "Top and low performers, trend by month and plan adherence (to confirm), with filters for region, product and manager." },
+            { n: "9.3 Visit, Plan and Farmer Reports", w: "Field work.",
+              s: "Reports built in Modules 02 and 03 join the scorecard here: visit compliance, orders against visits, stock entry compliance, recovery, farmer additions, top and bottom dealers, plan adherence by day and Taluka, plan submission on time, deviation reasons, and the monthly trend.",
+              r: "Each report is built once and shown in both places." },
+            { n: "9.4 Management Sales Overview", w: "The company page.",
+              s: "Company total against target by region and product, with sales, recovery, returns, new active dealers and pipeline in one page. Replaces the monthly year-to-date sales file kept by Sales Coordination.",
+              r: "Whether the daily cluster-wise sales and recovery sheet and the daily bank sheet stay in Excel or move here is open (TA-37)." },
+            { n: "9.5 Forecast", w: "Looking ahead.",
+              s: "A forecast of the next months by product and territory, from past sales, season and any dealer forecast, shown beside the target.",
+              r: "Needs clean history. The method and tool are open (TA-38, same as O-23)." },
+            { n: "9.6 Excel Download and Email", w: "For those who still need a file.",
+              s: "Reports can be downloaded to Excel and sent by email on a schedule to managers.",
+              r: "Who may download is open, because target and score data are sensitive (TA-39)." },
+            { n: "9.7 Tableau Cloud (agreed)", w: "Advanced views.",
+              s: "Targets are among the executive dashboard topics in the agreed Tableau scope. Tableau has its own licence cost, and Salesforce reports cover the daily need.",
+              r: "Which views need Tableau is open (OI-12)." }
+          ],
+          outcome: "Managers and reps see targets, achievement, KPIs and scores live, with no manual Excel.",
+          q: ["TA-36", "TA-37", "TA-38", "TA-39"]
+        },
+        {
+          id: "cn", no: 10, name: "Connection to Your Systems",
+          short: "What comes from SAP, what is made in Salesforce, and what leaves Salesforce.",
+          purpose: "This shows how each number travels: what SAP gives, what Salesforce makes, and what goes out to other tools. Each number has one owner and one path.",
+          points: [
+            "SAP stays the owner of sales invoices, payments, returns, credit notes, ageing and the dealer and product masters. Salesforce reads these and does not rebuild them.",
+            "Salesforce is the owner of targets, plans, visits, farmer visits, quotes, opportunities and reviews.",
+            "How often SAP data arrives decides how fresh the achievement is. The agreed list says a scheduled or API-based sync, with no time. A daily total is enough for targets, and a same-hour link is not needed (TA-40).",
+            "If SAP is late or fails, the saved total shows when it was last updated, and the failure shows on the same Integration Log as in Module 12."
+          ],
+          parts: [
+            { n: "10.1 From SAP: Sales and Returns", w: "Billing, returns and credit notes.",
+              s: "Billing documents, invoice header and lines, returns, and credit and debit notes come from SAP into Salesforce, in the agreed list. They give sales, litres and returns by dealer and product.",
+              r: "Fields, history available and timing are fixed with the SAP team before development (Module 12)." },
+            { n: "10.2 From SAP: Payments and Ageing", w: "Money collected and owed.",
+              s: "Payment receipts and clearing, transaction-level payment and ageing, and outstanding come from SAP. They give recovery achieved and the ageing groups.",
+              r: "Today recovery is put together from SAP and the daily bank sheet. Whether SAP alone has everything is open (TA-15)." },
+            { n: "10.3 From SAP: Orders", w: "What happened to an order.",
+              s: "The SAP sales order number, order status, and dispatch and delivery come from SAP. They give the order KPIs and the list of waiting orders." },
+            { n: "10.4 From SAP: Masters", w: "Dealers and products.",
+              s: "The dealer code and the product master with family, category, group and material code come from SAP. The dealer's Taluka and rep mapping stays in Salesforce. These decide who gets credit and which product group a sale falls in." },
+            { n: "10.5 Inside Salesforce", w: "Records the module reads.",
+              s: "Targets take their owner from the territory and the reporting line. Dealer and farmer visits, plans and stock entries feed the KPIs. Quotes and opportunities feed quote and opportunity targets." },
+            { n: "10.6 Nightly Totals", w: "The one calculation job.",
+              s: "A nightly job runs after the SAP sync. It totals SAP and Salesforce numbers by rep, dealer, product group and month into saved totals, rolls them up the reporting line, and refreshes the scorecard. It logs its own result.",
+              r: "This is where simple point and click is not enough. A small custom job is recommended because the data is large and the roll-up crosses several levels (needs verification)." },
+            { n: "10.7 What Leaves Salesforce", w: "Outputs.",
+              s: "Dashboards in Tableau Cloud, alerts by email, app or WhatsApp, Excel downloads, and the monthly year-to-date sales file that goes to HR today, if it is still needed.",
+              r: "Channels follow Module 13 (OI-09, OI-12). The HR file and other outputs are open (TA-41)." },
+            { n: "10.8 Tools in Use Today", w: "The current field app and the sheets.",
+              s: "The current field app, the monthly report card sheet, the daily cluster-wise sales and recovery sheet and the daily bank sheet. We suggest running Salesforce side by side for one or two months and explaining every difference before the old sheets are stopped.",
+              r: "The existing target and KPI formats have not been seen yet (TA-42)." },
+            { n: "10.9 Who Sees What", w: "Access to targets and scores.",
+              s: "A rep sees own target and card. A manager sees the team through the reporting line. The Sales Head and Sales Coordination see all. The admin looks after settings. Target amounts and scores are sensitive, so reports and fields are controlled by role.",
+              r: "Role rules are open (TA-25, TA-39)." }
+          ],
+          outcome: "Each number has one owner and one path. SAP numbers are read, not rebuilt, and everything refreshes on a known schedule.",
+          q: ["TA-40", "TA-41", "TA-42"]
+        }
+      ],
+
+      flow: {
+        start: {
+          name: "Every target starts here", color: "#475569",
+          steps: [
+            { id: "ta1", t: "Yearly target set from business potential", sub: "ts", q: ["TA-03"], d: "Management works out the business potential of each territory and crop and turns it into a yearly target." },
+            [
+              { id: "ta2", t: "Split to region, territory and rep", sub: "ts", q: ["TA-05"], d: "The target is split down the reporting line. The parts must add up to the whole." },
+              { id: "ta3", t: "Split to product groups and dealers", sub: "ts", q: ["TA-04"], d: "The target is also split by product group. A dealer target is kept at yearly level, or for key products, to avoid too many lines." }
+            ],
+            { id: "ta4", t: "Approved and locked", sub: "ap", q: ["TA-07"], d: "The approver signs off. The target is locked. A change later needs a revision request with a reason." }
+          ]
+        },
+        lanes: [
+          {
+            id: "sales", name: "Sales and recovery journey", color: "#2563eb", icon: "💰",
+            outcome: "Sales, money and returns counted once, against the right target",
+            steps: [
+              { id: "sl1", t: "Sale, payment or return posted in SAP", sub: "ac", q: ["TA-10"], d: "An invoice, a payment, a return or a credit note is posted in SAP. This is the official record." },
+              { id: "sl2", t: "Brought into Salesforce on schedule", sub: "cn", q: ["TA-40"], d: "The agreed SAP link brings the data. A daily refresh is enough for targets." },
+              [
+                { id: "sl3", t: "Matched to the dealer and its rep", sub: "ac", q: ["TA-12"], d: "The sale goes to the rep who owns the dealer on the invoice date. Phone, WhatsApp, portal and office orders follow the same rule." },
+                { id: "sl4", t: "Converted to litres and product group", sub: "ac", d: "Packs are changed to litres and matched by material code. A product with a missing code goes to a review list." }
+              ],
+              { id: "sl5", t: "Returns and credit notes taken off", sub: "ac", q: ["TA-11"], d: "Returns and credit notes reduce the sales figure by the agreed rule." },
+              { id: "sl6", t: "Nightly totals saved", sub: "cn", d: "One total per rep, dealer, product group and month is saved and rolled up the reporting line." },
+              { id: "sl7", t: "Compared with the approved target", sub: "ac", q: ["TA-08", "TA-14"], d: "Achievement % is shown for the original and the revised target." },
+              { id: "sl8", t: "Month closed and fixed", sub: "ac", q: ["TA-13"], d: "On the cut-off day the month is frozen. A late posting shows as an adjustment next month." }
+            ]
+          },
+          {
+            id: "field", name: "Field activity journey", color: "#15803d", icon: "🧭",
+            outcome: "Every visit counted once, with reasons for what was missed",
+            steps: [
+              { id: "fa1", t: "Rep plans the visit days", sub: "vf", q: ["TA-20"], d: "A fortnightly plan, with manager approval, is the way the new process works (to confirm)." },
+              { id: "fa2", t: "Dealer or farmer visit closed", sub: "vf", q: ["TA-19"], d: "A dealer visit closes with stock entered and a visit outcome. A farmer visit closes with the mandatory details." },
+              [
+                { id: "fa3", t: "Orders and collection noted", sub: "sr", q: ["TA-15"], d: "Orders and collection are noted at the visit. SAP later confirms the real figures." },
+                { id: "fa4", t: "Farmer added or updated once", sub: "vf", q: ["TA-30"], d: "A farmer visited by two reps is flagged and counted once." }
+              ],
+              { id: "fa5", t: "Exception marked with a reason", sub: "ex", q: ["TA-29"], d: "Rescheduled, leave, training, no network or a disputed amount: each has a reason and does not count against the rep." },
+              { id: "fa6", t: "Monthly counts saved", sub: "vf", q: ["TA-22"], d: "Visits, productive visits, farmers, new dealers and plan adherence are saved for the month." }
+            ]
+          },
+          {
+            id: "review", name: "Review and action journey", color: "#7c3aed", icon: "📊",
+            outcome: "A recorded review and a clear next step for anyone who is behind",
+            steps: [
+              { id: "rv1", t: "Monthly card built", sub: "sc", q: ["TA-24"], d: "Each KPI is shown against its target and weight, with a colour and a score." },
+              { id: "rv2", t: "Manager reviews the team", sub: "sc", q: ["TA-25"], d: "The manager opens each rep's card and records the review notes and agreed actions." },
+              { id: "rv3", t: "Top and low performers listed", sub: "sc", d: "The Sales Head and Sales Coordination get the monthly list. A low band for two months in a row flags a review." },
+              { id: "rv4", t: "Alert or escalation if behind", sub: "al", q: ["TA-33", "TA-35"], d: "The right person is told. If nothing is done, the alert moves up the chain." },
+              { id: "rv5", t: "Shortfall plan agreed", sub: "al", q: ["TA-34"], d: "Actions with an owner and a date: dealer visit, demand work, product focus, stock or a scheme talk." },
+              { id: "rv6", t: "Next month compared", sub: "rd", q: ["TA-36"], d: "The dashboard shows whether the gap closed." }
+            ]
+          }
+        ],
+        engine: {
+          name: "Rules that run behind every number", color: "#b45309",
+          steps: [
+            { id: "te1", t: "One meaning for each KPI", sub: "ac", q: ["TA-10"], d: "Each KPI has one written meaning, one source and one owner. Nobody builds a second version in Excel." },
+            { id: "te2", t: "Reason for every exception", sub: "ex", d: "An exception needs a reason, and the count of exceptions per rep is itself a report." },
+            { id: "te3", t: "Every change recorded", sub: "ap", q: ["TA-08"], d: "Targets, revisions, weights and bands are logged with who, when and why." },
+            { id: "te4", t: "Totals checked against SAP", sub: "cn", q: ["TA-42"], d: "Saved totals are compared with SAP and with the old sheets during the side by side period." }
+          ]
+        }
+      },
+
+      questions: [
+        { id: "TA-01", sub: "ts", q: "Does the target year run April to March? Are month targets an equal share of the year, or do they follow the crop season? If seasonal, who gives the monthly shares?", why: "The current year-to-date report runs from April. Crop seasons make some months much bigger than others, so an equal split would make good reps look bad in the busy months." },
+        { id: "TA-02", sub: "ts", q: "Which target types do you really use: revenue, volume, orders, quotes, opportunities? Are targets in rupees, in litres or both? Do you want a target for each?", why: "All five types are in the agreed scope, but each one costs set-up and upkeep. Litres need the pack-to-litre rule (P-04). Opportunity and quote targets depend on Modules 06 and 07, and O-23 asks the same." },
+        { id: "TA-03", sub: "ts", q: "Who works out the business potential of a territory and crop, and in what form: Excel, a report or a number given by management? Should the potential figures also be stored in Salesforce, or is only the final target loaded?", why: "Targets are set from crop potential in each territory. Storing the potential is extra work, and it only pays off if someone will compare it with achievement later." },
+        { id: "TA-04", sub: "ts", q: "Do you want a target for each dealer? If yes, for the total only, for key products, or for every product? Which dealers get one?", why: "A target per dealer, product group and month is 300,000 lines a year at 2,500 dealers and 10 product groups, and four times more at 10,000 dealers. We recommend a dealer target for the yearly total or key products only." },
+        { id: "TA-05", sub: "ts", q: "What are the levels for targets: region, area, district, territory, rep? Is a manager's target the total of the team, or a separate number? Can a rep carry more or less than the total of their territories? What happens when a level, such as area manager, does not exist in a region?", why: "The reporting line has optional levels. Without a rule, totals will not match between a manager and the team. A missing level must be skipped by the roll-up." },
+        { id: "TA-06", sub: "ts", q: "Will dealers enter a forecast by product and month on the dealer portal? Should that forecast only guide the dealer target, or can it change it?", why: "A dealer forecast can help set a fair target, but a dealer has a reason to forecast low. If it can change the target, the target can be gamed." },
+        { id: "TA-07", sub: "ap", q: "Who approves the yearly target and a monthly revision, level by level? By which date must targets be final each year? What if the approver does not reply?", why: "Today targets are decided by management and told to the team. Approval and revision need a clear owner and a time limit, or the target stays in draft." },
+        { id: "TA-08", sub: "ap", q: "When a month target is revised, should achievement % show against the original target, the revised target or both?", why: "A revision to cover a shortfall can hide a miss. Showing both lets management see how far a rep was from the first target and from the revised one. We recommend both." },
+        { id: "TA-09", sub: "ap", q: "How should a rep see their target: on the app home screen, as a message, by email or by WhatsApp? Should a rep see the team's targets or only their own?", why: "A target that nobody sees does not change behaviour. Showing the team's numbers to every rep may not suit your culture." },
+        { id: "TA-10", sub: "ac", q: "What counts as a sale for achievement: an order booked, an order accepted by SAP, goods dispatched, an invoice raised, or an invoice paid? Should orders also be shown as an early figure?", why: "These five points give five different numbers for one month. We recommend invoice value less returns and credit notes, with orders shown beside it. Order-based counting also counts orders that SAP blocks for credit." },
+        { id: "TA-11", sub: "ac", q: "Should a return or credit note reduce the month of the original sale or the month it is posted? Is a return of expired goods or a damaged pack taken off in the same way?", why: "Taking it off in the month of posting is simpler and never changes a closed month. Taking it off in the month of sale is fairer to the rep but changes old numbers. The same return number feeds the dealer levels." },
+        { id: "TA-12", sub: "ac", q: "Which rep gets the sale: the one who owns the dealer on the invoice date? What about an order placed by phone, WhatsApp, the portal or the office, a dealer that moves to another rep in the month, and a vacant territory covered by a manager?", why: "Dealers often order directly. Without one rule, two reps claim the same sale or nobody gets it. Dealer moves are approved by email today (D-03)." },
+        { id: "TA-13", sub: "ac", q: "On which day is a month closed? How should a late SAP posting, a late return or a late-synced visit be shown: as an adjustment next month, or by re-opening the month with approval?", why: "A closed month that keeps changing makes reviews hard to trust. An adjustment next month keeps old numbers fixed and still shows the correction." },
+        { id: "TA-14", sub: "ac", q: "Is total achievement the sum of all products, or is each product scored on its own? Can over-achievement in one product cover a shortfall in another? Is a score capped at 100%?", why: "Product targets were under review and may be split by product group. A total-only score lets a rep ignore the weak products." },
+        { id: "TA-15", sub: "sr", q: "Is recovery counted only when SAP posts the receipt, or also when the rep records a collection at the visit? Is the daily bank sheet still needed once SAP receipts are in Salesforce?", why: "A rep's entry is a promise until the bank and SAP confirm. Counting entries makes recovery look better than it is. The daily bank sheet is used today to compile recovery." },
+        { id: "TA-16", sub: "sr", q: "Do reps have a recovery target? If yes, how is it set: a share of outstanding, a monthly amount, or an ageing-wise goal? Which ageing groups should it use?", why: "Recovery targets were referred to in the visit alerts (above or below target) but no rule has been shared. Ageing groups already exist: within discount window, green, orange, red, critical and blocked." },
+        { id: "TA-17", sub: "sr", q: "How is the return rate worked out: returned value divided by sales value, over which period? What do the 3% and 30% mean, and who is flagged at each?", why: "A return rate under 3% and thresholds of 3% and 30% were mentioned for dealers. The same definition must be used for dealers and reps. Returns come from SAP (SI-15)." },
+        { id: "TA-18", sub: "sr", q: "Are waiting orders, blocked orders and stock at the dealer counter KPIs for a rep, or only lists for managers? What is the stock level per product, and who sets it?", why: "A level of 100 litres per store was mentioned for one main product. Stock comes from the dealer's statement, which may be late or wrong. A KPI based on weak data feels unfair." },
+        { id: "TA-19", sub: "vf", q: "What is a productive visit: one that ends with an order, an expected order, a collection, a scheme talk, or any agreed outcome? Is a visit with no current need productive?", why: "The agreed scope asks for productive visits and visit-to-order conversion. The aim stated in the sessions is productive visits, not frequent ones. The meaning drives the numbers." },
+        { id: "TA-20", sub: "vf", q: "Is the fortnightly plan with manager approval, change requests and adherence % part of this project, or only journey planning and route visibility as in the agreed scope? Who approves a plan at each level?", why: "The agreed scope has journey planning and route visibility. Approval, change requests and adherence tracking are extra build. Today there is no approval and no comparison of plan and actual." },
+        { id: "TA-21", sub: "vf", q: "What is the pass mark for plan adherence? Is the 70% for two months in a row right? What counts as an approved deviation, and how many unapproved ones in a month lead to action?", why: "These numbers were written for the new process and have not been tested on real data. A mark that is too high flags everyone and is then ignored." },
+        { id: "TA-22", sub: "vf", q: "How many farmer visits a month must each role do: territory manager, market development officer, district manager and above? Does a field day count as one visit or as many?", why: "Farmer visits are a mandatory part of the rep KPI, but the monthly number was not shared. Field days reach hundreds of farmers at once and would swamp a count." },
+        { id: "TA-23", sub: "vf", q: "Should the demand generation team, the advisory team and the call centre have KPIs in Salesforce? If yes, which: farmer leads actioned in 48 hours, events done, leads from events?", why: "These teams do not sell, so sales targets do not fit. The demand generation team runs for six months of the year and is a separate group. Each KPI adds set-up and reports." },
+        { id: "TA-24", sub: "sc", q: "What are the KPIs on the monthly card, and what is the weight of each? What are the bands (top, good, needs help), and how many months in a row of a low band lead to a review?", why: "The agreed scope says to find high and low performers but gives no rule. The card cannot be built without weights and bands. Weights were discussed for dealers, not for reps." },
+        { id: "TA-25", sub: "sc", q: "Do different roles need different cards? Who sees which card: rep, manager, manager's manager, Sales Head, Sales Coordination, HR? Who reviews whom each month?", why: "A territory manager and a regional manager do different work. Scores and targets are sensitive and the visibility rule must be set before anything is built." },
+        { id: "TA-26", sub: "sc", q: "Is pay or incentive linked to the KPI score? If yes, who works it out, and do you only need a monthly export from Salesforce?", why: "We do not recommend calculating pay in Salesforce. The rules change each year, and a mistake becomes a payroll problem. An export keeps Salesforce simple." },
+        { id: "TA-27", sub: "ex", q: "For a new joiner or a rep who moves: is the first month target part-month or zero? Who keeps the history of a territory after a move? How should a vacant territory covered by a manager be shown?", why: "A first plan is due in 3 working days of joining. A vacant area is mapped to the area or regional manager for cover today. Without a rule, a manager's number swells for no reason." },
+        { id: "TA-28", sub: "ex", q: "Is the sales target reduced for leave days, or only the visit and plan numbers? Who approves long leave or sickness?", why: "Leave, holidays and training days are left out of visit and plan calculations. Whether the sales target also falls is a business decision and changes how fair the score feels." },
+        { id: "TA-29", sub: "ex", q: "Does a Rescheduled visit count as done, as missed, or as neither? How many Rescheduled visits for one dealer are allowed before the manager is told?", why: "A dealer not being present is marked Rescheduled with no penalty. If it counts as done, people can use it as a loophole. If it counts as missed, it is unfair." },
+        { id: "TA-30", sub: "ex", q: "When two reps visit the same farmer in the same period, who gets the credit: the first, the owner of the dealer, or both at half?", why: "The same farmer must not be counted twice in KPI reports. The rule decides whose number goes up and who is told off for the double visit." },
+        { id: "TA-31", sub: "ex", q: "Does a disputed outstanding amount count against the rep until it is settled? How long can a dispute stay open? Should a new dealer's first three cash orders be left out of recovery numbers?", why: "A disputed amount follows a separate path through Sales Coordination. A new dealer's first three orders are paid in cash and must not show as overdue." },
+        { id: "TA-32", sub: "ex", q: "When a dealer is blocked in SAP, is the rep's target reduced? Should an order that cannot go to billing count as sales or as an early figure only?", why: "A blocked dealer cannot be billed, which may not be the rep's fault. Sales counted at invoice remove the need for this rule, but the target question remains." },
+        { id: "TA-33", sub: "al", q: "At which points in the month should a rep and manager be told they are behind? Should alerts be one a day in a summary or one for each event? Which channel: app, email or WhatsApp?", why: "Too many alerts are ignored. A daily summary with only serious alerts sent at once is easier to act on. Channels follow Module 13." },
+        { id: "TA-34", sub: "al", q: "Can you share the resolution matrix that was discussed: what action for which gap, product and dealer type? Who owns each action?", why: "The matrix was mentioned as the way to close a shortfall through demand generation, and has not been shared. Without it we will propose a simple action list, which you can replace." },
+        { id: "TA-35", sub: "al", q: "Please confirm the escalation days and the people for plan, visit, farmer, recovery and adherence alerts. Which are already agreed in Dealer 360?", why: "The days and chain in this module come from the draft process rules and need confirmation. Dealer 360 already has alerts for dealer visits (D-32), and each alert must be built once." },
+        { id: "TA-36", sub: "rd", q: "How many people need to see their own numbers only, how many need a team view, and how many see all? Do all managers need a Tableau licence?", why: "Showing each person only their own data needs a dashboard that runs as the viewer, and Salesforce limits how many can exist by edition (needs verification). About 150 reps make this an early check." },
+        { id: "TA-37", sub: "rd", q: "Should the daily cluster-wise sales and recovery sheet, the daily bank sheet and the monthly year-to-date file move into Salesforce, stay in Excel, or stay for a short time only?", why: "These sheets are built by hand today. Keeping them forever means two versions of the truth. We suggest a side by side run and then stopping them." },
+        { id: "TA-38", sub: "rd", q: "How many years of clean sales history by product, territory and month can you give? Do you want a forecast in Salesforce or only targets and pipeline reports?", why: "Forecasting is in the agreed scope but depends on data. With less than a year of clean history, a forecast will be weak. A standard forecast tool needs checking (O-23)." },
+        { id: "TA-39", sub: "rd", q: "Who may download target, score and ranking data to Excel? Should downloads be logged?", why: "Targets and scores are sensitive. Once in Excel, they leave the control of Salesforce." },
+        { id: "TA-40", sub: "cn", q: "How fresh must achievement be: live, hourly or daily? Is a daily total enough for targets and the monthly card?", why: "The agreed list says a scheduled or API-based sync, with no time. A daily total is simple and cheap. A live link is much more work and rarely changes a target decision." },
+        { id: "TA-41", sub: "cn", q: "Who else needs target or KPI data: HR, finance, the payroll team, the Sales Head's office? In what form and how often?", why: "The monthly year-to-date report is shared with HR today. Each extra output is extra work and needs an owner." },
+        { id: "TA-42", sub: "cn", q: "Can you share the current target and KPI sheets, including the monthly KPI report card and the daily trackers? For how many months can the old sheets run next to Salesforce before they stop?", why: "Existing formats and reports on target and achievement were mentioned but we have not seen them. A one or two month side by side run lets us explain every difference before the old sheets are stopped." }
+      ]
     }
   ]
 };
